@@ -1,0 +1,547 @@
+:root {
+  /* Player vs AI Colors */
+  --player-x-color: #EF4444;           /* Bright Red for Human Player */
+  --computer-o-color: #3B82F6;         /* Bright Blue for AI */
+  --player-x-bg: rgba(239, 68, 68, 0.1);
+  --computer-o-bg: rgba(59, 130, 246, 0.1);
+  --player-x-border: rgba(239, 68, 68, 0.3);
+  --computer-o-border: rgba(59, 130, 246, 0.3);
+  
+  /* Background Colors - AI Theme */
+  --bg-primary: #FFFFFF;                /* White background */
+  --bg-secondary: #F8FAFC;             /* Light gray background */
+  --bg-card: #FFFFFF;                  /* Card background */
+  --bg-input: #F1F5F9;                 /* Input background */
+  --bg-ai: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  /* AI gradient */
+  
+  /* AI Difficulty Colors */
+  --easy-primary: linear-gradient(135deg, #34D399, #10B981);     /* Green - Easy */
+  --easy-bg: rgba(52, 211, 153, 0.1);
+  --easy-border: rgba(52, 211, 153, 0.3);
+  --easy-text: #047857;
+  
+  --medium-primary: linear-gradient(135deg, #FBBF24, #F59E0B);   /* Yellow - Medium */
+  --medium-bg: rgba(251, 191, 36, 0.1);
+  --medium-border: rgba(251, 191, 36, 0.3);
+  --medium-text: #92400E;
+  
+  --hard-primary: linear-gradient(135deg, #EF4444, #DC2626);     /* Red - Hard */
+  --hard-bg: rgba(239, 68, 68, 0.1);
+  --hard-border: rgba(239, 68, 68, 0.3);
+  --hard-text: #991B1B;
+  
+  /* AI Personality Colors */
+  --ai-friendly: #10B981;              /* Green for easy AI */
+  --ai-thinking: #F59E0B;              /* Orange for medium AI */
+  --ai-genius: #EF4444;                /* Red for hard AI */
+  --ai-neutral: #6366F1;               /* Indigo for computer */
+  
+  /* Button Colors - AI Themed */
+  --btn-back: linear-gradient(135deg, #9CA3AF, #6B7280);        /* Gray */
+  --btn-challenge: linear-gradient(135deg, #6366F1, #4F46E5);   /* Indigo - AI theme */
+  --btn-secondary: linear-gradient(135deg, #F3F4F6, #E5E7EB);   /* Light */
+  
+  /* Preview Colors - AI Battle Theme */
+  --preview-bg: linear-gradient(135deg, #EEF2FF, #E0E7FF);      /* Light indigo */
+  --preview-border: #6366F1;
+  --preview-text: #3730A3;
+  
+  /* UI Colors */
+  --accent-color: #6366F1;             /* Indigo accent */
+  --success-color: #10B981;            /* Success green */
+  --warning-color: #F59E0B;            /* Warning orange */
+  --danger-color: #EF4444;             /* Danger red */
+  --info-color: #3B82F6;               /* Info blue */
+  
+  /* Text Colors */
+  --text-primary: #1E293B;             /* Dark text */
+  --text-secondary: #64748B;           /* Secondary text */
+  --text-muted: #94A3B8;               /* Muted text */
+  --text-white: #FFFFFF;               /* White text */
+  --text-ai: #3730A3;                  /* AI themed text */
+  
+  /* Shadow Effects - AI Enhanced */
+  --shadow-input: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-input-focus: 0 0 0 3px rgba(99, 102, 241, 0.1);
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.1);
+  --shadow-difficulty: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --shadow-ai-glow: 0 0 20px rgba(99, 102, 241, 0.3);
+  
+  /* Fonts */
+  --font-sans: 'Poppins', 'Inter', sans-serif;
+  --font-game: 'Outfit', 'Poppins', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  /* Border Radius */
+  --radius: 12px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-difficulty: 14px;
+  
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+  
+  /* Animation Variables */
+  --transition-fast: 0.15s ease-out;
+  --transition-normal: 0.25s ease-out;
+  --transition-slow: 0.4s ease-out;
+  --bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --ai-pulse: cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+/* Global AI Setup Styles */
+* {
+  box-sizing: border-box !important;
+}
+
+body {
+  font-family: var(--font-sans) !important;
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  min-height: 100vh !important;
+  line-height: 1.6 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* AI Setup Typography */
+.ai-title {
+  font-family: var(--font-game) !important;
+  font-size: 2rem !important;
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+  text-align: center !important;
+  margin-bottom: var(--spacing-xs) !important;
+  background: var(--bg-ai) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+.ai-subtitle {
+  font-size: 1rem !important;
+  color: var(--text-secondary) !important;
+  text-align: center !important;
+  margin-bottom: var(--spacing-lg) !important;
+}
+
+/* AI Setup Cards */
+.ai-setup-card {
+  background: var(--bg-card) !important;
+  border-radius: var(--radius-lg) !important;
+  padding: var(--spacing-lg) !important;
+  box-shadow: var(--shadow-card) !important;
+  border: 1px solid #F1F5F9 !important;
+  transition: all var(--transition-normal) !important;
+  margin-bottom: var(--spacing-md) !important;
+}
+
+.ai-setup-card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Player vs Computer Input Styles */
+.ai-form-input {
+  width: 100% !important;
+  padding: var(--spacing-sm) var(--spacing-md) !important;
+  border: 2px solid var(--input-border) !important;
+  border-radius: var(--radius) !important;
+  background: var(--bg-input) !important;
+  font-size: 1rem !important;
+  font-weight: 500 !important;
+  transition: all var(--transition-normal) !important;
+  box-shadow: var(--shadow-input) !important;
+}
+
+.ai-form-input:focus {
+  outline: none !important;
+  border-color: var(--accent-color) !important;
+  box-shadow: var(--shadow-input-focus) !important;
+  background: var(--bg-card) !important;
+  transform: translateY(-1px) !important;
+}
+
+.ai-form-input.player {
+  border-color: var(--player-x-border) !important;
+  background: var(--player-x-bg) !important;
+}
+
+.ai-form-input.player:focus {
+  border-color: var(--player-x-color) !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+}
+
+.ai-form-input.computer {
+  border-color: var(--computer-o-border) !important;
+  background: var(--computer-o-bg) !important;
+  cursor: default !important;
+}
+
+/* AI Indicator */
+.ai-indicator {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  font-weight: bold !important;
+  font-size: 1.2rem !important;
+  color: white !important;
+  animation: ai-pulse 2s infinite !important;
+}
+
+.player-indicator-ai {
+  background: var(--player-x-color) !important;
+}
+
+.computer-indicator-ai {
+  background: var(--ai-neutral) !important;
+}
+
+@keyframes ai-pulse {
+  0%, 100% { 
+    transform: scale(1); 
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7); 
+  }
+  50% { 
+    transform: scale(1.05); 
+    box-shadow: 0 0 0 10px rgba(99, 102, 241, 0); 
+  }
+}
+
+/* Difficulty Selection Cards */
+.difficulty-container {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
+  gap: var(--spacing-md) !important;
+  margin: var(--spacing-md) 0 !important;
+}
+
+.difficulty-card {
+  padding: var(--spacing-lg) !important;
+  border-radius: var(--radius-difficulty) !important;
+  border: 3px solid transparent !important;
+  transition: all var(--transition-normal) !important;
+  cursor: pointer !important;
+  text-align: center !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.difficulty-card:hover {
+  transform: translateY(-4px) scale(1.02) !important;
+  box-shadow: var(--shadow-difficulty) !important;
+}
+
+.difficulty-card.active {
+  transform: translateY(-4px) scale(1.05) !important;
+  box-shadow: var(--shadow-difficulty) !important;
+}
+
+/* Easy Difficulty */
+.difficulty-card.easy {
+  background: var(--easy-bg) !important;
+  border-color: var(--easy-border) !important;
+}
+
+.difficulty-card.easy.active {
+  border-color: var(--easy-text) !important;
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.15), rgba(16, 185, 129, 0.15)) !important;
+}
+
+.difficulty-card.easy .difficulty-title {
+  color: var(--easy-text) !important;
+}
+
+/* Medium Difficulty */
+.difficulty-card.medium {
+  background: var(--medium-bg) !important;
+  border-color: var(--medium-border) !important;
+}
+
+.difficulty-card.medium.active {
+  border-color: var(--medium-text) !important;
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.15), rgba(245, 158, 11, 0.15)) !important;
+}
+
+.difficulty-card.medium .difficulty-title {
+  color: var(--medium-text) !important;
+}
+
+/* Hard Difficulty */
+.difficulty-card.hard {
+  background: var(--hard-bg) !important;
+  border-color: var(--hard-border) !important;
+}
+
+.difficulty-card.hard.active {
+  border-color: var(--hard-text) !important;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(220, 38, 38, 0.15)) !important;
+}
+
+.difficulty-card.hard .difficulty-title {
+  color: var(--hard-text) !important;
+}
+
+/* Difficulty Card Elements */
+.difficulty-emoji {
+  font-size: 2.5rem !important;
+  margin-bottom: var(--spacing-sm) !important;
+  display: block !important;
+  animation: difficulty-float 3s ease-in-out infinite !important;
+}
+
+.difficulty-title {
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+  margin-bottom: var(--spacing-xs) !important;
+}
+
+.difficulty-description {
+  font-size: 0.875rem !important;
+  color: var(--text-secondary) !important;
+  margin-bottom: var(--spacing-sm) !important;
+}
+
+.difficulty-features {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-size: 0.8rem !important;
+  color: var(--text-muted) !important;
+}
+
+.difficulty-features li {
+  margin-bottom: var(--spacing-xs) !important;
+}
+
+@keyframes difficulty-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Radio Button Styling */
+.difficulty-radio {
+  width: 20px !important;
+  height: 20px !important;
+  border: 2px solid var(--text-muted) !important;
+  border-radius: 50% !important;
+  position: absolute !important;
+  top: var(--spacing-sm) !important;
+  right: var(--spacing-sm) !important;
+  transition: all var(--transition-fast) !important;
+}
+
+.difficulty-card.active .difficulty-radio {
+  background: var(--accent-color) !important;
+  border-color: var(--accent-color) !important;
+}
+
+.difficulty-card.active .difficulty-radio::after {
+  content: '' !important;
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background: white !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) scale(1) !important;
+  animation: radio-pop 0.3s var(--bounce) !important;
+}
+
+@keyframes radio-pop {
+  0% { transform: translate(-50%, -50%) scale(0); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Difficulty Info Panel */
+.difficulty-info {
+  background: var(--preview-bg) !important;
+  border: 2px solid var(--preview-border) !important;
+  border-radius: var(--radius-lg) !important;
+  padding: var(--spacing-lg) !important;
+  margin: var(--spacing-md) 0 !important;
+  transition: all var(--transition-normal) !important;
+}
+
+.difficulty-info h4 {
+  color: var(--preview-text) !important;
+  font-weight: 600 !important;
+  margin-bottom: var(--spacing-sm) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: var(--spacing-xs) !important;
+}
+
+.difficulty-features-list {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: var(--spacing-sm) 0 !important;
+}
+
+.difficulty-features-list li {
+  padding: var(--spacing-xs) 0 !important;
+  color: var(--preview-text) !important;
+  font-weight: 500 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: var(--spacing-xs) !important;
+}
+
+.difficulty-tip {
+  background: rgba(99, 102, 241, 0.1) !important;
+  border: 1px solid rgba(99, 102, 241, 0.2) !important;
+  border-radius: var(--radius) !important;
+  padding: var(--spacing-sm) !important;
+  margin-top: var(--spacing-sm) !important;
+  color: var(--text-ai) !important;
+  font-weight: 500 !important;
+}
+
+/* AI Preview Card */
+.ai-preview-card {
+  background: var(--preview-bg) !important;
+  border: 2px solid var(--preview-border) !important;
+  border-radius: var(--radius-lg) !important;
+  padding: var(--spacing-lg) !important;
+  margin: var(--spacing-md) 0 !important;
+}
+
+.ai-preview-item {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: var(--spacing-xs) 0 !important;
+  color: var(--preview-text) !important;
+  font-weight: 500 !important;
+}
+
+/* AI Buttons */
+.btn-ai {
+  padding: var(--spacing-sm) var(--spacing-lg) !important;
+  border-radius: var(--radius) !important;
+  border: none !important;
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+  cursor: pointer !important;
+  transition: all var(--transition-normal) !important;
+  box-shadow: var(--shadow-card) !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: var(--spacing-xs) !important;
+  min-height: 48px !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.btn-ai:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+.btn-ai:active {
+  transform: translateY(0) !important;
+}
+
+.btn-back-ai {
+  background: var(--btn-back) !important;
+  color: var(--text-white) !important;
+}
+
+.btn-challenge {
+  background: var(--btn-challenge) !important;
+  color: var(--text-white) !important;
+  box-shadow: var(--shadow-ai-glow) !important;
+}
+
+.btn-challenge:hover {
+  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3) !important;
+}
+
+/* Animations */
+.ai-slide-in {
+  animation: aiSlideIn 0.6s ease-out forwards;
+  opacity: 0;
+  transform: translateX(-30px);
+}
+
+.ai-slide-in-delay {
+  animation: aiSlideIn 0.6s ease-out 0.15s forwards;
+  opacity: 0;
+  transform: translateX(-30px);
+}
+
+@keyframes aiSlideIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.ai-fade-up {
+  animation: aiFadeUp 0.7s ease-out forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.ai-fade-up-delay {
+  animation: aiFadeUp 0.7s ease-out 0.2s forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+@keyframes aiFadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .ai-title {
+    font-size: 1.75rem !important;
+  }
+  
+  .difficulty-container {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .difficulty-card {
+    padding: var(--spacing-md) !important;
+  }
+  
+  .ai-setup-card {
+    padding: var(--spacing-md) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .ai-title {
+    font-size: 1.5rem !important;
+  }
+  
+  .difficulty-emoji {
+    font-size: 2rem !important;
+  }
+  
+  .ai-form-input {
+    padding: var(--spacing-xs) var(--spacing-sm) !important;
+  }
+  
+  .btn-ai {
+    min-height: 44px !important;
+    padding: var(--spacing-xs) var(--spacing-md) !important;
+  }
+}

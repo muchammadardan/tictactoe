@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe - MVC Foundation Test</title>
+    
+    <!-- Same dependencies as main app -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    
+    <!-- Test Styles -->
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #1E293B;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 2px solid #E5E7EB;
+            border-radius: 12px;
+        }
+        
+        .test-result {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        
+        .test-pass {
+            background: #D1FAE5;
+            border: 1px solid #10B981;
+            color: #065F46;
+        }
+        
+        .test-fail {
+            background: #FEE2E2;
+            border: 1px solid #EF4444;
+            color: #991B1B;
+        }
+        
+        .test-button {
+            background: #4ECDC4;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+            transition: all 0.3s;
+        }
+        
+        .test-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1 style="text-align: center; margin-bottom: 30px;">🧪 MVC Foundation Test Suite</h1>
+        
+        <!-- Constants Test -->
+        <div class="test-section">
+            <h2>📋 Constants Test</h2>
+            <button class="test-button" onclick="testConstants()">Test Constants</button>
+            <div id="constants-results"></div>
+        </div>
+
+        <!-- EventBus Test -->
+        <div class="test-section">
+            <h2>📡 EventBus Test</h2>
+            <button class="test-button" onclick="testEventBus()">Test EventBus</button>
+            <div id="eventbus-results"></div>
+        </div>
+
+        <!-- Router Test -->
+        <div class="test-section">
+            <h2>🧭 Router Test</h2>
+            <button class="test-button" onclick="testRouter()">Test Router</button>
+            <div id="router-results"></div>
+        </div>
+
+        <!-- Validator Test -->
+        <div class="test-section">
+            <h2>✅ Validator Test</h2>
+            <button class="test-button" onclick="testValidator()">Test Validator</button>
+            <div id="validator-results"></div>
+        </div>
+
+        <!-- Animator Test -->
+        <div class="test-section">
+            <h2>✨ Animator Test</h2>
+            <button class="test-button" onclick="testAnimator()">Test Animator</button>
+            <div id="animator-results"></div>
+            <div id="animation-demo" style="width: 100px; height: 100px; background: #FF6B6B; border-radius: 8px; margin: 20px auto;"></div>
+        </div>
+
+        <!-- BaseView Test -->
+        <div class="test-section">
+            <h2>👁️ BaseView Test</h2>
+            <button class="test-button" onclick="testBaseView()">Test BaseView</button>
+            <div id="baseview-results"></div>
+            <div id="test-view-container" style="min-height: 100px; background: #F3F4F6; border-radius: 8px; margin: 20px 0; padding: 20px;">
+                Test view container
+            </div>
+        </div>
+
+        <!-- Integration Test -->
+        <div class="test-section">
+            <h2>🔗 Integration Test</h2>
+            <button class="test-button" onclick="testIntegration()">Test All Components</button>
+            <div id="integration-results"></div>
+        </div>
+    </div>
+
+    <!-- Load MVC Components -->
+    <script src="../src/utils/Constants.js"></script>
+    <script src="../src/utils/EventBus.js"></script>
+    <script src="../src/utils/Router.js"></script>
+    <script src="../src/utils/Validator.js"></script>
+    <script src="../src/utils/Animator.js"></script>
+    <script src="../src/views/BaseView.js"></script>
+
+    <script>
+        // Test utility functions
+        function addTestResult(containerId, testName, passed, message = '') {
+            const container = document.getElementById(containerId);
+            const result = document.createElement('div');
+            result.className = `test-result ${passed ? 'test-pass' : 'test-fail'}`;
+            result.innerHTML = `
+                <strong>${passed ? '✅' : '❌'} ${testName}</strong>
+                ${message ? `<br><small>${message}</small>` : ''}
+            `;
+            container.appendChild(result);
+        }
+
+        function clearResults(containerId) {
+            document.getElementById(containerId).innerHTML = '';
+        }
+
+        // Test Constants
+        function testConstants() {
+            clearResults('constants-results');
+            
+            try {
+                // Test if constants exist
+                addTestResult('constants-results', 'GAME_CONSTANTS exists', typeof GAME_CONSTANTS !== 'undefined');
+                
+                // Test specific constants
+                addTestResult('constants-results', 'BOARD_SIZE is 9', GAME_CONSTANTS.BOARD_SIZE === 9);
+                addTestResult('constants-results', 'Has 8 winning patterns', GAME_CONSTANTS.WINNING_PATTERNS.length === 8);
+                addTestResult('constants-results', 'Has game modes', Object.keys(GAME_CONSTANTS.GAME_MODES).length === 3);
+                addTestResult('constants-results', 'Has AI difficulties', Object.keys(GAME_CONSTANTS.AI_DIFFICULTY).length === 3);
+                addTestResult('constants-results', 'Has storage keys', Object.keys(GAME_CONSTANTS.STORAGE_KEYS).length >= 4);
+                
+            } catch (error) {
+                addTestResult('constants-results', 'Constants test failed', false, error.message);
+            }
+        }
+
+        // Test EventBus
+        function testEventBus() {
+            clearResults('eventbus-results');
+            
+            try {
+                // Test eventBus exists
+                addTestResult('eventbus-results', 'EventBus exists', typeof eventBus !== 'undefined');
+                
+                // Test subscription
+                let testValue = 0;
+                const subscription = eventBus.on('test-event', (data) => {
+                    testValue = data.value;
+                });
+                
+                addTestResult('eventbus-results', 'Can subscribe to events', !!subscription);
+                
+                // Test emission
+                eventBus.emit('test-event', { value: 42 });
+                addTestResult('eventbus-results', 'Event emission works', testValue === 42);
+                
+                // Test unsubscribe
+                subscription.unsubscribe();
+                eventBus.emit('test-event', { value: 100 });
+                addTestResult('eventbus-results', 'Unsubscribe works', testValue === 42);
+                
+            } catch (error) {
+                addTestResult('eventbus-results', 'EventBus test failed', false, error.message);
+            }
+        }
+
+        // Test Router
+        function testRouter() {
+            clearResults('router-results');
+            
+            try {
+                // Test router exists
+                addTestResult('router-results', 'Router exists', typeof router !== 'undefined');
+                
+                // Test screen registration
+                const testDiv = document.createElement('div');
+                testDiv.id = 'test-screen';
+                document.body.appendChild(testDiv);
+                
+                router.registerScreen('test-screen', testDiv);
+                addTestResult('router-results', 'Can register screens', router.screens.has('test-screen'));
+                
+                // Test navigation (without actual DOM changes)
+                addTestResult('router-results', 'Router initialized', typeof router.navigateTo === 'function');
+                addTestResult('router-results', 'Has history management', typeof router.goBack === 'function');
+                
+                // Cleanup
+                testDiv.remove();
+                
+            } catch (error) {
+                addTestResult('router-results', 'Router test failed', false, error.message);
+            }
+        }
+
+        // Test Validator
+        function testValidator() {
+            clearResults('validator-results');
+            
+            try {
+                // Test Validator exists
+                addTestResult('validator-results', 'Validator exists', typeof Validator !== 'undefined');
+                
+                // Test player name validation
+                const validName = Validator.validatePlayerName('Player1');
+                addTestResult('validator-results', 'Valid player name passes', validName.isValid);
+                
+                const invalidName = Validator.validatePlayerName('');
+                addTestResult('validator-results', 'Invalid player name fails', !invalidName.isValid);
+                
+                // Test tournament rounds validation
+                const validRounds = Validator.validateTournamentRounds(5);
+                addTestResult('validator-results', 'Valid tournament rounds pass', validRounds.isValid);
+                
+                const invalidRounds = Validator.validateTournamentRounds(15);
+                addTestResult('validator-results', 'Invalid tournament rounds fail', !invalidRounds.isValid);
+                
+                // Test cell index validation
+                const validCell = Validator.validateCellIndex(4);
+                addTestResult('validator-results', 'Valid cell index passes', validCell.isValid);
+                
+                const invalidCell = Validator.validateCellIndex(10);
+                addTestResult('validator-results', 'Invalid cell index fails', !invalidCell.isValid);
+                
+            } catch (error) {
+                addTestResult('validator-results', 'Validator test failed', false, error.message);
+            }
+        }
+
+        // Test Animator
+        function testAnimator() {
+            clearResults('animator-results');
+            
+            try {
+                // Test Animator exists
+                addTestResult('animator-results', 'Animator exists', typeof Animator !== 'undefined');
+                
+                // Test animation methods exist
+                addTestResult('animator-results', 'Has fadeIn method', typeof Animator.fadeIn === 'function');
+                addTestResult('animator-results', 'Has fadeOut method', typeof Animator.fadeOut === 'function');
+                addTestResult('animator-results', 'Has scale method', typeof Animator.scale === 'function');
+                addTestResult('animator-results', 'Has bounce method', typeof Animator.bounce === 'function');
+                
+                // Test actual animation (visual test)
+                const demoElement = document.getElementById('animation-demo');
+                Animator.bounce(demoElement);
+                addTestResult('animator-results', 'Animation executed', true, 'Check the red box above for bounce animation');
+                
+            } catch (error) {
+                addTestResult('animator-results', 'Animator test failed', false, error.message);
+            }
+        }
+
+        // Test BaseView
+        function testBaseView() {
+            clearResults('baseview-results');
+            
+            try {
+                // Test BaseView exists
+                addTestResult('baseview-results', 'BaseView exists', typeof BaseView !== 'undefined');
+                
+                // Test BaseView creation (should throw error - abstract class)
+                try {
+                    const baseView = new BaseView('test-view-container');
+                    baseView.render(); // This should throw error
+                    addTestResult('baseview-results', 'BaseView render throws error', false);
+                } catch (error) {
+                    addTestResult('baseview-results', 'BaseView is abstract (render throws)', true, 'Expected behavior');
+                }
+                
+                // Test utility methods
+                const testView = new BaseView('test-view-container');
+                addTestResult('baseview-results', 'Can create BaseView instance', !!testView);
+                addTestResult('baseview-results', 'Has container reference', !!testView.container);
+                addTestResult('baseview-results', 'Has helper methods', typeof testView.createElement === 'function');
+                
+            } catch (error) {
+                addTestResult('baseview-results', 'BaseView test failed', false, error.message);
+            }
+        }
+
+        // Integration Test
+        function testIntegration() {
+            clearResults('integration-results');
+            
+            try {
+                // Test all components loaded
+                const components = [
+                    'GAME_CONSTANTS',
+                    'EventBus',
+                    'Router', 
+                    'Validator',
+                    'Animator',
+                    'BaseView'
+                ];
+                
+                const loaded = components.filter(comp => typeof window[comp] !== 'undefined');
+                addTestResult('integration-results', 'All components loaded', loaded.length === components.length, 
+                    `Loaded: ${loaded.join(', ')}`);
+                
+                // Test EventBus and Router integration
+                let routerEventReceived = false;
+                eventBus.on('test-router-integration', () => {
+                    routerEventReceived = true;
+                });
+                
+                eventBus.emit('test-router-integration');
+                addTestResult('integration-results', 'EventBus-Router integration', routerEventReceived);
+                
+                // Test constants accessibility
+                addTestResult('integration-results', 'Constants accessible globally', 
+                    GAME_CONSTANTS.SCREENS.MAIN_MENU === 'main-menu-screen');
+                
+                // Test CSS loading
+                const computedStyle = getComputedStyle(document.documentElement);
+                const primaryColor = computedStyle.getPropertyValue('--player-x-color') || 'not-found';
+                addTestResult('integration-results', 'CSS variables loaded', primaryColor.includes('#'));
+                
+            } catch (error) {
+                addTestResult('integration-results', 'Integration test failed', false, error.message);
+            }
+        }
+
+        // Initialize icons when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            console.log('🧪 Test page loaded - MVC Foundation Test Suite ready!');
+        });
+    </script>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 MVC Foundation Test Suite</h1>
+        <p style="text-align: center; color: #64748B; margin-bottom: 30px;">
+            Testing the foundation components of our Tic Tac Toe MVC architecture
+        </p>
+
+        <!-- Constants Test -->
+        <div class="test-section">
+            <h2>📋 Constants Test</h2>
+            <p>Testing game constants and configuration values</p>
+            <button class="test-button" onclick="testConstants()">Run Constants Test</button>
+            <div id="constants-results"></div>
+        </div>
+
+        <!-- EventBus Test -->
+        <div class="test-section">
+            <h2>📡 EventBus Test</h2>
+            <p>Testing event communication system between components</p>
+            <button class="test-button" onclick="testEventBus()">Run EventBus Test</button>
+            <div id="eventbus-results"></div>
+        </div>
+
+        <!-- Router Test -->
+        <div class="test-section">
+            <h2>🧭 Router Test</h2>
+            <p>Testing screen navigation and routing system</p>
+            <button class="test-button" onclick="testRouter()">Run Router Test</button>
+            <div id="router-results"></div>
+        </div>
+
+        <!-- Validator Test -->
+        <div class="test-section">
+            <h2>✅ Validator Test</h2>
+            <p>Testing input validation for forms and user data</p>
+            <button class="test-button" onclick="testValidator()">Run Validator Test</button>
+            <div id="validator-results"></div>
+        </div>
+
+        <!-- Animator Test -->
+        <div class="test-section">
+            <h2>✨ Animator Test</h2>
+            <p>Testing animation utilities and effects</p>
+            <button class="test-button" onclick="testAnimator()">Run Animator Test</button>
+            <div id="animator-results"></div>
+            <div id="animation-demo" style="width: 100px; height: 100px; background: #FF6B6B; border-radius: 8px; margin: 20px auto;"></div>
+        </div>
+
+        <!-- BaseView Test -->
+        <div class="test-section">
+            <h2>👁️ BaseView Test</h2>
+            <p>Testing abstract view class and utility methods</p>
+            <button class="test-button" onclick="testBaseView()">Run BaseView Test</button>
+            <div id="baseview-results"></div>
+            <div id="test-view-container" style="min-height: 100px; background: #F3F4F6; border-radius: 8px; margin: 20px 0; padding: 20px; display: flex; align-items: center; justify-content: center;">
+                Test view container
+            </div>
+        </div>
+
+        <!-- Integration Test -->
+        <div class="test-section">
+            <h2>🔗 Integration Test</h2>
+            <p>Testing integration between all MVC foundation components</p>
+            <button class="test-button" onclick="testIntegration()">Run Integration Test</button>
+            <div id="integration-results"></div>
+        </div>
+
+        <!-- Run All Tests -->
+        <div style="text-align: center; margin-top: 30px;">
+            <button class="test-button" onclick="runAllTests()" style="background: #667eea; font-size: 1.2rem; padding: 15px 30px;">
+                🚀 Run All Tests
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function runAllTests() {
+            console.log('🧪 Running all MVC foundation tests...');
+            
+            testConstants();
+            setTimeout(() => testEventBus(), 500);
+            setTimeout(() => testRouter(), 1000);
+            setTimeout(() => testValidator(), 1500);
+            setTimeout(() => testAnimator(), 2000);
+            setTimeout(() => testBaseView(), 2500);
+            setTimeout(() => testIntegration(), 3000);
+            
+            setTimeout(() => {
+                console.log('✅ All tests completed!');
+                alert('🎉 All MVC foundation tests completed! Check results above.');
+            }, 3500);
+        }
+    </script>
+</body>
+</html>

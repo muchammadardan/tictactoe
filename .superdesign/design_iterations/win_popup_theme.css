@@ -1,0 +1,593 @@
+:root {
+  /* Victory & Celebration Colors */
+  --victory-gold: #F59E0B;                    /* Gold for victory */
+  --victory-gold-light: #FEF3C7;             /* Light gold background */
+  --victory-gold-dark: #D97706;              /* Dark gold accents */
+  --celebration-primary: #10B981;            /* Success green */
+  --celebration-secondary: #8B5CF6;          /* Purple accents */
+  --celebration-tertiary: #F59E0B;           /* Orange highlights */
+  
+  /* Player Victory Colors */
+  --player-x-victory: linear-gradient(135deg, #EF4444, #F87171, #FCA5A5);  /* Red gradient */
+  --player-o-victory: linear-gradient(135deg, #3B82F6, #60A5FA, #93C5FD);  /* Blue gradient */
+  --player-x-glow: rgba(239, 68, 68, 0.6);
+  --player-o-glow: rgba(59, 130, 246, 0.6);
+  --player-x-confetti: #EF4444;
+  --player-o-confetti: #3B82F6;
+  
+  /* Popup Background Colors */
+  --popup-overlay: rgba(0, 0, 0, 0.8);                    /* Dark overlay */
+  --popup-bg: #FFFFFF;                                    /* White popup background */
+  --popup-border: rgba(245, 158, 11, 0.3);               /* Gold border */
+  --popup-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);       /* Deep shadow */
+  --popup-glow: 0 0 50px rgba(245, 158, 11, 0.4);        /* Gold glow */
+  
+  /* Celebration Effect Colors */
+  --confetti-colors: #EF4444, #3B82F6, #10B981, #F59E0B, #8B5CF6, #EC4899;
+  --sparkle-gold: #FCD34D;
+  --sparkle-silver: #E5E7EB;
+  --firework-primary: #F59E0B;
+  --firework-secondary: #10B981;
+  --firework-tertiary: #8B5CF6;
+  
+  /* Win Pattern Colors */
+  --win-pattern-bg: linear-gradient(135deg, #FEF3C7, #FEF9C3);  /* Light gold gradient */
+  --win-pattern-border: #F59E0B;
+  --win-pattern-symbol: #D97706;
+  --win-line-color: #10B981;
+  --win-line-glow: rgba(16, 185, 129, 0.6);
+  
+  /* Score Display Colors */
+  --score-bg: linear-gradient(135deg, #F0FDF4, #ECFDF5);        /* Light green */
+  --score-border: #10B981;
+  --score-winner: #047857;
+  --score-loser: #6B7280;
+  --score-highlight: #FEF3C7;
+  --score-increase: #10B981;
+  
+  /* Button Colors - Victory Themed */
+  --btn-continue: linear-gradient(135deg, #10B981, #059669);     /* Green continue */
+  --btn-new-game: linear-gradient(135deg, #3B82F6, #2563EB);    /* Blue new game */
+  --btn-tournament: linear-gradient(135deg, #F59E0B, #D97706);  /* Gold tournament */
+  --btn-menu: linear-gradient(135deg, #6B7280, #4B5563);       /* Gray menu */
+  --btn-close: linear-gradient(135deg, #EF4444, #DC2626);      /* Red close */
+  
+  /* Text Colors */
+  --text-victory: #D97706;                    /* Victory gold text */
+  --text-celebration: #047857;               /* Celebration green text */
+  --text-winner: #1E293B;                    /* Dark winner text */
+  --text-pattern: #92400E;                   /* Pattern description text */
+  --text-score: #374151;                     /* Score text */
+  --text-white: #FFFFFF;                     /* White text */
+  --text-muted: #6B7280;                     /* Muted text */
+  
+  /* Shadow Effects - Celebration Enhanced */
+  --shadow-popup: 0 25px 50px rgba(0, 0, 0, 0.25);
+  --shadow-celebration: 0 10px 30px rgba(245, 158, 11, 0.3);
+  --shadow-winner: 0 8px 25px rgba(16, 185, 129, 0.2);
+  --shadow-button: 0 4px 15px rgba(0, 0, 0, 0.2);
+  --shadow-pattern: 0 4px 20px rgba(245, 158, 11, 0.25);
+  --shadow-glow: 0 0 30px currentColor;
+  
+  /* Fonts */
+  --font-sans: 'Poppins', 'Inter', sans-serif;
+  --font-celebration: 'Outfit', 'Poppins', sans-serif;
+  --font-winner: 'Outfit', 'Poppins', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  /* Border Radius */
+  --radius: 12px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-popup: 24px;
+  --radius-celebration: 20px;
+  
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+  --spacing-celebration: 2.5rem;
+  
+  /* Animation Variables */
+  --transition-fast: 0.15s ease-out;
+  --transition-normal: 0.25s ease-out;
+  --transition-slow: 0.4s ease-out;
+  --transition-celebration: 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --elastic: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --celebration-timing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Global Win Popup Styles */
+* {
+  box-sizing: border-box !important;
+}
+
+/* Popup Overlay */
+.win-popup-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: var(--popup-overlay) !important;
+  backdrop-filter: blur(8px) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 1000 !important;
+  padding: var(--spacing-md) !important;
+  animation: overlay-appear 0.4s ease-out !important;
+}
+
+@keyframes overlay-appear {
+  0% { opacity: 0; backdrop-filter: blur(0px); }
+  100% { opacity: 1; backdrop-filter: blur(8px); }
+}
+
+/* Main Popup Container */
+.win-popup-container {
+  background: var(--popup-bg) !important;
+  border-radius: var(--radius-popup) !important;
+  box-shadow: var(--shadow-popup) !important;
+  border: 3px solid var(--popup-border) !important;
+  max-width: 500px !important;
+  width: 100% !important;
+  max-height: 90vh !important;
+  overflow-y: auto !important;
+  position: relative !important;
+  animation: popup-appear var(--transition-celebration) !important;
+}
+
+@keyframes popup-appear {
+  0% { 
+    opacity: 0; 
+    transform: scale(0.8) translateY(20px); 
+    box-shadow: none; 
+  }
+  100% { 
+    opacity: 1; 
+    transform: scale(1) translateY(0); 
+    box-shadow: var(--shadow-popup); 
+  }
+}
+
+/* Close Button */
+.win-popup-close {
+  position: absolute !important;
+  top: var(--spacing-sm) !important;
+  right: var(--spacing-sm) !important;
+  width: 32px !important;
+  height: 32px !important;
+  border: none !important;
+  background: var(--btn-close) !important;
+  color: var(--text-white) !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  font-size: 1.2rem !important;
+  font-weight: bold !important;
+  transition: all var(--transition-normal) !important;
+  z-index: 10 !important;
+}
+
+.win-popup-close:hover {
+  transform: scale(1.1) !important;
+  box-shadow: var(--shadow-button) !important;
+}
+
+/* Celebration Area */
+.celebration-area {
+  background: linear-gradient(135deg, var(--victory-gold-light), #FEF9C3) !important;
+  border-radius: var(--radius-celebration) var(--radius-celebration) 0 0 !important;
+  padding: var(--spacing-celebration) var(--spacing-lg) !important;
+  text-align: center !important;
+  position: relative !important;
+  overflow: hidden !important;
+  border-bottom: 2px solid var(--victory-gold) !important;
+}
+
+.celebration-title {
+  font-family: var(--font-celebration) !important;
+  font-size: 2.5rem !important;
+  font-weight: 700 !important;
+  color: var(--text-victory) !important;
+  margin-bottom: var(--spacing-sm) !important;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1) !important;
+  animation: celebration-bounce 1s var(--bounce) !important;
+}
+
+@keyframes celebration-bounce {
+  0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+  50% { transform: scale(1.2) rotate(-10deg); opacity: 0.8; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.celebration-emojis {
+  font-size: 2rem !important;
+  animation: emoji-float 3s ease-in-out infinite !important;
+  display: block !important;
+  margin: var(--spacing-sm) 0 !important;
+}
+
+@keyframes emoji-float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-10px) rotate(5deg); }
+  50% { transform: translateY(-5px) rotate(-5deg); }
+  75% { transform: translateY(-15px) rotate(3deg); }
+}
+
+/* Confetti Effects */
+.confetti {
+  position: absolute !important;
+  width: 10px !important;
+  height: 10px !important;
+  background: var(--celebration-primary) !important;
+  animation: confetti-fall 3s linear infinite !important;
+}
+
+.confetti:nth-child(1) { left: 10%; animation-delay: 0s; background: #EF4444; }
+.confetti:nth-child(2) { left: 20%; animation-delay: 0.2s; background: #3B82F6; }
+.confetti:nth-child(3) { left: 30%; animation-delay: 0.4s; background: #10B981; }
+.confetti:nth-child(4) { left: 40%; animation-delay: 0.6s; background: #F59E0B; }
+.confetti:nth-child(5) { left: 50%; animation-delay: 0.8s; background: #8B5CF6; }
+.confetti:nth-child(6) { left: 60%; animation-delay: 1s; background: #EC4899; }
+.confetti:nth-child(7) { left: 70%; animation-delay: 1.2s; background: #EF4444; }
+.confetti:nth-child(8) { left: 80%; animation-delay: 1.4s; background: #3B82F6; }
+.confetti:nth-child(9) { left: 90%; animation-delay: 1.6s; background: #10B981; }
+
+@keyframes confetti-fall {
+  0% { 
+    transform: translateY(-100px) rotate(0deg); 
+    opacity: 1; 
+  }
+  100% { 
+    transform: translateY(200px) rotate(720deg); 
+    opacity: 0; 
+  }
+}
+
+/* Winner Announcement */
+.winner-announcement {
+  padding: var(--spacing-lg) !important;
+  text-align: center !important;
+  background: var(--popup-bg) !important;
+}
+
+.winner-name {
+  font-family: var(--font-winner) !important;
+  font-size: 2rem !important;
+  font-weight: 700 !important;
+  color: var(--text-winner) !important;
+  margin-bottom: var(--spacing-sm) !important;
+  animation: winner-announce 0.8s var(--bounce) 0.5s both !important;
+}
+
+.winner-name.player-x {
+  color: var(--player-x-confetti) !important;
+  text-shadow: 0 0 20px var(--player-x-glow) !important;
+}
+
+.winner-name.player-o {
+  color: var(--player-o-confetti) !important;
+  text-shadow: 0 0 20px var(--player-o-glow) !important;
+}
+
+@keyframes winner-announce {
+  0% { opacity: 0; transform: scale(0.5) translateY(20px); }
+  50% { opacity: 1; transform: scale(1.1) translateY(-5px); }
+  100% { opacity: 1; transform: scale(1) translateY(0px); }
+}
+
+.victory-title {
+  font-size: 1.5rem !important;
+  font-weight: 600 !important;
+  color: var(--text-celebration) !important;
+  margin-bottom: var(--spacing-md) !important;
+  animation: victory-glow 2s ease-in-out infinite alternate !important;
+}
+
+@keyframes victory-glow {
+  0% { text-shadow: 0 0 10px var(--celebration-primary); }
+  100% { text-shadow: 0 0 20px var(--celebration-primary), 0 0 30px var(--celebration-primary); }
+}
+
+/* Winning Pattern Display */
+.winning-pattern {
+  background: var(--win-pattern-bg) !important;
+  border: 2px solid var(--win-pattern-border) !important;
+  border-radius: var(--radius-lg) !important;
+  padding: var(--spacing-lg) !important;
+  margin: var(--spacing-md) var(--spacing-lg) !important;
+  box-shadow: var(--shadow-pattern) !important;
+}
+
+.pattern-title {
+  font-size: 1.1rem !important;
+  font-weight: 600 !important;
+  color: var(--text-pattern) !important;
+  text-align: center !important;
+  margin-bottom: var(--spacing-sm) !important;
+}
+
+.pattern-visual {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: var(--spacing-xs) !important;
+  font-size: 2rem !important;
+  margin: var(--spacing-sm) 0 !important;
+}
+
+.pattern-symbol {
+  color: var(--win-pattern-symbol) !important;
+  animation: pattern-pulse 1.5s ease-in-out infinite !important;
+}
+
+.pattern-symbol.winning {
+  color: var(--win-line-color) !important;
+  text-shadow: var(--shadow-glow) !important;
+}
+
+@keyframes pattern-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.pattern-line {
+  width: 40px !important;
+  height: 4px !important;
+  background: var(--win-line-color) !important;
+  border-radius: 2px !important;
+  box-shadow: 0 0 10px var(--win-line-glow) !important;
+  animation: line-glow 2s ease-in-out infinite alternate !important;
+}
+
+@keyframes line-glow {
+  0% { box-shadow: 0 0 10px var(--win-line-glow); }
+  100% { box-shadow: 0 0 20px var(--win-line-glow), 0 0 30px var(--win-line-glow); }
+}
+
+/* Score Display */
+.score-display {
+  background: var(--score-bg) !important;
+  border: 2px solid var(--score-border) !important;
+  border-radius: var(--radius-lg) !important;
+  padding: var(--spacing-lg) !important;
+  margin: var(--spacing-md) var(--spacing-lg) !important;
+  box-shadow: var(--shadow-winner) !important;
+}
+
+.score-title {
+  font-size: 1.1rem !important;
+  font-weight: 600 !important;
+  color: var(--text-celebration) !important;
+  text-align: center !important;
+  margin-bottom: var(--spacing-md) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: var(--spacing-xs) !important;
+}
+
+.score-grid {
+  display: grid !important;
+  gap: var(--spacing-sm) !important;
+}
+
+.score-item {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: var(--spacing-xs) var(--spacing-sm) !important;
+  border-radius: var(--radius) !important;
+  background: rgba(255, 255, 255, 0.5) !important;
+  transition: all var(--transition-normal) !important;
+}
+
+.score-item.winner {
+  background: var(--score-highlight) !important;
+  border: 2px solid var(--victory-gold) !important;
+  font-weight: 700 !important;
+  animation: score-highlight 0.6s ease-out !important;
+}
+
+@keyframes score-highlight {
+  0% { background: var(--score-bg); transform: scale(1); }
+  50% { background: var(--score-highlight); transform: scale(1.05); }
+  100% { background: var(--score-highlight); transform: scale(1); }
+}
+
+.score-label {
+  color: var(--text-score) !important;
+  font-weight: 500 !important;
+}
+
+.score-value {
+  color: var(--text-winner) !important;
+  font-weight: 600 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: var(--spacing-xs) !important;
+}
+
+.score-change {
+  font-size: 0.875rem !important;
+  color: var(--score-increase) !important;
+  font-weight: 600 !important;
+  animation: score-increase 0.8s var(--bounce) !important;
+}
+
+@keyframes score-increase {
+  0% { opacity: 0; transform: scale(0.5) translateY(10px); }
+  50% { opacity: 1; transform: scale(1.2) translateY(-5px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Action Buttons */
+.action-buttons {
+  padding: var(--spacing-lg) !important;
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: var(--spacing-sm) !important;
+}
+
+.btn-win-action {
+  padding: var(--spacing-sm) var(--spacing-md) !important;
+  border-radius: var(--radius) !important;
+  border: none !important;
+  font-weight: 600 !important;
+  font-size: 0.95rem !important;
+  cursor: pointer !important;
+  transition: all var(--transition-normal) !important;
+  box-shadow: var(--shadow-button) !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: var(--spacing-xs) !important;
+  min-height: 48px !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.btn-win-action:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25) !important;
+}
+
+.btn-win-action:active {
+  transform: translateY(0) !important;
+}
+
+.btn-continue {
+  background: var(--btn-continue) !important;
+  color: var(--text-white) !important;
+}
+
+.btn-new-game {
+  background: var(--btn-new-game) !important;
+  color: var(--text-white) !important;
+}
+
+.btn-tournament {
+  background: var(--btn-tournament) !important;
+  color: var(--text-white) !important;
+}
+
+.btn-menu {
+  background: var(--btn-menu) !important;
+  color: var(--text-white) !important;
+}
+
+/* Secondary Actions */
+.secondary-actions {
+  padding: 0 var(--spacing-lg) var(--spacing-lg) !important;
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: var(--spacing-sm) !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .win-popup-container {
+    max-width: 90vw !important;
+    margin: var(--spacing-sm) !important;
+  }
+  
+  .celebration-title {
+    font-size: 2rem !important;
+  }
+  
+  .winner-name {
+    font-size: 1.75rem !important;
+  }
+  
+  .action-buttons, .secondary-actions {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .pattern-visual {
+    font-size: 1.5rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .celebration-title {
+    font-size: 1.75rem !important;
+  }
+  
+  .winner-name {
+    font-size: 1.5rem !important;
+  }
+  
+  .celebration-area, .winner-announcement, .score-display, .winning-pattern {
+    padding: var(--spacing-md) !important;
+    margin: var(--spacing-sm) !important;
+  }
+  
+  .btn-win-action {
+    font-size: 0.875rem !important;
+    min-height: 44px !important;
+  }
+}
+
+/* Special Effects */
+.sparkle {
+  position: absolute !important;
+  width: 4px !important;
+  height: 4px !important;
+  background: var(--sparkle-gold) !important;
+  border-radius: 50% !important;
+  animation: sparkle-twinkle 2s ease-in-out infinite !important;
+}
+
+.sparkle:nth-child(odd) {
+  background: var(--sparkle-silver) !important;
+  animation-delay: 1s !important;
+}
+
+@keyframes sparkle-twinkle {
+  0%, 100% { 
+    opacity: 0; 
+    transform: scale(0); 
+  }
+  50% { 
+    opacity: 1; 
+    transform: scale(1); 
+  }
+}
+
+/* Tournament Specific Styles */
+.tournament-indicator {
+  background: var(--tournament-bg) !important;
+  border: 2px solid var(--tournament-border) !important;
+  border-radius: var(--radius) !important;
+  padding: var(--spacing-xs) var(--spacing-sm) !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  color: var(--text-victory) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: var(--spacing-xs) !important;
+  margin-top: var(--spacing-sm) !important;
+}
+
+/* Draw Game Specific Styles */
+.draw-announcement {
+  background: linear-gradient(135deg, #F3F4F6, #E5E7EB) !important;
+}
+
+.draw-announcement .celebration-title {
+  color: var(--text-muted) !important;
+}
+
+.draw-announcement .celebration-emojis {
+  filter: grayscale(0.3) !important;
+}

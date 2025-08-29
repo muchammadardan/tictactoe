@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe - MVC Game</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="src/styles/theme.css">
+    <link rel="stylesheet" href="src/styles/components.css">
+    <link rel="stylesheet" href="src/styles/animations.css">
+    <link rel="stylesheet" href="src/styles/responsive.css">
+</head>
+<body>
+    <!-- App Container -->
+    <div id="app" class="app-container">
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="loading-screen">
+            <div class="loading-content">
+                <h1>🎮 Tic Tac Toe</h1>
+                <div class="loading-spinner"></div>
+                <p>Loading game...</p>
+            </div>
+        </div>
+
+        <!-- Main Menu Screen -->
+        <div id="main-menu-screen" class="screen hidden">
+            <!-- Main menu content will be rendered here -->
+        </div>
+
+        <!-- Player Setup Screen -->
+        <div id="player-setup-screen" class="screen hidden">
+            <!-- Player setup content will be rendered here -->
+        </div>
+
+        <!-- Computer Setup Screen -->
+        <div id="computer-setup-screen" class="screen hidden">
+            <!-- Computer setup content will be rendered here -->
+        </div>
+
+        <!-- Game Board Screen -->
+        <div id="game-board-screen" class="screen hidden">
+            <!-- Game board content will be rendered here -->
+        </div>
+
+        <!-- Popup Overlays -->
+        <div id="popup-overlay" class="popup-overlay hidden">
+            <!-- Win Popup -->
+            <div id="win-popup" class="popup hidden">
+                <!-- Win popup content will be rendered here -->
+            </div>
+
+            <!-- Draw Popup -->
+            <div id="draw-popup" class="popup hidden">
+                <!-- Draw popup content will be rendered here -->
+            </div>
+
+            <!-- Tournament Complete Popup -->
+            <div id="tournament-complete-popup" class="popup hidden">
+                <!-- Tournament complete content will be rendered here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Utils (Load first) -->
+    <script src="src/utils/Constants.js"></script>
+    <script src="src/utils/EventBus.js"></script>
+    <script src="src/utils/Router.js"></script>
+    <script src="src/utils/Validator.js"></script>
+    <script src="src/utils/Animator.js"></script>
+    <script src="src/utils/TournamentAnalytics.js"></script>
+
+    <!-- Models -->
+    <script src="src/models/StorageModel.js"></script>
+    <script src="src/models/PlayerModel.js"></script>
+    <script src="src/models/GameModel.js"></script>
+    <script src="src/models/TournamentModel.js"></script>
+    <script src="src/models/AIModel.js"></script>
+
+    <!-- Views -->
+    <script src="src/views/BaseView.js"></script>
+    <script src="src/views/MainMenuView.js"></script>
+    <script src="src/views/PlayerSetupView.js"></script>
+    <script src="src/views/ComputerSetupView.js"></script>
+    <script src="src/views/GameBoardView.js"></script>
+    <script src="src/views/WinPopupView.js"></script>
+    <script src="src/views/DrawPopupView.js"></script>
+    <script src="src/views/TournamentCompleteView.js"></script>
+
+    <!-- Controllers -->
+    <script src="src/controllers/PopupController.js"></script>
+    <script src="src/controllers/MenuController.js"></script>
+    <script src="src/controllers/SetupController.js"></script>
+    <script src="src/controllers/GameController.js"></script>
+    <script src="src/controllers/AppController.js"></script>
+
+    <!-- App Initialization -->
+    <script>
+        // Initialize app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🚀 Initializing Tic Tac Toe MVC App...');
+            
+            // Initialize Lucide Icons
+            lucide.createIcons();
+            
+            // Start the application
+            window.app = new AppController();
+            window.app.initialize();
+            
+            console.log('✅ App initialized successfully!');
+        });
+    </script>
+</body>
+</html>

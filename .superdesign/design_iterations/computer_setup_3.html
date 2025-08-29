@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 vs Computer - Tic Tac Toe</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    
+    <style>
+        :root {
+          /* Player vs AI Colors */
+          --player-x-color: #EF4444;           /* Bright Red for Human Player */
+          --computer-o-color: #3B82F6;         /* Bright Blue for AI */
+          --player-x-bg: rgba(239, 68, 68, 0.1);
+          --computer-o-bg: rgba(59, 130, 246, 0.1);
+          --player-x-border: rgba(239, 68, 68, 0.3);
+          --computer-o-border: rgba(59, 130, 246, 0.3);
+          
+          /* Background Colors - AI Theme */
+          --bg-primary: #FFFFFF;                /* White background */
+          --bg-secondary: #F8FAFC;             /* Light gray background */
+          --bg-card: #FFFFFF;                  /* Card background */
+          --bg-input: #F1F5F9;                 /* Input background */
+          --bg-ai: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  /* AI gradient */
+          
+          /* AI Difficulty Colors */
+          --easy-primary: linear-gradient(135deg, #34D399, #10B981);     /* Green - Easy */
+          --easy-bg: rgba(52, 211, 153, 0.1);
+          --easy-border: rgba(52, 211, 153, 0.3);
+          --easy-text: #047857;
+          
+          --medium-primary: linear-gradient(135deg, #FBBF24, #F59E0B);   /* Yellow - Medium */
+          --medium-bg: rgba(251, 191, 36, 0.1);
+          --medium-border: rgba(251, 191, 36, 0.3);
+          --medium-text: #92400E;
+          
+          --hard-primary: linear-gradient(135deg, #EF4444, #DC2626);     /* Red - Hard */
+          --hard-bg: rgba(239, 68, 68, 0.1);
+          --hard-border: rgba(239, 68, 68, 0.3);
+          --hard-text: #991B1B;
+          
+          /* AI Personality Colors */
+          --ai-friendly: #10B981;              /* Green for easy AI */
+          --ai-thinking: #F59E0B;              /* Orange for medium AI */
+          --ai-genius: #EF4444;                /* Red for hard AI */
+          --ai-neutral: #6366F1;               /* Indigo for computer */
+          
+          /* Button Colors - AI Themed */
+          --btn-back: linear-gradient(135deg, #9CA3AF, #6B7280);        /* Gray */
+          --btn-challenge: linear-gradient(135deg, #6366F1, #4F46E5);   /* Indigo - AI theme */
+          --btn-secondary: linear-gradient(135deg, #F3F4F6, #E5E7EB);   /* Light */
+          
+          /* Preview Colors - AI Battle Theme */
+          --preview-bg: linear-gradient(135deg, #EEF2FF, #E0E7FF);      /* Light indigo */
+          --preview-border: #6366F1;
+          --preview-text: #3730A3;
+          
+          /* UI Colors */
+          --accent-color: #6366F1;             /* Indigo accent */
+          --success-color: #10B981;            /* Success green */
+          --warning-color: #F59E0B;            /* Warning orange */
+          --danger-color: #EF4444;             /* Danger red */
+          --info-color: #3B82F6;               /* Info blue */
+          
+          /* Text Colors */
+          --text-primary: #1E293B;             /* Dark text */
+          --text-secondary: #64748B;           /* Secondary text */
+          --text-muted: #94A3B8;               /* Muted text */
+          --text-white: #FFFFFF;               /* White text */
+          --text-ai: #3730A3;                  /* AI themed text */
+          
+          /* Shadow Effects - AI Enhanced */
+          --shadow-input: 0 1px 3px rgba(0, 0, 0, 0.1);
+          --shadow-input-focus: 0 0 0 3px rgba(99, 102, 241, 0.1);
+          --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.1);
+          --shadow-difficulty: 0 4px 16px rgba(0, 0, 0, 0.12);
+          --shadow-ai-glow: 0 0 20px rgba(99, 102, 241, 0.3);
+          
+          /* Fonts */
+          --font-sans: 'Poppins', 'Inter', sans-serif;
+          --font-game: 'Outfit', 'Poppins', sans-serif;
+          --font-mono: 'JetBrains Mono', monospace;
+          
+          /* Border Radius */
+          --radius: 12px;
+          --radius-sm: 6px;
+          --radius-md: 8px;
+          --radius-lg: 16px;
+          --radius-xl: 20px;
+          --radius-difficulty: 14px;
+          
+          /* Spacing */
+          --spacing-xs: 0.5rem;
+          --spacing-sm: 1rem;
+          --spacing-md: 1.5rem;
+          --spacing-lg: 2rem;
+          --spacing-xl: 3rem;
+          
+          /* Animation Variables */
+          --transition-fast: 0.15s ease-out;
+          --transition-normal: 0.25s ease-out;
+          --transition-slow: 0.4s ease-out;
+          --bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+          --ai-pulse: cubic-bezier(0.4, 0, 0.6, 1);
+        }
+
+        /* Global AI Setup Styles */
+        * {
+          box-sizing: border-box !important;
+        }
+
+        body {
+          font-family: var(--font-sans) !important;
+          background: var(--bg-primary) !important;
+          color: var(--text-primary) !important;
+          min-height: 100vh !important;
+          line-height: 1.6 !important;
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+
+        /* AI Setup Typography */
+        .ai-title {
+          font-family: var(--font-game) !important;
+          font-size: 2rem !important;
+          font-weight: 600 !important;
+          color: var(--text-primary) !important;
+          text-align: center !important;
+          margin-bottom: var(--spacing-xs) !important;
+          background: var(--bg-ai) !important;
+          -webkit-background-clip: text !important;
+          -webkit-text-fill-color: transparent !important;
+          background-clip: text !important;
+          animation: ai-title-glow 3s infinite !important;
+        }
+
+        @keyframes ai-title-glow {
+          0%, 100% { text-shadow: 0 0 0 rgba(99, 102, 241, 0); }
+          50% { text-shadow: 0 0 20px rgba(99, 102, 241, 0.3); }
+        }
+
+        .ai-subtitle {
+          font-size: 1rem !important;
+          color: var(--text-secondary) !important;
+          text-align: center !important;
+          margin-bottom: var(--spacing-lg) !important;
+        }
+
+        /* AI Setup Cards */
+        .ai-setup-card {
+          background: var(--bg-card) !important;
+          border-radius: var(--radius-lg) !important;
+          padding: var(--spacing-lg) !important;
+          box-shadow: var(--shadow-card) !important;
+          border: 1px solid #F1F5F9 !important;
+          transition: all var(--transition-normal) !important;
+          margin-bottom: var(--spacing-md) !important;
+        }
+
+        .ai-setup-card:hover {
+          transform: translateY(-2px) !important;
+          box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12) !important;
+        }
+
+        /* Player vs Computer Input Styles */
+        .ai-form-input {
+          width: 100% !important;
+          padding: var(--spacing-sm) var(--spacing-md) !important;
+          border: 2px solid var(--input-border) !important;
+          border-radius: var(--radius) !important;
+          background: var(--bg-input) !important;
+          font-size: 1rem !important;
+          font-weight: 500 !important;
+          transition: all var(--transition-normal) !important;
+          box-shadow: var(--shadow-input) !important;
+        }
+
+        .ai-form-input:focus {
+          outline: none !important;
+          border-color: var(--accent-color) !important;
+          box-shadow: var(--shadow-input-focus) !important;
+          background: var(--bg-card) !important;
+          transform: translateY(-1px) !important;
+        }
+
+        .ai-form-input.player {
+          border-color: var(--player-x-border) !important;
+          background: var(--player-x-bg) !important;
+        }
+
+        .ai-form-input.player:focus {
+          border-color: var(--player-x-color) !important;
+          box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+        }
+
+        .ai-form-input.computer {
+          border-color: var(--computer-o-border) !important;
+          background: var(--computer-o-bg) !important;
+          cursor: default !important;
+          font-family: var(--font-mono) !important;
+        }
+
+        /* AI Indicator */
+        .ai-indicator {
+          display: inline-flex !important;
+          align-items: center !important;
+          justify-content: center !important;
+          width: 32px !important;
+          height: 32px !important;
+          border-radius: 50% !important;
+          font-weight: bold !important;
+          font-size: 1.2rem !important;
+          color: white !important;
+          animation: ai-pulse 2s infinite !important;
+        }
+
+        .player-indicator-ai {
+          background: var(--player-x-color) !important;
+        }
+
+        .computer-indicator-ai {
+          background: var(--ai-neutral) !important;
+        }
+
+        @keyframes ai-pulse {
+          0%, 100% { 
+            transform: scale(1); 
+            box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7); 
+          }
+          50% { 
+            transform: scale(1.05); 
+            box-shadow: 0 0 0 10px rgba(99, 102, 241, 0); 
+          }
+        }
+
+        /* Difficulty Selection Cards */
+        .difficulty-container {
+          display: grid !important;
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
+          gap: var(--spacing-md) !important;
+          margin: var(--spacing-md) 0 !important;
+        }
+
+        .difficulty-card {
+          padding: var(--spacing-lg) !important;
+          border-radius: var(--radius-difficulty) !important;
+          border: 3px solid transparent !important;
+          transition: all var(--transition-normal) !important;
+          cursor: pointer !important;
+          text-align: center !important;
+          position: relative !important;
+          overflow: hidden !important;
+        }
+
+        .difficulty-card:hover {
+          transform: translateY(-4px) scale(1.02) !important;
+          box-shadow: var(--shadow-difficulty) !important;
+        }
+
+        .difficulty-card.active {
+          transform: translateY(-4px) scale(1.05) !important;
+          box-shadow: var(--shadow-difficulty) !important;
+        }
+
+        /* Easy Difficulty */
+        .difficulty-card.easy {
+          background: var(--easy-bg) !important;
+          border-color: var(--easy-border) !important;
+        }
+
+        .difficulty-card.easy.active {
+          border-color: var(--easy-text) !important;
+          background: linear-gradient(135deg, rgba(52, 211, 153, 0.15), rgba(16, 185, 129, 0.15)) !important;
+        }
+
+        .difficulty-card.easy .difficulty-title {
+          color: var(--easy-text) !important;
+        }
+
+        /* Medium Difficulty */
+        .difficulty-card.medium {
+          background: var(--medium-bg) !important;
+          border-color: var(--medium-border) !important;
+        }
+
+        .difficulty-card.medium.active {
+          border-color: var(--medium-text) !important;
+          background: linear-gradient(135deg, rgba(251, 191, 36, 0.15), rgba(245, 158, 11, 0.15)) !important;
+        }
+
+        .difficulty-card.medium .difficulty-title {
+          color: var(--medium-text) !important;
+        }
+
+        /* Hard Difficulty */
+        .difficulty-card.hard {
+          background: var(--hard-bg) !important;
+          border-color: var(--hard-border) !important;
+        }
+
+        .difficulty-card.hard.active {
+          border-color: var(--hard-text) !important;
+          background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(220, 38, 38, 0.15)) !important;
+        }
+
+        .difficulty-card.hard .difficulty-title {
+          color: var(--hard-text) !important;
+        }
+
+        /* Difficulty Card Elements */
+        .difficulty-emoji {
+          font-size: 2.5rem !important;
+          margin-bottom: var(--spacing-sm) !important;
+          display: block !important;
+        }
+
+        .difficulty-card.easy .difficulty-emoji {
+          animation: easy-float 3s ease-in-out infinite !important;
+        }
+
+        .difficulty-card.medium .difficulty-emoji {
+          animation: medium-think 2.5s ease-in-out infinite !important;
+        }
+
+        .difficulty-card.hard .difficulty-emoji {
+          animation: hard-intense 2s ease-in-out infinite !important;
+        }
+
+        @keyframes easy-float {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-8px); }
+        }
+
+        @keyframes medium-think {
+          0%, 100% { transform: rotate(-5deg); }
+          50% { transform: rotate(5deg); }
+        }
+
+        @keyframes hard-intense {
+          0%, 100% { transform: scale(1); }
+          50% { transform: scale(1.02); }
+        }
+
+        .difficulty-title {
+          font-size: 1.25rem !important;
+          font-weight: 700 !important;
+          margin-bottom: var(--spacing-xs) !important;
+        }
+
+        .difficulty-description {
+          font-size: 0.875rem !important;
+          color: var(--text-secondary) !important;
+          margin-bottom: var(--spacing-sm) !important;
+        }
+
+        /* Radio Button Styling */
+        .difficulty-radio {
+          width: 20px !important;
+          height: 20px !important;
+          border: 2px solid var(--text-muted) !important;
+          border-radius: 50% !important;
+          position: absolute !important;
+          top: var(--spacing-sm) !important;
+          right: var(--spacing-sm) !important;
+          transition: all var(--transition-fast) !important;
+        }
+
+        .difficulty-card.active .difficulty-radio {
+          background: var(--accent-color) !important;
+          border-color: var(--accent-color) !important;
+        }
+
+        .difficulty-card.active .difficulty-radio::after {
+          content: '' !important;
+          width: 8px !important;
+          height: 8px !important;
+          border-radius: 50% !important;
+          background: white !important;
+          position: absolute !important;
+          top: 50% !important;
+          left: 50% !important;
+          transform: translate(-50%, -50%) scale(1) !important;
+          animation: radio-pop 0.3s var(--bounce) !important;
+        }
+
+        @keyframes radio-pop {
+          0% { transform: translate(-50%, -50%) scale(0); }
+          100% { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        /* Difficulty Info Panel */
+        .difficulty-info {
+          background: var(--preview-bg) !important;
+          border: 2px solid var(--preview-border) !important;
+          border-radius: var(--radius-lg) !important;
+          padding: var(--spacing-lg) !important;
+          margin: var(--spacing-md) 0 !important;
+          transition: all var(--transition-normal) !important;
+        }
+
+        .difficulty-info h4 {
+          color: var(--preview-text) !important;
+          font-weight: 600 !important;
+          margin-bottom: var(--spacing-sm) !important;
+          display: flex !important;
+          align-items: center !important;
+          gap: var(--spacing-xs) !important;
+        }
+
+        .difficulty-features-list {
+          list-style: none !important;
+          padding: 0 !important;
+          margin: var(--spacing-sm) 0 !important;
+        }
+
+        .difficulty-features-list li {
+          padding: var(--spacing-xs) 0 !important;
+          color: var(--preview-text) !important;
+          font-weight: 500 !important;
+          display: flex !important;
+          align-items: center !important;
+          gap: var(--spacing-xs) !important;
+        }
+
+        .difficulty-tip {
+          background: rgba(99, 102, 241, 0.1) !important;
+          border: 1px solid rgba(99, 102, 241, 0.2) !important;
+          border-radius: var(--radius) !important;
+          padding: var(--spacing-sm) !important;
+          margin-top: var(--spacing-sm) !important;
+          color: var(--text-ai) !important;
+          font-weight: 500 !important;
+        }
+
+        /* AI Preview Card */
+        .ai-preview-card {
+          background: var(--preview-bg) !important;
+          border: 2px solid var(--preview-border) !important;
+          border-radius: var(--radius-lg) !important;
+          padding: var(--spacing-lg) !important;
+          margin: var(--spacing-md) 0 !important;
+        }
+
+        .ai-preview-item {
+          display: flex !important;
+          justify-content: space-between !important;
+          align-items: center !important;
+          padding: var(--spacing-xs) 0 !important;
+          color: var(--preview-text) !important;
+          font-weight: 500 !important;
+        }
+
+        /* AI Buttons */
+        .btn-ai {
+          padding: var(--spacing-sm) var(--spacing-lg) !important;
+          border-radius: var(--radius) !important;
+          border: none !important;
+          font-weight: 600 !important;
+          font-size: 1rem !important;
+          cursor: pointer !important;
+          transition: all var(--transition-normal) !important;
+          box-shadow: var(--shadow-card) !important;
+          text-decoration: none !important;
+          display: inline-flex !important;
+          align-items: center !important;
+          justify-content: center !important;
+          gap: var(--spacing-xs) !important;
+          min-height: 48px !important;
+          position: relative !important;
+          overflow: hidden !important;
+        }
+
+        .btn-ai:hover {
+          transform: translateY(-2px) !important;
+          box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15) !important;
+        }
+
+        .btn-ai:active {
+          transform: translateY(0) !important;
+        }
+
+        .btn-back-ai {
+          background: var(--btn-back) !important;
+          color: var(--text-white) !important;
+        }
+
+        .btn-challenge {
+          background: var(--btn-challenge) !important;
+          color: var(--text-white) !important;
+          box-shadow: var(--shadow-ai-glow) !important;
+        }
+
+        .btn-challenge:hover {
+          box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3) !important;
+        }
+
+        /* Animations */
+        .ai-slide-in {
+          animation: aiSlideIn 0.6s ease-out forwards;
+          opacity: 0;
+          transform: translateX(-30px);
+        }
+
+        .ai-slide-in-delay {
+          animation: aiSlideIn 0.6s ease-out 0.15s forwards;
+          opacity: 0;
+          transform: translateX(-30px);
+        }
+
+        @keyframes aiSlideIn {
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+
+        .ai-fade-up {
+          animation: aiFadeUp 0.7s ease-out forwards;
+          opacity: 0;
+          transform: translateY(30px);
+        }
+
+        .ai-fade-up-delay {
+          animation: aiFadeUp 0.7s ease-out 0.2s forwards;
+          opacity: 0;
+          transform: translateY(30px);
+        }
+
+        @keyframes aiFadeUp {
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        /* Form Labels */
+        .ai-form-label {
+          display: flex !important;
+          align-items: center !important;
+          gap: var(--spacing-xs) !important;
+          font-weight: 600 !important;
+          font-size: 1rem !important;
+          margin-bottom: var(--spacing-xs) !important;
+          color: var(--text-primary) !important;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+          .ai-title {
+            font-size: 1.75rem !important;
+          }
+          
+          .difficulty-container {
+            grid-template-columns: 1fr !important;
+          }
+          
+          .difficulty-card {
+            padding: var(--spacing-md) !important;
+          }
+          
+          .ai-setup-card {
+            padding: var(--spacing-md) !important;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .ai-title {
+            font-size: 1.5rem !important;
+          }
+          
+          .difficulty-emoji {
+            font-size: 2rem !important;
+          }
+          
+          .ai-form-input {
+            padding: var(--spacing-xs) var(--spacing-sm) !important;
+          }
+          
+          .btn-ai {
+            min-height: 44px !important;
+            padding: var(--spacing-xs) var(--spacing-md) !important;
+          }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50">
+    <!-- Main Container -->
+    <div class="min-h-screen flex flex-col items-center justify-center p-4 space-y-6">
+        
+        <!-- Header Section -->
+        <header class="text-center ai-slide-in">
+            <h1 class="ai-title">
+                🤖 vs COMPUTER 🤖
+            </h1>
+            <p class="ai-subtitle">
+                Challenge the AI Opponent
+            </p>
+            
+            <!-- Back Button -->
+            <button onclick="goBack()" class="btn-ai btn-secondary mb-4">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                Back to Menu
+            </button>
+        </header>
+
+        <!-- Main Setup Container -->
+        <main class="w-full max-w-3xl space-y-6">
+            
+            <!-- Player vs Computer Input Section -->
+            <section class="ai-setup-card ai-slide-in-delay">
+                <h3 class="text-lg font-semibold mb-4 text-center">👤 vs 🤖 Player Setup</h3>
+                
+                <!-- Human Player Input -->
+                <div class="mb-4">
+                    <label class="ai-form-label">
+                        <span class="ai-indicator player-indicator-ai">✕</span>
+                        Your Name (X - Red)
+                    </label>
+                    <input 
+                        type="text" 
+                        id="player-name" 
+                        class="ai-form-input player" 
+                        placeholder="Enter your name"
+                        maxlength="20"
+                        value=""
+                    >
+                    <div id="player-message" class="message-container"></div>
+                </div>
+
+                <!-- Computer Display -->
+                <div class="mb-4">
+                    <label class="ai-form-label">
+                        <span class="ai-indicator computer-indicator-ai">🤖</span>
+                        Computer (O - Blue)
+                    </label>
+                    <input 
+                        type="text" 
+                        class="ai-form-input computer" 
+                        value="🤖 Computer AI - Ready to Challenge!"
+                        readonly
+                        disabled
+                    >
+                </div>
+            </section>
+
+            <!-- AI Difficulty Selection -->
+            <section class="ai-setup-card ai-fade-up">
+                <h3 class="text-lg font-semibold mb-4 text-center">🤖 Choose AI Difficulty</h3>
+                
+                <div class="difficulty-container">
+                    
+                    <!-- Easy Difficulty -->
+                    <div class="difficulty-card easy" onclick="selectDifficulty('easy')" id="easy-card">
+                        <div class="difficulty-radio" id="easy-radio"></div>
+                        <span class="difficulty-emoji">😊</span>
+                        <div class="difficulty-title">EASY</div>
+                        <div class="difficulty-description">Random moves<br>Fun & casual</div>
+                    </div>
+
+                    <!-- Medium Difficulty -->
+                    <div class="difficulty-card medium" onclick="selectDifficulty('medium')" id="medium-card">
+                        <div class="difficulty-radio" id="medium-radio"></div>
+                        <span class="difficulty-emoji">🤔</span>
+                        <div class="difficulty-title">MEDIUM</div>
+                        <div class="difficulty-description">Basic strategy<br>Some tactics</div>
+                    </div>
+
+                    <!-- Hard Difficulty -->
+                    <div class="difficulty-card hard active" onclick="selectDifficulty('hard')" id="hard-card">
+                        <div class="difficulty-radio" id="hard-radio"></div>
+                        <span class="difficulty-emoji">🧠</span>
+                        <div class="difficulty-title">HARD</div>
+                        <div class="difficulty-description">Perfect minimax<br>Unbeatable</div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Difficulty Explanation -->
+            <section class="difficulty-info ai-fade-up-delay" id="difficulty-info">
+                <h4 id="difficulty-info-title">
+                    🧠 Hard Difficulty - Perfect AI
+                </h4>
+                
+                <ul class="difficulty-features-list" id="difficulty-features">
+                    <li>• Uses minimax algorithm</li>
+                    <li>• Calculates all possible moves</li>
+                    <li>• Never makes mistakes</li>
+                    <li>• Extremely challenging</li>
+                    <li>• Good for experienced players</li>
+                </ul>
+                
+                <div class="difficulty-tip" id="difficulty-tip">
+                    💡 Tip: Try to force a draw! The AI will never lose.
+                </div>
+            </section>
+
+            <!-- Game Preview -->
+            <section class="ai-preview-card ai-fade-up-delay" id="preview-section">
+                <h3 class="text-lg font-semibold mb-4 text-center text-indigo-700">📋 Match Summary</h3>
+                
+                <div class="space-y-2">
+                    <div class="ai-preview-item">
+                        <span>Mode:</span>
+                        <span>Human vs Computer</span>
+                    </div>
+                    <div class="ai-preview-item">
+                        <span>Player:</span>
+                        <span id="preview-player">Player <span class="text-red-500">(✕ Red)</span></span>
+                    </div>
+                    <div class="ai-preview-item">
+                        <span>AI Opponent:</span>
+                        <span id="preview-ai">Computer <span class="text-blue-500">(🤖 Blue)</span> - <span id="preview-difficulty">Hard</span></span>
+                    </div>
+                    <div class="ai-preview-item">
+                        <span>First Move:</span>
+                        <span id="preview-first">Player</span>
+                    </div>
+                </div>
+
+                <div class="mt-4 p-3 bg-indigo-100 rounded-lg text-center">
+                    <span class="text-indigo-700 font-medium" id="ready-status">🤖 Ready to challenge the AI!</span>
+                </div>
+            </section>
+
+            <!-- Action Buttons -->
+            <section class="flex flex-col sm:flex-row gap-4 justify-between ai-fade-up-delay">
+                <button onclick="goBack()" class="btn-ai btn-back-ai flex-1">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    Back
+                </button>
+                
+                <button onclick="challengeAI()" class="btn-ai btn-challenge flex-1" id="challenge-button">
+                    <i data-lucide="zap" class="w-4 h-4"></i>
+                    Challenge AI
+                </button>
+            </section>
+
+        </main>
+
+    </div>
+
+    <script>
+        // AI Setup Manager
+        class AISetup {
+            constructor() {
+                this.playerName = '';
+                this.difficulty = 'hard';
+                this.difficultyInfo = {
+                    easy: {
+                        title: '😊 Easy Difficulty - Friendly AI',
+                        features: [
+                            '• Makes random moves',
+                            '• No strategic planning',
+                            '• Great for beginners',
+                            '• Fun and relaxed gameplay',
+                            '• High chance of winning'
+                        ],
+                        tip: '💡 Tip: Perfect for learning the game and having fun!'
+                    },
+                    medium: {
+                        title: '🤔 Medium Difficulty - Smart AI',
+                        features: [
+                            '• Uses basic strategies',
+                            '• Blocks obvious wins',
+                            '• Creates simple threats',
+                            '• Balanced challenge',
+                            '• Good for intermediate players'
+                        ],
+                        tip: '💡 Tip: Think one step ahead to outsmart the AI!'
+                    },
+                    hard: {
+                        title: '🧠 Hard Difficulty - Perfect AI',
+                        features: [
+                            '• Uses minimax algorithm',
+                            '• Calculates all possible moves',
+                            '• Never makes mistakes',
+                            '• Extremely challenging',
+                            '• Good for experienced players'
+                        ],
+                        tip: '💡 Tip: Try to force a draw! The AI will never lose.'
+                    }
+                };
+                
+                this.initializeEventListeners();
+                this.updatePreview();
+                this.loadSavedData();
+                this.updateDifficultyInfo();
+            }
+
+            initializeEventListeners() {
+                // Player name input
+                document.getElementById('player-name').addEventListener('input', (e) => {
+                    this.playerName = e.target.value.trim();
+                    this.validatePlayerName();
+                    this.updatePreview();
+                });
+            }
+
+            validatePlayerName() {
+                const input = document.getElementById('player-name');
+                const messageContainer = document.getElementById('player-message');
+                
+                // Clear previous messages
+                messageContainer.innerHTML = '';
+                input.classList.remove('error', 'success');
+
+                if (this.playerName.length === 0) {
+                    return true; // Allow empty (will use default)
+                }
+
+                if (this.playerName.length < 2) {
+                    this.showValidationMessage(messageContainer, 'Name must be at least 2 characters', 'error');
+                    input.classList.add('error');
+                    return false;
+                }
+
+                if (this.playerName.length > 20) {
+                    this.showValidationMessage(messageContainer, 'Name must be less than 20 characters', 'error');
+                    input.classList.add('error');
+                    return false;
+                }
+
+                // Success
+                this.showValidationMessage(messageContainer, '✓ Ready to challenge the AI!', 'success');
+                input.classList.add('success');
+                return true;
+            }
+
+            showValidationMessage(container, message, type) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `${type}-message`;
+                messageDiv.style.color = type === 'error' ? 'var(--danger-color)' : 'var(--success-color)';
+                messageDiv.style.fontSize = '0.875rem';
+                messageDiv.style.marginTop = 'var(--spacing-xs)';
+                messageDiv.style.display = 'flex';
+                messageDiv.style.alignItems = 'center';
+                messageDiv.style.gap = 'var(--spacing-xs)';
+                
+                if (type === 'error') {
+                    messageDiv.innerHTML = `<i data-lucide="alert-circle" class="w-4 h-4"></i> ${message}`;
+                } else {
+                    messageDiv.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4"></i> ${message}`;
+                }
+                
+                container.appendChild(messageDiv);
+                
+                // Re-initialize lucide icons for new elements
+                lucide.createIcons();
+            }
+
+            selectDifficulty(difficulty) {
+                this.difficulty = difficulty;
+                
+                // Update card states
+                ['easy', 'medium', 'hard'].forEach(diff => {
+                    const card = document.getElementById(`${diff}-card`);
+                    if (diff === difficulty) {
+                        card.classList.add('active');
+                    } else {
+                        card.classList.remove('active');
+                    }
+                });
+
+                this.updateDifficultyInfo();
+                this.updatePreview();
+                this.saveData();
+            }
+
+            updateDifficultyInfo() {
+                const info = this.difficultyInfo[this.difficulty];
+                
+                document.getElementById('difficulty-info-title').textContent = info.title;
+                
+                const featuresList = document.getElementById('difficulty-features');
+                featuresList.innerHTML = '';
+                info.features.forEach(feature => {
+                    const li = document.createElement('li');
+                    li.textContent = feature;
+                    featuresList.appendChild(li);
+                });
+                
+                document.getElementById('difficulty-tip').textContent = info.tip;
+            }
+
+            updatePreview() {
+                // Update player name
+                const playerName = this.playerName || 'Player';
+                document.getElementById('preview-player').innerHTML = 
+                    `${playerName} <span class="text-red-500">(✕ Red)</span>`;
+
+                // Update difficulty
+                document.getElementById('preview-difficulty').textContent = 
+                    this.difficulty.charAt(0).toUpperCase() + this.difficulty.slice(1);
+
+                // Update first player
+                document.getElementById('preview-first').textContent = playerName;
+
+                // Update ready status
+                const readyStatus = document.getElementById('ready-status');
+                if (this.validatePlayerName()) {
+                    readyStatus.innerHTML = '🤖 Ready to challenge the AI!';
+                    readyStatus.className = 'text-indigo-700 font-medium';
+                    document.getElementById('challenge-button').disabled = false;
+                    document.getElementById('challenge-button').style.opacity = '1';
+                } else {
+                    readyStatus.innerHTML = '⚠️ Please check your name';
+                    readyStatus.className = 'text-orange-700 font-medium';
+                    document.getElementById('challenge-button').disabled = true;
+                    document.getElementById('challenge-button').style.opacity = '0.6';
+                }
+            }
+
+            loadSavedData() {
+                // Load from localStorage if available
+                const saved = localStorage.getItem('tictactoeAISetup');
+                if (saved) {
+                    const data = JSON.parse(saved);
+                    this.playerName = data.playerName || '';
+                    this.difficulty = data.difficulty || 'hard';
+
+                    // Update UI
+                    document.getElementById('player-name').value = this.playerName;
+                    this.selectDifficulty(this.difficulty);
+                }
+            }
+
+            saveData() {
+                const data = {
+                    playerName: this.playerName,
+                    difficulty: this.difficulty
+                };
+                localStorage.setItem('tictactoeAISetup', JSON.stringify(data));
+            }
+
+            getGameData() {
+                return {
+                    mode: 'computer',
+                    playerName: this.playerName || 'Player',
+                    aiDifficulty: this.difficulty,
+                    firstPlayer: 'player'
+                };
+            }
+        }
+
+        // Initialize AI setup manager
+        const aiSetup = new AISetup();
+
+        // Global functions
+        function selectDifficulty(difficulty) {
+            aiSetup.selectDifficulty(difficulty);
+        }
+
+        function goBack() {
+            // Save current data before leaving
+            aiSetup.saveData();
+            
+            // Add animation
+            document.body.style.opacity = '0';
+            document.body.style.transform = 'translateX(-20px)';
+            
+            setTimeout(() => {
+                // In a real app, this would navigate back
+                alert('🔙 Returning to main menu...');
+                // window.location.href = 'main_menu_1.html';
+            }, 300);
+        }
+
+        function challengeAI() {
+            if (!aiSetup.validatePlayerName()) {
+                alert('⚠️ Please fix the validation errors before challenging the AI.');
+                return;
+            }
+
+            // Save game data
+            aiSetup.saveData();
+            const gameData = aiSetup.getGameData();
+            localStorage.setItem('currentGameData', JSON.stringify(gameData));
+
+            // Add loading animation
+            const challengeButton = document.getElementById('challenge-button');
+            challengeButton.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Initializing AI...';
+            challengeButton.disabled = true;
+
+            setTimeout(() => {
+                const difficultyName = gameData.aiDifficulty.charAt(0).toUpperCase() + gameData.aiDifficulty.slice(1);
+                alert(`🤖 AI Challenge Starting!\n\n${gameData.playerName} vs Computer AI\nDifficulty: ${difficultyName}\nFirst move: ${gameData.playerName}\n\nGood luck against the AI!`);
+                // window.location.href = 'game_board_ai.html';
+            }, 2000);
+        }
+
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Add some demo data after a delay
+        setTimeout(() => {
+            if (!aiSetup.playerName) {
+                // Pre-fill with demo data for showcase
+                document.getElementById('player-name').value = 'John';
+                aiSetup.playerName = 'John';
+                aiSetup.updatePreview();
+            }
+        }, 2000);
+
+        // Add click ripple effect
+        document.querySelectorAll('.difficulty-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                const ripple = document.createElement('div');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.cssText = `
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(99, 102, 241, 0.3);
+                    transform: scale(0);
+                    animation: ripple 0.6s linear;
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${x}px;
+                    top: ${y}px;
+                    pointer-events: none;
+                `;
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+
+        // CSS for ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(2);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

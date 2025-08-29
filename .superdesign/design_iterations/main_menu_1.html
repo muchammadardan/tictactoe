@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 Tic Tac Toe Game</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    
+    <style>
+        :root {
+          /* Player Colors - Vibrant and Fun */
+          --player-x-color: #EF4444;           /* Bright Red for X */
+          --player-o-color: #3B82F6;           /* Bright Blue for O */
+          --player-x-bg: rgba(239, 68, 68, 0.1);
+          --player-o-bg: rgba(59, 130, 246, 0.1);
+          
+          /* Background Colors - Clean and Easy on Eyes */
+          --bg-primary: #FFFFFF;                /* White background */
+          --bg-secondary: #F1F5F9;             /* Light background */
+          --bg-card: #FFFFFF;                  /* Card background */
+          --bg-glass: rgba(255, 255, 255, 0.9);
+          
+          /* Button Colors - Colorful and Engaging */
+          --btn-quick: linear-gradient(135deg, #FF6B6B, #FF8E53);      /* Red-Orange */
+          --btn-tournament: linear-gradient(135deg, #4ECDC4, #44A08D); /* Teal-Green */
+          --btn-computer: linear-gradient(135deg, #A8EDEA, #FED6E3);   /* Mint-Pink */
+          --btn-stats: linear-gradient(135deg, #FFE259, #FFA751);      /* Yellow-Orange */
+          
+          /* UI Colors - Fun and Bright */
+          --accent-color: #10B981;             /* Success green */
+          --warning-color: #F59E0B;            /* Warning orange */
+          --danger-color: #EF4444;             /* Error red */
+          --celebration-color: #F59E0B;        /* Gold celebration */
+          
+          /* Text Colors */
+          --text-primary: #1E293B;             /* Dark text */
+          --text-secondary: #64748B;           /* Secondary text */
+          --text-muted: #94A3B8;               /* Muted text */
+          --text-white: #FFFFFF;               /* White text */
+          --text-game-title: linear-gradient(135deg, #667eea, #764ba2);
+          
+          /* Fun Shadow Effects */
+          --shadow-button: 0 4px 15px rgba(0, 0, 0, 0.2);
+          --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.1);
+          --shadow-glow: 0 0 20px rgba(102, 126, 234, 0.3);
+          
+          /* Fonts - Playful and Modern */
+          --font-sans: 'Poppins', 'Inter', sans-serif;
+          --font-serif: 'Merriweather', serif;
+          --font-mono: 'JetBrains Mono', monospace;
+          --font-game: 'Outfit', 'Poppins', sans-serif;
+          
+          /* Border Radius - Rounded and Fun */
+          --radius: 16px;
+          --radius-sm: 8px;
+          --radius-md: 12px;
+          --radius-lg: 20px;
+          --radius-xl: 24px;
+          --radius-full: 50px;
+          
+          /* Spacing - Consistent and Playful */
+          --spacing: 0.25rem;
+          --spacing-xs: 0.5rem;
+          --spacing-sm: 1rem;
+          --spacing-md: 1.5rem;
+          --spacing-lg: 2rem;
+          --spacing-xl: 3rem;
+          
+          /* Animation Variables */
+          --transition-fast: 0.15s ease-out;
+          --transition-normal: 0.3s ease-out;
+          --transition-slow: 0.5s ease-out;
+          --bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+          
+          /* Game Board Colors */
+          --grid-line-color: #CBD5E1;
+          --grid-hover-color: rgba(102, 126, 234, 0.1);
+          --winning-line-color: #F59E0B;
+          
+          /* Statistics Colors */
+          --stat-win-color: #10B981;
+          --stat-loss-color: #EF4444;
+          --stat-draw-color: #6B7280;
+          --stat-streak-color: #F59E0B;
+        }
+
+        /* Global Styles */
+        * {
+          box-sizing: border-box !important;
+        }
+
+        body {
+          font-family: var(--font-sans) !important;
+          background: var(--bg-primary) !important;
+          color: var(--text-primary) !important;
+          min-height: 100vh !important;
+          line-height: 1.6 !important;
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+
+        /* Typography */
+        .game-title {
+          font-family: var(--font-game) !important;
+          font-size: 2.5rem !important;
+          font-weight: 700 !important;
+          background: var(--text-game-title) !important;
+          -webkit-background-clip: text !important;
+          -webkit-text-fill-color: transparent !important;
+          background-clip: text !important;
+          text-align: center !important;
+          margin-bottom: var(--spacing-md) !important;
+        }
+
+        /* Button Styles */
+        .btn-game {
+          padding: var(--spacing-sm) var(--spacing-lg) !important;
+          border-radius: var(--radius) !important;
+          border: none !important;
+          font-weight: 600 !important;
+          font-size: 1rem !important;
+          cursor: pointer !important;
+          transition: all var(--transition-normal) !important;
+          box-shadow: var(--shadow-button) !important;
+          text-decoration: none !important;
+          display: inline-flex !important;
+          align-items: center !important;
+          justify-content: center !important;
+          gap: var(--spacing-xs) !important;
+          min-height: 80px !important;
+          position: relative !important;
+          overflow: hidden !important;
+          width: 100% !important;
+          flex-direction: column !important;
+        }
+
+        .btn-game:hover {
+          transform: translateY(-2px) scale(1.05) !important;
+          box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25) !important;
+        }
+
+        .btn-game:active {
+          transform: translateY(0) scale(0.98) !important;
+        }
+
+        .btn-quick {
+          background: var(--btn-quick) !important;
+          color: var(--text-white) !important;
+        }
+
+        .btn-tournament {
+          background: var(--btn-tournament) !important;
+          color: var(--text-white) !important;
+        }
+
+        .btn-computer {
+          background: var(--btn-computer) !important;
+          color: var(--text-primary) !important;
+        }
+
+        .btn-stats {
+          background: var(--btn-stats) !important;
+          color: var(--text-white) !important;
+        }
+
+        /* Card Styles */
+        .card-glass {
+          background: var(--bg-glass) !important;
+          backdrop-filter: blur(15px) !important;
+          border: 1px solid rgba(255, 255, 255, 0.2) !important;
+          border-radius: var(--radius-lg) !important;
+          padding: var(--spacing-lg) !important;
+          box-shadow: var(--shadow-card) !important;
+          transition: all var(--transition-normal) !important;
+        }
+
+        .card-stats {
+          background: var(--bg-card) !important;
+          border-radius: var(--radius-lg) !important;
+          padding: var(--spacing-lg) !important;
+          box-shadow: var(--shadow-card) !important;
+          transition: all var(--transition-normal) !important;
+        }
+
+        .card-stats:hover {
+          transform: translateY(-4px) !important;
+          box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15) !important;
+        }
+
+        /* Statistics Styles */
+        .stat-item {
+          display: flex !important;
+          align-items: center !important;
+          gap: var(--spacing-xs) !important;
+          padding: var(--spacing-xs) var(--spacing-sm) !important;
+          border-radius: var(--radius-sm) !important;
+          transition: all var(--transition-fast) !important;
+        }
+
+        .stat-item:hover {
+          background: rgba(102, 126, 234, 0.1) !important;
+          transform: scale(1.02) !important;
+        }
+
+        .stat-win {
+          color: var(--stat-win-color) !important;
+        }
+
+        .stat-loss {
+          color: var(--stat-loss-color) !important;
+        }
+
+        .stat-draw {
+          color: var(--stat-draw-color) !important;
+        }
+
+        .stat-streak {
+          color: var(--stat-streak-color) !important;
+        }
+
+        /* Animations */
+        .fade-in {
+          animation: fadeIn 0.8s ease-out forwards;
+          opacity: 0;
+          transform: translateY(40px);
+        }
+
+        .fade-in-delay {
+          animation: fadeIn 0.8s ease-out 0.2s forwards;
+          opacity: 0;
+          transform: translateY(40px);
+        }
+
+        @keyframes fadeIn {
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        .bounce-emoji {
+          animation: bounceEmoji 2s infinite;
+        }
+
+        @keyframes bounceEmoji {
+          0%, 20%, 50%, 80%, 100% {
+            transform: translateY(0);
+          }
+          40% {
+            transform: translateY(-10px);
+          }
+          60% {
+            transform: translateY(-5px);
+          }
+        }
+
+        .pulse-title {
+          animation: pulseTitle 3s infinite;
+        }
+
+        @keyframes pulseTitle {
+          0% {
+            text-shadow: 0 0 0 rgba(102, 126, 234, 0.7);
+          }
+          70% {
+            text-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
+          }
+          100% {
+            text-shadow: 0 0 0 rgba(102, 126, 234, 0);
+          }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+          .game-title {
+            font-size: 2rem !important;
+          }
+          
+          .btn-game {
+            min-height: 70px !important;
+            font-size: 0.9rem !important;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .game-title {
+            font-size: 1.75rem !important;
+          }
+          
+          .btn-game {
+            min-height: 60px !important;
+            padding: var(--spacing-xs) var(--spacing-sm) !important;
+          }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Main Container -->
+    <div class="min-h-screen flex flex-col items-center justify-center p-4 space-y-8">
+        
+        <!-- Header Section -->
+        <header class="text-center fade-in">
+            <h1 class="game-title pulse-title">
+                🎮 TIC TAC TOE GAME 🎮
+            </h1>
+            <p class="text-gray-600 text-lg font-medium">
+                <span class="bounce-emoji">⭕</span> 
+                Ready to Play? 
+                <span class="bounce-emoji">❌</span>
+            </p>
+        </header>
+
+        <!-- Main Buttons Grid -->
+        <main class="w-full max-w-2xl fade-in-delay">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Quick Game Button -->
+                <button onclick="startQuickGame()" class="btn-game btn-quick group">
+                    <span class="text-2xl mb-2">🎯</span>
+                    <span class="text-lg font-bold">QUICK GAME</span>
+                    <span class="text-sm opacity-90">Start Playing Now</span>
+                </button>
+
+                <!-- Tournament Button -->
+                <button onclick="startTournament()" class="btn-game btn-tournament group">
+                    <span class="text-2xl mb-2">🏆</span>
+                    <span class="text-lg font-bold">TOURNAMENT</span>
+                    <span class="text-sm opacity-90">Best of 1-10 Rounds</span>
+                </button>
+
+                <!-- vs Computer Button -->
+                <button onclick="startVsComputer()" class="btn-game btn-computer group">
+                    <span class="text-2xl mb-2">🤖</span>
+                    <span class="text-lg font-bold">vs COMPUTER</span>
+                    <span class="text-sm opacity-90">Easy / Medium / Hard</span>
+                </button>
+
+                <!-- Statistics Button -->
+                <button onclick="showStats()" class="btn-game btn-stats group">
+                    <span class="text-2xl mb-2">📊</span>
+                    <span class="text-lg font-bold">STATISTICS</span>
+                    <span class="text-sm opacity-90">View Records & Settings</span>
+                </button>
+
+            </div>
+        </main>
+
+        <!-- Statistics Panel -->
+        <section class="w-full max-w-2xl fade-in-delay">
+            <div class="card-stats">
+                <h3 class="text-xl font-bold text-center mb-4 flex items-center justify-center gap-2">
+                    📈 <span>OVERALL PERFORMANCE</span>
+                </h3>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    
+                    <!-- Player 1 Wins -->
+                    <div class="stat-item stat-win">
+                        <span class="text-xl">🏅</span>
+                        <div>
+                            <div class="font-bold" id="player1-wins">0</div>
+                            <div class="text-xs text-gray-600" id="player1-name">Player 1</div>
+                        </div>
+                    </div>
+
+                    <!-- Player 2 Wins -->
+                    <div class="stat-item stat-loss">
+                        <span class="text-xl">🏅</span>
+                        <div>
+                            <div class="font-bold" id="player2-wins">0</div>
+                            <div class="text-xs text-gray-600" id="player2-name">Player 2</div>
+                        </div>
+                    </div>
+
+                    <!-- Total Games -->
+                    <div class="stat-item stat-draw">
+                        <span class="text-xl">🎮</span>
+                        <div>
+                            <div class="font-bold" id="total-games">0</div>
+                            <div class="text-xs text-gray-600">Total Games</div>
+                        </div>
+                    </div>
+
+                    <!-- Win Streak -->
+                    <div class="stat-item stat-streak">
+                        <span class="text-xl">🔥</span>
+                        <div>
+                            <div class="font-bold" id="win-streak">0</div>
+                            <div class="text-xs text-gray-600">Win Streak</div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Additional Stats Row -->
+                <div class="grid grid-cols-2 gap-4 mt-4">
+                    
+                    <!-- Draws -->
+                    <div class="stat-item stat-draw">
+                        <span class="text-xl">🤝</span>
+                        <div>
+                            <div class="font-bold" id="total-draws">0</div>
+                            <div class="text-xs text-gray-600">Draws</div>
+                        </div>
+                    </div>
+
+                    <!-- Last Winner -->
+                    <div class="stat-item">
+                        <span class="text-xl">⚡</span>
+                        <div>
+                            <div class="font-bold text-sm" id="last-winner">-</div>
+                            <div class="text-xs text-gray-600">Last Winner</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-gray-500 text-sm fade-in-delay">
+            Made with ❤️ for Tic Tac Toe lovers
+        </footer>
+
+    </div>
+
+    <script>
+        // Game Statistics Management
+        class GameStats {
+            constructor() {
+                this.loadStats();
+            }
+
+            loadStats() {
+                const saved = localStorage.getItem('tictactoeStats');
+                if (saved) {
+                    const stats = JSON.parse(saved);
+                    this.player1Name = stats.player1Name || 'Player 1';
+                    this.player2Name = stats.player2Name || 'Player 2';
+                    this.player1Wins = stats.player1Wins || 0;
+                    this.player2Wins = stats.player2Wins || 0;
+                    this.totalGames = stats.totalGames || 0;
+                    this.totalDraws = stats.totalDraws || 0;
+                    this.winStreak = stats.winStreak || 0;
+                    this.lastWinner = stats.lastWinner || '-';
+                } else {
+                    this.resetStats();
+                }
+                this.updateDisplay();
+            }
+
+            saveStats() {
+                const stats = {
+                    player1Name: this.player1Name,
+                    player2Name: this.player2Name,
+                    player1Wins: this.player1Wins,
+                    player2Wins: this.player2Wins,
+                    totalGames: this.totalGames,
+                    totalDraws: this.totalDraws,
+                    winStreak: this.winStreak,
+                    lastWinner: this.lastWinner
+                };
+                localStorage.setItem('tictactoeStats', JSON.stringify(stats));
+            }
+
+            resetStats() {
+                this.player1Name = 'Player 1';
+                this.player2Name = 'Player 2';
+                this.player1Wins = 0;
+                this.player2Wins = 0;
+                this.totalGames = 0;
+                this.totalDraws = 0;
+                this.winStreak = 0;
+                this.lastWinner = '-';
+            }
+
+            updateDisplay() {
+                document.getElementById('player1-name').textContent = this.player1Name;
+                document.getElementById('player2-name').textContent = this.player2Name;
+                document.getElementById('player1-wins').textContent = this.player1Wins;
+                document.getElementById('player2-wins').textContent = this.player2Wins;
+                document.getElementById('total-games').textContent = this.totalGames;
+                document.getElementById('total-draws').textContent = this.totalDraws;
+                document.getElementById('win-streak').textContent = this.winStreak;
+                document.getElementById('last-winner').textContent = this.lastWinner;
+            }
+
+            addWin(playerName) {
+                if (playerName === this.player1Name) {
+                    this.player1Wins++;
+                } else if (playerName === this.player2Name) {
+                    this.player2Wins++;
+                }
+                this.totalGames++;
+                this.lastWinner = playerName;
+                
+                if (this.lastWinner === playerName) {
+                    this.winStreak++;
+                } else {
+                    this.winStreak = 1;
+                }
+                
+                this.saveStats();
+                this.updateDisplay();
+            }
+
+            addDraw() {
+                this.totalDraws++;
+                this.totalGames++;
+                this.winStreak = 0;
+                this.lastWinner = 'Draw';
+                this.saveStats();
+                this.updateDisplay();
+            }
+        }
+
+        // Initialize game statistics
+        const gameStats = new GameStats();
+
+        // Button click handlers
+        function startQuickGame() {
+            // Add click animation
+            animateButtonClick(event.target);
+            
+            // Simulate navigation (replace with actual navigation later)
+            setTimeout(() => {
+                alert('🎯 Quick Game Mode\n\nNavigating to player setup...');
+                // window.location.href = 'player-setup.html?mode=quick';
+            }, 300);
+        }
+
+        function startTournament() {
+            animateButtonClick(event.target);
+            
+            setTimeout(() => {
+                alert('🏆 Tournament Mode\n\nNavigating to tournament setup...');
+                // window.location.href = 'player-setup.html?mode=tournament';
+            }, 300);
+        }
+
+        function startVsComputer() {
+            animateButtonClick(event.target);
+            
+            setTimeout(() => {
+                alert('🤖 vs Computer Mode\n\nNavigating to AI setup...');
+                // window.location.href = 'computer-setup.html';
+            }, 300);
+        }
+
+        function showStats() {
+            animateButtonClick(event.target);
+            
+            setTimeout(() => {
+                alert('📊 Statistics & Settings\n\nNavigating to detailed stats...');
+                // window.location.href = 'statistics.html';
+            }, 300);
+        }
+
+        // Button animation helper
+        function animateButtonClick(button) {
+            button.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                button.style.transform = '';
+            }, 150);
+        }
+
+        // Add ripple effect on button clicks
+        document.querySelectorAll('.btn-game').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('div');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.cssText = `
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(255, 255, 255, 0.3);
+                    transform: scale(0);
+                    animation: ripple 0.6s linear;
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${x}px;
+                    top: ${y}px;
+                `;
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+
+        // CSS for ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(2);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Demo: Add some sample data for demonstration
+        setTimeout(() => {
+            if (gameStats.totalGames === 0) {
+                // Add some demo data
+                gameStats.player1Name = 'John';
+                gameStats.player2Name = 'Sarah';
+                gameStats.player1Wins = 15;
+                gameStats.player2Wins = 12;
+                gameStats.totalGames = 30;
+                gameStats.totalDraws = 3;
+                gameStats.winStreak = 4;
+                gameStats.lastWinner = 'John';
+                gameStats.updateDisplay();
+            }
+        }, 1000);
+
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>

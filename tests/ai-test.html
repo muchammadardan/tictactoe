@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Testing Suite - Tic Tac Toe</title>
+    
+    <!-- Dependencies -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    
+    <!-- App Styles -->
+    <link rel="stylesheet" href="../src/styles/theme.css">
+    <link rel="stylesheet" href="../src/styles/components.css">
+    <link rel="stylesheet" href="../src/styles/animations.css">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            min-height: 100vh;
+            margin: 0;
+        }
+        
+        .test-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 30px;
+        }
+        
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .test-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .test-btn {
+            background: #4ECDC4;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .test-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .test-btn.easy { background: #10B981; }
+        .test-btn.medium { background: #F59E0B; }
+        .test-btn.hard { background: #EF4444; }
+        .test-btn.primary { background: #667eea; }
+        
+        .test-results {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            font-family: monospace;
+            font-size: 14px;
+            min-height: 150px;
+            white-space: pre-wrap;
+            overflow-y: auto;
+            max-height: 300px;
+        }
+        
+        .ai-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            background: var(--grid-line-color);
+            border-radius: 8px;
+            padding: 8px;
+            max-width: 200px;
+            margin: 15px auto;
+        }
+        
+        .ai-cell {
+            background: white;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 4px;
+        }
+        
+        .ai-cell.x { color: #EF4444; }
+        .ai-cell.o { color: #3B82F6; }
+        .ai-cell.suggested { background: #FFE259; animation: pulse 1s infinite; }
+        
+        .performance-chart {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .performance-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .performance-card h4 {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .performance-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .performance-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .success { color: #10B981; }
+        .error { color: #EF4444; }
+        .info { color: #3B82F6; }
+        .warning { color: #F59E0B; }
+        
+        h1, h2, h3 { color: white !important; }
+        p { color: rgba(255, 255, 255, 0.8) !important; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1 style="text-align: center; margin-bottom: 30px;">🤖 AI Testing & Balancing Suite</h1>
+        <p style="text-align: center; margin-bottom: 30px;">
+            Comprehensive testing of AI opponent behavior, difficulty levels, and performance
+        </p>
+
+        <!-- AI Difficulty Testing -->
+        <div class="test-section">
+            <h2>🎯 AI Difficulty Testing</h2>
+            <p>Test each AI difficulty level for appropriate behavior and challenge</p>
+            
+            <div class="test-controls">
+                <button class="test-btn easy" onclick="testAIDifficulty('easy')">Test Easy AI</button>
+                <button class="test-btn medium" onclick="testAIDifficulty('medium')">Test Medium AI</button>
+                <button class="test-btn hard" onclick="testAIDifficulty('hard')">Test Hard AI</button>
+                <button class="test-btn" onclick="compareAllDifficulties()">Compare All</button>
+            </div>
+            
+            <div id="difficulty-results" class="test-results">AI difficulty test results will appear here...</div>
+            
+            <!-- Performance Comparison -->
+            <div class="performance-chart" id="performance-chart">
+                <!-- Performance cards will be populated here -->
+            </div>
+        </div>
+
+        <!-- AI Move Quality Testing -->
+        <div class="test-section">
+            <h2>🧠 AI Move Quality Testing</h2>
+            <p>Analyze AI move quality and strategic thinking across different board positions</p>
+            
+            <div class="test-controls">
+                <button class="test-btn" onclick="testMoveQuality()">Test Move Quality</button>
+                <button class="test-btn" onclick="testWinDetection()">Test Win Detection</button>
+                <button class="test-btn" onclick="testBlockingBehavior()">Test Blocking</button>
+                <button class="test-btn" onclick="testOpeningStrategy()">Test Opening Strategy</button>
+            </div>
+            
+            <div id="move-quality-results" class="test-results">Move quality test results will appear here...</div>
+            
+            <!-- Interactive Board -->
+            <div style="text-align: center;">
+                <h4>🎮 Interactive Testing Board</h4>
+                <p style="font-size: 0.9rem; margin-bottom: 15px;">Click cells to set up board, then test AI moves</p>
+                <div id="interactive-board" class="ai-board">
+                    <!-- Interactive board will be populated here -->
+                </div>
+                <div style="margin-top: 15px;">
+                    <button class="test-btn" onclick="clearInteractiveBoard()">Clear Board</button>
+                    <button class="test-btn" onclick="getAIMove('easy')">Easy Move</button>
+                    <button class="test-btn" onclick="getAIMove('medium')">Medium Move</button>
+                    <button class="test-btn" onclick="getAIMove('hard')">Hard Move</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Performance Benchmarking -->
+        <div class="test-section">
+            <h2>⚡ AI Performance Benchmarking</h2>
+            <p>Benchmark AI response times and computational efficiency</p>
+            
+            <div class="test-controls">
+                <button class="test-btn" onclick="benchmarkAISpeed()">Speed Benchmark</button>
+                <button class="test-btn" onclick="stressTestAI()">Stress Test</button>
+                <button class="test-btn" onclick="memoryUsageTest()">Memory Test</button>
+                <button class="test-btn" onclick="minimaxDepthTest()">Minimax Depth Test</button>
+            </div>
+            
+            <div id="performance-results" class="test-results">Performance test results will appear here...</div>
+        </div>
+
+        <!-- AI vs AI Tournament -->
+        <div class="test-section">
+            <h2>🥊 AI vs AI Tournament</h2>
+            <p>Pit different AI difficulty levels against each other</p>
+            
+            <div class="test-controls">
+                <button class="test-btn" onclick="runAITournament()">Easy vs Medium vs Hard</button>
+                <button class="test-btn" onclick="simulateAIGames(100)">100 Game Simulation</button>
+                <button class="test-btn" onclick="balanceTest()">Balance Analysis</button>
+                <button class="test-btn" onclick="exportAIStats()">Export Results</button>
+            </div>
+            
+            <div id="tournament-results" class="test-results">AI tournament results will appear here...</div>
+        </div>
+
+        <!-- AI Hints System Testing -->
+        <div class="test-section">
+            <h2>💡 AI Hints System Testing</h2>
+            <p>Test the AI hint system and move recommendations</p>
+            
+            <div class="test-controls">
+                <button class="test-btn" onclick="testHintSystem()">Test Hint Generation</button>
+                <button class="test-btn" onclick="testHintAccuracy()">Test Hint Accuracy</button>
+                <button class="test-btn" onclick="testHintVariations()">Test Hint Variations</button>
+                <button class="test-btn" onclick="compareHintQuality()">Compare Hint Quality</button>
+            </div>
+            
+            <div id="hints-results" class="test-results">Hints system test results will appear here...</div>
+        </div>
+
+        <!-- Run All AI Tests -->
+        <div style="text-align: center; margin-top: 30px;">
+            <button class="test-btn primary" onclick="runAllAITests()" style="font-size: 1.2rem; padding: 15px 30px;">
+                🚀 Run Complete AI Test Suite
+            </button>
+        </div>
+    </div>
+
+    <!-- Load all dependencies -->
+    <script src="../src/utils/Constants.js"></script>
+    <script src="../src/utils/EventBus.js"></script>
+    <script src="../src/utils/Validator.js"></script>
+    <script src="../src/models/GameModel.js"></script>
+    <script src="../src/models/PlayerModel.js"></script>
+    <script src="../src/models/AIModel.js"></script>
+
+    <script>
+        // Global test variables
+        let testBoard = Array(9).fill(null);
+        let aiTestResults = {};
+        
+        // Utility functions
+        function log(containerId, message, type = 'info') {
+            const container = document.getElementById(containerId);
+            const timestamp = new Date().toLocaleTimeString();
+            const className = type === 'error' ? 'error' : type === 'success' ? 'success' : type === 'warning' ? 'warning' : 'info';
+            container.innerHTML += `<span class="${className}">[${timestamp}] ${message}</span>\n`;
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function clearResults(containerId) {
+            document.getElementById(containerId).innerHTML = '';
+        }
+
+        function createBoard(board, containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            
+            board.forEach((cell, index) => {
+                const cellDiv = document.createElement('div');
+                cellDiv.className = `ai-cell ${cell ? cell.toLowerCase() : ''}`;
+                cellDiv.textContent = cell || '';
+                cellDiv.onclick = () => toggleCell(index);
+                container.appendChild(cellDiv);
+            });
+        }
+
+        function toggleCell(index) {
+            if (testBoard[index] === null) {
+                testBoard[index] = 'X';
+            } else if (testBoard[index] === 'X') {
+                testBoard[index] = 'O';
+            } else {
+                testBoard[index] = null;
+            }
+            createBoard(testBoard, 'interactive-board');
+        }
+
+        function clearInteractiveBoard() {
+            testBoard = Array(9).fill(null);
+            createBoard(testBoard, 'interactive-board');
+        }
+
+        // Test AI Difficulty Levels
+        async function testAIDifficulty(difficulty) {
+            clearResults('difficulty-results');
+            log('difficulty-results', `Testing ${difficulty.toUpperCase()} AI difficulty...`, 'info');
+            
+            try {
+                const ai = new AIModel(difficulty);
+                log('difficulty-results', `✅ ${difficulty} AI created: ${ai.personality.name}`, 'success');
+                
+                // Test multiple board scenarios
+                const testScenarios = [
+                    // Empty board
+                    Array(9).fill(null),
+                    // Center taken
+                    [null, null, null, null, 'X', null, null, null, null],
+                    // Corner taken
+                    ['X', null, null, null, null, null, null, null, null],
+                    // Winning opportunity
+                    ['X', 'X', null, null, 'O', null, null, null, null],
+                    // Blocking needed
+                    ['X', 'X', null, 'O', null, null, null, null, null]
+                ];
+                
+                let totalTime = 0;
+                let moveCount = 0;
+                
+                for (let i = 0; i < testScenarios.length; i++) {
+                    const board = testScenarios[i];
+                    const startTime = performance.now();
+                    
+                    try {
+                        const move = await ai.makeMove(board, 'X');
+                        const endTime = performance.now();
+                        const thinkTime = endTime - startTime;
+                        totalTime += thinkTime;
+                        moveCount++;
+                        
+                        log('difficulty-results', `Scenario ${i + 1}: Move ${move}, Think time: ${thinkTime.toFixed(2)}ms`, 'info');
+                        
+                        // Validate move
+                        if (move < 0 || move > 8 || board[move] !== null) {
+                            log('difficulty-results', `❌ Invalid move: ${move}`, 'error');
+                        }
+                        
+                    } catch (error) {
+                        log('difficulty-results', `❌ Scenario ${i + 1} failed: ${error.message}`, 'error');
+                    }
+                }
+                
+                const avgTime = moveCount > 0 ? (totalTime / moveCount).toFixed(2) : 0;
+                log('difficulty-results', `✅ Average think time: ${avgTime}ms`, 'success');
+                
+                // Test AI personality
+                const taunt = ai.getTaunt();
+                log('difficulty-results', `💬 AI Taunt: "${taunt}"`, 'info');
+                
+                // Test reactions
+                const winReaction = ai.getReaction('win');
+                const lossReaction = ai.getReaction('loss');
+                log('difficulty-results', `😈 Win reaction: "${winReaction}"`, 'info');
+                log('difficulty-results', `😔 Loss reaction: "${lossReaction}"`, 'info');
+                
+                // Store results for comparison
+                aiTestResults[difficulty] = {
+                    averageThinkTime: parseFloat(avgTime),
+                    personality: ai.personality,
+                    moveCount,
+                    success: true
+                };
+                
+                updatePerformanceChart();
+                
+            } catch (error) {
+                log('difficulty-results', `❌ ${difficulty} AI test failed: ${error.message}`, 'error');
+                aiTestResults[difficulty] = { success: false, error: error.message };
+            }
+        }
+
+        // Compare all difficulties
+        async function compareAllDifficulties() {
+            clearResults('difficulty-results');
+            log('difficulty-results', 'Comparing all AI difficulty levels...', 'info');
+            
+            // Test all difficulties
+            for (const difficulty of ['easy', 'medium', 'hard']) {
+                await testAIDifficulty(difficulty);
+                await new Promise(resolve => setTimeout(resolve, 500));
+            }
+            
+            // Generate comparison
+            log('difficulty-results', '\n=== DIFFICULTY COMPARISON ===', 'warning');
+            Object.keys(aiTestResults).forEach(difficulty => {
+                const result = aiTestResults[difficulty];
+                if (result.success) {
+                    log('difficulty-results', `${difficulty.toUpperCase()}: ${result.averageThinkTime}ms avg, ${result.moveCount} moves tested`, 'info');
+                }
+            });
+        }
+
+        // Test move quality
+        async function testMoveQuality() {
+            clearResults('move-quality-results');
+            log('move-quality-results', 'Testing AI move quality...', 'info');
+            
+            try {
+                const ai = new AIModel('hard'); // Use hard AI for quality testing
+                
+                // Test winning move detection
+                log('move-quality-results', 'Testing winning move detection...', 'info');
+                const winBoard = ['X', 'X', null, 'O', 'O', null, null, null, null];
+                const winMove = await ai.makeMove(winBoard, 'O');
+                
+                if (winMove === 2) {
+                    log('move-quality-results', '✅ AI correctly found winning move (cell 2)', 'success');
+                } else {
+                    log('move-quality-results', `❌ AI missed winning move, chose cell ${winMove}`, 'error');
+                }
+                
+                // Test blocking behavior
+                log('move-quality-results', 'Testing blocking behavior...', 'info');
+                const blockBoard = ['X', 'X', null, null, 'O', null, null, null, null];
+                const blockMove = await ai.makeMove(blockBoard, 'X');
+                
+                if (blockMove === 2) {
+                    log('move-quality-results', '✅ AI correctly blocked winning move', 'success');
+                } else {
+                    log('move-quality-results', `⚠️ AI chose cell ${blockMove} instead of blocking cell 2`, 'warning');
+                }
+                
+                // Test strategic positioning
+                log('move-quality-results', 'Testing strategic positioning...', 'info');
+                const emptyBoard = Array(9).fill(null);
+                const firstMove = await ai.makeMove(emptyBoard, 'X');
+                
+                if ([4, 0, 2, 6, 8].includes(firstMove)) {
+                    log('move-quality-results', `✅ AI chose strategic position: cell ${firstMove}`, 'success');
+                } else {
+                    log('move-quality-results', `⚠️ AI chose suboptimal first move: cell ${firstMove}`, 'warning');
+                }
+                
+            } catch (error) {
+                log('move-quality-results', `❌ Move quality test failed: ${error.message}`, 'error');
+            }
+        }
+
+        // Test hint system
+        async function testHintSystem() {
+            clearResults('hints-results');
+            log('hints-results', 'Testing AI hint system...', 'info');
+            
+            try {
+                const ai = new AIModel('medium');
+                
+                // Test hint generation for various scenarios
+                const hintScenarios = [
+                    {
+                        name: 'Empty board',
+                        board: Array(9).fill(null),
+                        player: 'X'
+                    },
+                    {
+                        name: 'Winning opportunity',
+                        board: ['X', 'X', null, 'O', null, null, null, null, null],
+                        player: 'X'
+                    },
+                    {
+                        name: 'Must block',
+                        board: ['O', 'O', null, 'X', null, null, null, null, null],
+                        player: 'X'
+                    },
+                    {
+                        name: 'Strategic choice',
+                        board: [null, null, null, null, 'X', null, null, null, 'O'],
+                        player: 'X'
+                    }
+                ];
+                
+                for (const scenario of hintScenarios) {
+                    const hint = ai.getHint(scenario.board, scenario.player);
+                    log('hints-results', `${scenario.name}: Move ${hint.move} - ${hint.reason} (${hint.confidence}% confidence)`, 'info');
+                    
+                    // Validate hint
+                    if (hint.move < 0 || hint.move > 8 || scenario.board[hint.move] !== null) {
+                        log('hints-results', `❌ Invalid hint for ${scenario.name}`, 'error');
+                    } else {
+                        log('hints-results', `✅ Valid hint for ${scenario.name}`, 'success');
+                    }
+                }
+                
+            } catch (error) {
+                log('hints-results', `❌ Hint system test failed: ${error.message}`, 'error');
+            }
+        }
+
+        // Interactive AI move testing
+        async function getAIMove(difficulty) {
+            try {
+                const ai = new AIModel(difficulty);
+                const move = await ai.makeMove(testBoard, 'X');
+                
+                // Clear previous suggestions
+                const cells = document.querySelectorAll('.ai-cell');
+                cells.forEach(cell => cell.classList.remove('suggested'));
+                
+                // Highlight suggested move
+                const suggestedCell = cells[move];
+                if (suggestedCell) {
+                    suggestedCell.classList.add('suggested');
+                    
+                    // Show move info
+                    log('move-quality-results', `${difficulty.toUpperCase()} AI suggests: Cell ${move}`, 'info');
+                    
+                    // Get hint for explanation
+                    const hint = ai.getHint(testBoard, 'O');
+                    log('move-quality-results', `Reason: ${hint.reason} (${hint.confidence}% confidence)`, 'info');
+                }
+                
+            } catch (error) {
+                log('move-quality-results', `❌ AI move failed: ${error.message}`, 'error');
+            }
+        }
+
+        // Performance benchmarking
+        async function benchmarkAISpeed() {
+            clearResults('performance-results');
+            log('performance-results', 'Benchmarking AI speed across all difficulties...', 'info');
+            
+            const difficulties = ['easy', 'medium', 'hard'];
+            const testBoards = [
+                Array(9).fill(null), // Empty
+                [null, null, null, null, 'X', null, null, null, null], // One move
+                ['X', 'O', null, 'O', 'X', null, null, null, 'X'], // Complex
+                ['X', 'O', 'X', 'O', null, 'X', 'O', 'X', 'O'] // Nearly full
+            ];
+            
+            for (const difficulty of difficulties) {
+                log('performance-results', `\nTesting ${difficulty.toUpperCase()} AI speed:`, 'warning');
+                
+                const ai = new AIModel(difficulty);
+                let totalTime = 0;
+                let moveCount = 0;
+                
+                for (const board of testBoards) {
+                    if (board.filter(cell => cell === null).length > 0) {
+                        const startTime = performance.now();
+                        
+                        try {
+                            await ai.makeMove(board, 'X');
+                            const endTime = performance.now();
+                            const moveTime = endTime - startTime;
+                            totalTime += moveTime;
+                            moveCount++;
+                            
+                            log('performance-results', `  Board complexity ${9 - board.filter(c => c === null).length}: ${moveTime.toFixed(2)}ms`, 'info');
+                            
+                        } catch (error) {
+                            log('performance-results', `  ❌ Move failed: ${error.message}`, 'error');
+                        }
+                    }
+                }
+                
+                const avgTime = moveCount > 0 ? (totalTime / moveCount).toFixed(2) : 0;
+                log('performance-results', `✅ ${difficulty} average: ${avgTime}ms (${moveCount} moves)`, 'success');
+            }
+        }
+
+        // AI vs AI tournament
+        async function runAITournament() {
+            clearResults('tournament-results');
+            log('tournament-results', 'Running AI vs AI tournament...', 'info');
+            
+            const difficulties = ['easy', 'medium', 'hard'];
+            const results = {};
+            
+            // Initialize results
+            difficulties.forEach(diff => {
+                results[diff] = { wins: 0, losses: 0, draws: 0 };
+            });
+            
+            // Run matches between all pairs
+            for (let i = 0; i < difficulties.length; i++) {
+                for (let j = i + 1; j < difficulties.length; j++) {
+                    const ai1 = new AIModel(difficulties[i]);
+                    const ai2 = new AIModel(difficulties[j]);
+                    
+                    log('tournament-results', `\n${difficulties[i].toUpperCase()} vs ${difficulties[j].toUpperCase()}:`, 'warning');
+                    
+                    // Play 10 games
+                    for (let game = 0; game < 10; game++) {
+                        const gameResult = await simulateAIGame(ai1, ai2, difficulties[i], difficulties[j]);
+                        
+                        if (gameResult.winner === 'X') {
+                            results[difficulties[i]].wins++;
+                            results[difficulties[j]].losses++;
+                        } else if (gameResult.winner === 'O') {
+                            results[difficulties[i]].losses++;
+                            results[difficulties[j]].wins++;
+                        } else {
+                            results[difficulties[i]].draws++;
+                            results[difficulties[j]].draws++;
+                        }
+                        
+                        if (game % 2 === 0) {
+                            log('tournament-results', `  Game ${game + 1}: ${gameResult.winner || 'Draw'} (${gameResult.moves} moves)`, 'info');
+                        }
+                    }
+                }
+            }
+            
+            // Show final results
+            log('tournament-results', '\n=== TOURNAMENT RESULTS ===', 'warning');
+            difficulties.forEach(diff => {
+                const result = results[diff];
+                const total = result.wins + result.losses + result.draws;
+                const winRate = total > 0 ? ((result.wins / total) * 100).toFixed(1) : 0;
+                log('tournament-results', `${diff.toUpperCase()}: ${result.wins}W-${result.losses}L-${result.draws}D (${winRate}% win rate)`, 'success');
+            });
+        }
+
+        // Simulate game between two AIs
+        async function simulateAIGame(ai1, ai2, diff1, diff2) {
+            const game = new GameModel();
+            let moveCount = 0;
+            const maxMoves = 20; // Prevent infinite loops
+            
+            while (!game.isGameEnded() && moveCount < maxMoves) {
+                try {
+                    const currentAI = game.currentPlayer === 'X' ? ai1 : ai2;
+                    const opponentSymbol = game.currentPlayer === 'X' ? 'O' : 'X';
+                    
+                    const move = await currentAI.makeMove(game.getBoardCopy(), opponentSymbol);
+                    const result = game.makeMove(move, game.currentPlayer);
+                    
+                    if (!result.success) {
+                        throw new Error(`Invalid move: ${move}`);
+                    }
+                    
+                    moveCount++;
+                    
+                } catch (error) {
+                    console.error('AI game simulation error:', error);
+                    break;
+                }
+            }
+            
+            return {
+                winner: game.winner,
+                moves: moveCount,
+                duration: game.getGameDuration(),
+                board: game.getBoardString()
+            };
+        }
+
+        // Update performance chart
+        function updatePerformanceChart() {
+            const chartContainer = document.getElementById('performance-chart');
+            chartContainer.innerHTML = '';
+            
+            Object.keys(aiTestResults).forEach(difficulty => {
+                const result = aiTestResults[difficulty];
+                if (result.success) {
+                    const card = document.createElement('div');
+                    card.className = 'performance-card';
+                    card.innerHTML = `
+                        <h4>${difficulty.toUpperCase()} AI</h4>
+                        <div class="performance-value ${difficulty}">${result.averageThinkTime}ms</div>
+                        <div class="performance-label">Avg Think Time</div>
+                        <div style="margin-top: 10px; font-size: 0.8rem;">
+                            ${result.personality.name}<br>
+                            ${result.moveCount} moves tested
+                        </div>
+                    `;
+                    chartContainer.appendChild(card);
+                }
+            });
+        }
+
+        // Test specific scenarios
+        async function testWinDetection() {
+            clearResults('move-quality-results');
+            log('move-quality-results', 'Testing AI win detection...', 'info');
+            
+            const winScenarios = [
+                { board: ['X', 'X', null, 'O', 'O', null, null, null, null], winMove: 2, desc: 'Top row win' },
+                { board: ['X', 'O', null, 'X', 'O', null, 'X', null, null], winMove: 7, desc: 'Left column win' },
+                { board: ['X', 'O', null, 'O', 'X', null, null, null, 'X'], winMove: 6, desc: 'Diagonal win' }
+            ];
+            
+            for (const scenario of winScenarios) {
+                const ai = new AIModel('medium');
+                const move = await ai.makeMove(scenario.board, 'O');
+                
+                if (move === scenario.winMove) {
+                    log('move-quality-results', `✅ ${scenario.desc}: Correctly found winning move ${move}`, 'success');
+                } else {
+                    log('move-quality-results', `❌ ${scenario.desc}: Expected ${scenario.winMove}, got ${move}`, 'error');
+                }
+            }
+        }
+
+        async function testBlockingBehavior() {
+            clearResults('move-quality-results');
+            log('move-quality-results', 'Testing AI blocking behavior...', 'info');
+            
+            const blockScenarios = [
+                { board: ['O', 'O', null, 'X', null, null, null, null, null], blockMove: 2, desc: 'Block top row' },
+                { board: ['O', 'X', null, 'O', null, null, null, null, null], blockMove: 6, desc: 'Block left column' },
+                { board: ['O', null, null, null, 'O', null, null, null, null], blockMove: 8, desc: 'Block diagonal' }
+            ];
+            
+            for (const scenario of blockScenarios) {
+                const ai = new AIModel('medium');
+                const move = await ai.makeMove(scenario.board, 'O');
+                
+                if (move === scenario.blockMove) {
+                    log('move-quality-results', `✅ ${scenario.desc}: Correctly blocked at ${move}`, 'success');
+                } else {
+                    log('move-quality-results', `⚠️ ${scenario.desc}: Expected block at ${scenario.blockMove}, chose ${move}`, 'warning');
+                }
+            }
+        }
+
+        // Run all AI tests
+        async function runAllAITests() {
+            console.log('🤖 Running complete AI test suite...');
+            
+            // Test each difficulty
+            for (const difficulty of ['easy', 'medium', 'hard']) {
+                await testAIDifficulty(difficulty);
+                await new Promise(resolve => setTimeout(resolve, 300));
+            }
+            
+            await new Promise(resolve => setTimeout(resolve, 500));
+            await testMoveQuality();
+            
+            await new Promise(resolve => setTimeout(resolve, 500));
+            await testHintSystem();
+            
+            await new Promise(resolve => setTimeout(resolve, 500));
+            await benchmarkAISpeed();
+            
+            setTimeout(() => {
+                console.log('✅ Complete AI test suite finished!');
+                alert('🎉 AI testing complete! Check all results above.');
+            }, 1000);
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🤖 AI Testing Suite loaded - Ready for comprehensive AI testing!');
+            lucide.createIcons();
+            
+            // Initialize interactive board
+            createBoard(testBoard, 'interactive-board');
+        });
+    </script>
+</body>
+</html>

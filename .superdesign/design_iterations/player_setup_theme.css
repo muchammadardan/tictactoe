@@ -1,0 +1,420 @@
+:root {
+  /* Player Colors - Enhanced for Setup */
+  --player-x-color: #EF4444;           /* Bright Red for X */
+  --player-o-color: #3B82F6;           /* Bright Blue for O */
+  --player-x-bg: rgba(239, 68, 68, 0.1);
+  --player-o-bg: rgba(59, 130, 246, 0.1);
+  --player-x-border: rgba(239, 68, 68, 0.3);
+  --player-o-border: rgba(59, 130, 246, 0.3);
+  
+  /* Background Colors - Clean Setup Theme */
+  --bg-primary: #FFFFFF;                /* White background */
+  --bg-secondary: #F8FAFC;             /* Light gray background */
+  --bg-card: #FFFFFF;                  /* Card background */
+  --bg-input: #F1F5F9;                 /* Input background */
+  --bg-glass: rgba(255, 255, 255, 0.9);
+  
+  /* Form Colors - Interactive and Engaging */
+  --input-border: #E2E8F0;             /* Default input border */
+  --input-border-focus: #3B82F6;       /* Focused input border */
+  --input-border-error: #EF4444;       /* Error input border */
+  --input-border-success: #10B981;     /* Success input border */
+  
+  /* Button Colors - Setup Specific */
+  --btn-back: linear-gradient(135deg, #9CA3AF, #6B7280);        /* Gray */
+  --btn-start: linear-gradient(135deg, #10B981, #059669);       /* Green */
+  --btn-secondary: linear-gradient(135deg, #F3F4F6, #E5E7EB);   /* Light */
+  
+  /* Tournament Mode Colors */
+  --tournament-primary: linear-gradient(135deg, #F59E0B, #D97706);  /* Orange */
+  --tournament-bg: rgba(245, 158, 11, 0.1);
+  --tournament-border: rgba(245, 158, 11, 0.3);
+  
+  /* Quick Game Colors */
+  --quick-primary: linear-gradient(135deg, #8B5CF6, #7C3AED);    /* Purple */
+  --quick-bg: rgba(139, 92, 246, 0.1);
+  --quick-border: rgba(139, 92, 246, 0.3);
+  
+  /* Preview Colors */
+  --preview-bg: linear-gradient(135deg, #F0FDF4, #ECFDF5);      /* Light green */
+  --preview-border: #10B981;
+  --preview-text: #047857;
+  
+  /* UI Colors */
+  --accent-color: #10B981;             /* Success green */
+  --warning-color: #F59E0B;            /* Warning orange */
+  --danger-color: #EF4444;             /* Error red */
+  --info-color: #3B82F6;               /* Info blue */
+  
+  /* Text Colors */
+  --text-primary: #1E293B;             /* Dark text */
+  --text-secondary: #64748B;           /* Secondary text */
+  --text-muted: #94A3B8;               /* Muted text */
+  --text-white: #FFFFFF;               /* White text */
+  --text-success: #047857;             /* Success text */
+  --text-error: #DC2626;               /* Error text */
+  
+  /* Shadow Effects - Enhanced for Forms */
+  --shadow-input: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-input-focus: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.1);
+  --shadow-button: 0 2px 8px rgba(0, 0, 0, 0.15);
+  
+  /* Fonts */
+  --font-sans: 'Poppins', 'Inter', sans-serif;
+  --font-game: 'Outfit', 'Poppins', sans-serif;
+  
+  /* Border Radius */
+  --radius: 12px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-input: 10px;
+  
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+  
+  /* Animation Variables */
+  --transition-fast: 0.15s ease-out;
+  --transition-normal: 0.25s ease-out;
+  --transition-slow: 0.4s ease-out;
+  --bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Global Setup Styles */
+* {
+  box-sizing: border-box !important;
+}
+
+body {
+  font-family: var(--font-sans) !important;
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  min-height: 100vh !important;
+  line-height: 1.6 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Setup Page Typography */
+.setup-title {
+  font-family: var(--font-game) !important;
+  font-size: 2rem !important;
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+  text-align: center !important;
+  margin-bottom: var(--spacing-xs) !important;
+}
+
+.setup-subtitle {
+  font-size: 1rem !important;
+  color: var(--text-secondary) !important;
+  text-align: center !important;
+  margin-bottom: var(--spacing-lg) !important;
+}
+
+/* Form Styles */
+.form-group {
+  margin-bottom: var(--spacing-md) !important;
+}
+
+.form-label {
+  display: flex !important;
+  align-items: center !important;
+  gap: var(--spacing-xs) !important;
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+  margin-bottom: var(--spacing-xs) !important;
+  color: var(--text-primary) !important;
+}
+
+.form-input {
+  width: 100% !important;
+  padding: var(--spacing-sm) var(--spacing-md) !important;
+  border: 2px solid var(--input-border) !important;
+  border-radius: var(--radius-input) !important;
+  background: var(--bg-input) !important;
+  font-size: 1rem !important;
+  font-weight: 500 !important;
+  transition: all var(--transition-normal) !important;
+  box-shadow: var(--shadow-input) !important;
+}
+
+.form-input:focus {
+  outline: none !important;
+  border-color: var(--input-border-focus) !important;
+  box-shadow: var(--shadow-input-focus) !important;
+  background: var(--bg-card) !important;
+  transform: translateY(-1px) !important;
+}
+
+.form-input:hover {
+  border-color: var(--text-muted) !important;
+}
+
+.form-input.player-x {
+  border-color: var(--player-x-border) !important;
+  background: var(--player-x-bg) !important;
+}
+
+.form-input.player-x:focus {
+  border-color: var(--player-x-color) !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+}
+
+.form-input.player-o {
+  border-color: var(--player-o-border) !important;
+  background: var(--player-o-bg) !important;
+}
+
+.form-input.player-o:focus {
+  border-color: var(--player-o-color) !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+/* Player Color Indicators */
+.player-indicator {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 50% !important;
+  font-weight: bold !important;
+  font-size: 0.875rem !important;
+  color: white !important;
+}
+
+.player-x-indicator {
+  background: var(--player-x-color) !important;
+}
+
+.player-o-indicator {
+  background: var(--player-o-color) !important;
+}
+
+/* Select/Dropdown Styles */
+.form-select {
+  width: 100% !important;
+  padding: var(--spacing-sm) var(--spacing-md) !important;
+  border: 2px solid var(--input-border) !important;
+  border-radius: var(--radius-input) !important;
+  background: var(--bg-input) !important;
+  font-size: 1rem !important;
+  font-weight: 500 !important;
+  transition: all var(--transition-normal) !important;
+  box-shadow: var(--shadow-input) !important;
+  cursor: pointer !important;
+  appearance: none !important;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e") !important;
+  background-position: right 0.5rem center !important;
+  background-repeat: no-repeat !important;
+  background-size: 1.5em 1.5em !important;
+}
+
+.form-select:focus {
+  outline: none !important;
+  border-color: var(--input-border-focus) !important;
+  box-shadow: var(--shadow-input-focus) !important;
+  background-color: var(--bg-card) !important;
+}
+
+/* Card Styles for Setup */
+.setup-card {
+  background: var(--bg-card) !important;
+  border-radius: var(--radius-lg) !important;
+  padding: var(--spacing-lg) !important;
+  box-shadow: var(--shadow-card) !important;
+  border: 1px solid #F1F5F9 !important;
+  transition: all var(--transition-normal) !important;
+  margin-bottom: var(--spacing-md) !important;
+}
+
+.setup-card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Mode Cards */
+.mode-card {
+  padding: var(--spacing-md) !important;
+  border-radius: var(--radius) !important;
+  border: 2px solid transparent !important;
+  transition: all var(--transition-normal) !important;
+  cursor: pointer !important;
+}
+
+.mode-card.tournament {
+  background: var(--tournament-bg) !important;
+  border-color: var(--tournament-border) !important;
+}
+
+.mode-card.quick {
+  background: var(--quick-bg) !important;
+  border-color: var(--quick-border) !important;
+}
+
+.mode-card:hover {
+  transform: scale(1.02) !important;
+  box-shadow: var(--shadow-button) !important;
+}
+
+/* Preview Card */
+.preview-card {
+  background: var(--preview-bg) !important;
+  border: 2px solid var(--preview-border) !important;
+  border-radius: var(--radius-lg) !important;
+  padding: var(--spacing-lg) !important;
+  margin: var(--spacing-md) 0 !important;
+}
+
+.preview-item {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: var(--spacing-xs) 0 !important;
+  color: var(--preview-text) !important;
+  font-weight: 500 !important;
+}
+
+/* Button Styles for Setup */
+.btn-setup {
+  padding: var(--spacing-sm) var(--spacing-lg) !important;
+  border-radius: var(--radius) !important;
+  border: none !important;
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+  cursor: pointer !important;
+  transition: all var(--transition-normal) !important;
+  box-shadow: var(--shadow-button) !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: var(--spacing-xs) !important;
+  min-height: 48px !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.btn-setup:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+}
+
+.btn-setup:active {
+  transform: translateY(0) !important;
+}
+
+.btn-back {
+  background: var(--btn-back) !important;
+  color: var(--text-white) !important;
+}
+
+.btn-start {
+  background: var(--btn-start) !important;
+  color: var(--text-white) !important;
+}
+
+.btn-secondary {
+  background: var(--btn-secondary) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--input-border) !important;
+}
+
+/* Validation Styles */
+.form-input.error {
+  border-color: var(--input-border-error) !important;
+  background: rgba(239, 68, 68, 0.05) !important;
+}
+
+.form-input.success {
+  border-color: var(--input-border-success) !important;
+  background: rgba(16, 185, 129, 0.05) !important;
+}
+
+.error-message {
+  color: var(--text-error) !important;
+  font-size: 0.875rem !important;
+  margin-top: var(--spacing-xs) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: var(--spacing-xs) !important;
+}
+
+.success-message {
+  color: var(--text-success) !important;
+  font-size: 0.875rem !important;
+  margin-top: var(--spacing-xs) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: var(--spacing-xs) !important;
+}
+
+/* Animations */
+.slide-in {
+  animation: slideIn 0.5s ease-out forwards;
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+.slide-in-delay {
+  animation: slideIn 0.5s ease-out 0.1s forwards;
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.6s ease-out forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .setup-title {
+    font-size: 1.75rem !important;
+  }
+  
+  .setup-card {
+    padding: var(--spacing-md) !important;
+  }
+  
+  .btn-setup {
+    min-height: 44px !important;
+    padding: var(--spacing-xs) var(--spacing-md) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .setup-title {
+    font-size: 1.5rem !important;
+  }
+  
+  .form-input, .form-select {
+    padding: var(--spacing-xs) var(--spacing-sm) !important;
+  }
+  
+  .setup-card {
+    padding: var(--spacing-sm) !important;
+  }
+}

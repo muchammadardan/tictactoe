@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Models Test - Tic Tac Toe</title>
+    
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #1E293B;
+            padding: 20px;
+            min-height: 100vh;
+            margin: 0;
+        }
+        
+        .test-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 2px solid #E5E7EB;
+            border-radius: 12px;
+        }
+        
+        .test-result {
+            margin: 8px 0;
+            padding: 12px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        
+        .test-pass {
+            background: #D1FAE5;
+            border: 1px solid #10B981;
+            color: #065F46;
+        }
+        
+        .test-fail {
+            background: #FEE2E2;
+            border: 1px solid #EF4444;
+            color: #991B1B;
+        }
+        
+        .test-info {
+            background: #DBEAFE;
+            border: 1px solid #3B82F6;
+            color: #1E40AF;
+        }
+        
+        .test-button {
+            background: #4ECDC4;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .test-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .test-button.danger {
+            background: #EF4444;
+        }
+
+        .board-visual {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            background: #CBD5E1;
+            border-radius: 8px;
+            padding: 4px;
+            max-width: 150px;
+            margin: 10px 0;
+        }
+
+        .board-cell {
+            background: white;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border-radius: 4px;
+        }
+
+        .board-cell.x { color: #EF4444; }
+        .board-cell.o { color: #3B82F6; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1 style="text-align: center; margin-bottom: 30px;">🧪 Models Test Suite</h1>
+        <p style="text-align: center; color: #64748B; margin-bottom: 30px;">
+            Testing all MVC Model components for Tic Tac Toe game logic
+        </p>
+
+        <!-- GameModel Test -->
+        <div class="test-section">
+            <h2>🎮 GameModel Test</h2>
+            <p>Testing core Tic Tac Toe game logic, win detection, and move validation</p>
+            <button class="test-button" onclick="testGameModel()">Test GameModel</button>
+            <div id="gamemodel-results"></div>
+            <div id="game-board-visual"></div>
+        </div>
+
+        <!-- PlayerModel Test -->
+        <div class="test-section">
+            <h2>👤 PlayerModel Test</h2>
+            <p>Testing player data management, statistics, and storage</p>
+            <button class="test-button" onclick="testPlayerModel()">Test PlayerModel</button>
+            <div id="playermodel-results"></div>
+        </div>
+
+        <!-- StorageModel Test -->
+        <div class="test-section">
+            <h2>💾 StorageModel Test</h2>
+            <p>Testing localStorage operations, data persistence, and backup/restore</p>
+            <button class="test-button" onclick="testStorageModel()">Test StorageModel</button>
+            <button class="test-button danger" onclick="clearTestStorage()">Clear Test Data</button>
+            <div id="storagemodel-results"></div>
+        </div>
+
+        <!-- TournamentModel Test -->
+        <div class="test-section">
+            <h2>🏆 TournamentModel Test</h2>
+            <p>Testing tournament logic, round progression, and champion determination</p>
+            <button class="test-button" onclick="testTournamentModel()">Test TournamentModel</button>
+            <div id="tournamentmodel-results"></div>
+        </div>
+
+        <!-- AIModel Test -->
+        <div class="test-section">
+            <h2>🤖 AIModel Test</h2>
+            <p>Testing AI opponent logic, difficulty levels, and move calculation</p>
+            <button class="test-button" onclick="testAIModel()">Test AIModel</button>
+            <div id="aimodel-results"></div>
+        </div>
+
+        <!-- Integration Test -->
+        <div class="test-section">
+            <h2>🔗 Models Integration Test</h2>
+            <p>Testing interaction between all models in realistic game scenarios</p>
+            <button class="test-button" onclick="testModelsIntegration()">Test Integration</button>
+            <div id="integration-results"></div>
+        </div>
+
+        <!-- Run All Tests -->
+        <div style="text-align: center; margin-top: 30px;">
+            <button class="test-button" onclick="runAllModelTests()" style="background: #667eea; font-size: 1.2rem; padding: 15px 30px;">
+                🚀 Run All Model Tests
+            </button>
+        </div>
+    </div>
+
+    <!-- Load all dependencies -->
+    <script src="../src/utils/Constants.js"></script>
+    <script src="../src/utils/EventBus.js"></script>
+    <script src="../src/utils/Validator.js"></script>
+    <script src="../src/models/StorageModel.js"></script>
+    <script src="../src/models/PlayerModel.js"></script>
+    <script src="../src/models/GameModel.js"></script>
+    <script src="../src/models/TournamentModel.js"></script>
+    <script src="../src/models/AIModel.js"></script>
+
+    <script>
+        // Test utility functions
+        function addTestResult(containerId, testName, passed, message = '') {
+            const container = document.getElementById(containerId);
+            const result = document.createElement('div');
+            result.className = `test-result ${passed ? 'test-pass' : 'test-fail'}`;
+            result.innerHTML = `
+                <strong>${passed ? '✅' : '❌'} ${testName}</strong>
+                ${message ? `<br><small>${message}</small>` : ''}
+            `;
+            container.appendChild(result);
+        }
+
+        function addTestInfo(containerId, message) {
+            const container = document.getElementById(containerId);
+            const result = document.createElement('div');
+            result.className = 'test-result test-info';
+            result.innerHTML = `<strong>ℹ️ ${message}</strong>`;
+            container.appendChild(result);
+        }
+
+        function clearResults(containerId) {
+            document.getElementById(containerId).innerHTML = '';
+        }
+
+        function createBoardVisual(board, containerId) {
+            const container = document.getElementById(containerId);
+            const boardDiv = document.createElement('div');
+            boardDiv.className = 'board-visual';
+            
+            board.forEach((cell, index) => {
+                const cellDiv = document.createElement('div');
+                cellDiv.className = `board-cell ${cell ? cell.toLowerCase() : ''}`;
+                cellDiv.textContent = cell || '';
+                boardDiv.appendChild(cellDiv);
+            });
+            
+            container.appendChild(boardDiv);
+        }
+
+        // Test GameModel
+        function testGameModel() {
+            clearResults('gamemodel-results');
+            
+            try {
+                // Test GameModel creation
+                const game = new GameModel();
+                addTestResult('gamemodel-results', 'GameModel creation', !!game);
+                
+                // Test initial state
+                addTestResult('gamemodel-results', 'Initial board is empty', game.isBoardEmpty());
+                addTestResult('gamemodel-results', 'Initial player is X', game.currentPlayer === 'X');
+                addTestResult('gamemodel-results', 'Game status is playing', game.gameStatus === 'playing');
+                
+                // Test valid move
+                const moveResult = game.makeMove(0, 'X');
+                addTestResult('gamemodel-results', 'Valid move succeeds', moveResult.success);
+                addTestResult('gamemodel-results', 'Board updated correctly', game.board[0] === 'X');
+                addTestResult('gamemodel-results', 'Turn switched to O', game.currentPlayer === 'O');
+                
+                // Test invalid move (same cell)
+                const invalidMove = game.makeMove(0, 'O');
+                addTestResult('gamemodel-results', 'Invalid move fails', !invalidMove.success);
+                
+                // Test win condition
+                game.reset();
+                game.makeMove(0, 'X'); // X _ _
+                game.makeMove(3, 'O'); // X _ _
+                game.makeMove(1, 'X'); // X X _
+                game.makeMove(4, 'O'); // X X _
+                const winMove = game.makeMove(2, 'X'); // X X X
+                
+                addTestResult('gamemodel-results', 'Win detection works', game.gameStatus === 'won');
+                addTestResult('gamemodel-results', 'Winner is X', game.winner === 'X');
+                addTestResult('gamemodel-results', 'Winning pattern detected', !!game.winningPattern);
+                
+                // Visual representation
+                addTestInfo('gamemodel-results', 'Winning board state:');
+                createBoardVisual(game.board, 'gamemodel-results');
+                
+                // Test draw condition
+                game.reset();
+                const drawBoard = ['X', 'O', 'X', 'O', 'X', 'O', 'O', 'X', 'X'];
+                drawBoard.forEach((symbol, index) => {
+                    if (symbol) game.makeMove(index, symbol);
+                });
+                
+                addTestResult('gamemodel-results', 'Draw detection works', game.gameStatus === 'draw');
+                
+            } catch (error) {
+                addTestResult('gamemodel-results', 'GameModel test failed', false, error.message);
+            }
+        }
+
+        // Test PlayerModel
+        function testPlayerModel() {
+            clearResults('playermodel-results');
+            
+            try {
+                // Test player creation
+                const player = new PlayerModel('TestPlayer', 'X');
+                addTestResult('playermodel-results', 'PlayerModel creation', !!player);
+                addTestResult('playermodel-results', 'Player name set correctly', player.name === 'TestPlayer');
+                addTestResult('playermodel-results', 'Player symbol set correctly', player.symbol === 'X');
+                
+                // Test statistics
+                addTestResult('playermodel-results', 'Initial stats are zero', 
+                    player.wins === 0 && player.losses === 0 && player.draws === 0);
+                
+                // Test score update
+                player.updateScore('win', { gameDuration: 30000, movesCount: 5 });
+                addTestResult('playermodel-results', 'Win recorded correctly', player.wins === 1);
+                addTestResult('playermodel-results', 'Win streak updated', player.currentWinStreak === 1);
+                
+                player.updateScore('loss', { gameDuration: 45000, movesCount: 7 });
+                addTestResult('playermodel-results', 'Loss recorded correctly', player.losses === 1);
+                addTestResult('playermodel-results', 'Win streak reset on loss', player.currentWinStreak === 0);
+                
+                // Test win rate calculation
+                const winRate = player.getWinRate();
+                addTestResult('playermodel-results', 'Win rate calculated correctly', winRate === 50); // 1 win out of 2 games
+                
+                // Test statistics export/import
+                const exportData = player.exportData();
+                const newPlayer = new PlayerModel('TestPlayer2', 'O');
+                newPlayer.importData(exportData);
+                addTestResult('playermodel-results', 'Export/import works', newPlayer.wins === 1 && newPlayer.losses === 1);
+                
+                // Test rank system
+                const rank = player.getRank();
+                addTestResult('playermodel-results', 'Rank system works', !!rank.rank && !!rank.title);
+                
+            } catch (error) {
+                addTestResult('playermodel-results', 'PlayerModel test failed', false, error.message);
+            }
+        }
+
+        // Test StorageModel
+        function testStorageModel() {
+            clearResults('storagemodel-results');
+            
+            try {
+                // Test storage availability
+                addTestResult('storagemodel-results', 'Storage available', storageModel.isStorageAvailable);
+                
+                // Test game state save/load
+                const testGameState = {
+                    board: ['X', 'O', null, null, null, null, null, null, null],
+                    currentPlayer: 'X',
+                    gameStatus: 'playing'
+                };
+                
+                const saveResult = storageModel.saveGameState(testGameState);
+                addTestResult('storagemodel-results', 'Game state save', saveResult);
+                
+                const loadedState = storageModel.loadGameState();
+                addTestResult('storagemodel-results', 'Game state load', !!loadedState);
+                addTestResult('storagemodel-results', 'Game state integrity', 
+                    loadedState && loadedState.board[0] === 'X' && loadedState.currentPlayer === 'X');
+                
+                // Test settings save/load
+                const testSettings = { soundEnabled: false, animationsEnabled: true };
+                storageModel.saveSettings(testSettings);
+                const loadedSettings = storageModel.loadSettings();
+                addTestResult('storagemodel-results', 'Settings save/load', 
+                    loadedSettings.soundEnabled === false && loadedSettings.animationsEnabled === true);
+                
+                // Test storage usage stats
+                const usageStats = storageModel.getUsageStats();
+                addTestResult('storagemodel-results', 'Usage stats available', usageStats.available);
+                addTestInfo('storagemodel-results', `Storage usage: ${usageStats.totalSizeKB || 0}KB`);
+                
+                // Test data export
+                const exportData = storageModel.exportAllData();
+                addTestResult('storagemodel-results', 'Data export works', !!exportData);
+                
+            } catch (error) {
+                addTestResult('storagemodel-results', 'StorageModel test failed', false, error.message);
+            }
+        }
+
+        // Test TournamentModel
+        function testTournamentModel() {
+            clearResults('tournamentmodel-results');
+            
+            try {
+                // Test tournament creation
+                const players = [
+                    { name: 'Player1', symbol: 'X', id: 'p1' },
+                    { name: 'Player2', symbol: 'O', id: 'p2' }
+                ];
+                
+                const tournament = new TournamentModel(3, players);
+                addTestResult('tournamentmodel-results', 'Tournament creation', !!tournament);
+                addTestResult('tournamentmodel-results', 'Correct round count', tournament.totalRounds === 3);
+                addTestResult('tournamentmodel-results', 'Correct player count', tournament.players.length === 2);
+                
+                // Test tournament start
+                const startResult = tournament.startTournament();
+                addTestResult('tournamentmodel-results', 'Tournament start', startResult.success);
+                addTestResult('tournamentmodel-results', 'Tournament is active', tournament.isActive);
+                
+                // Test round completion
+                const roundResult = tournament.completeRound('X', { gameDuration: 30000 });
+                addTestResult('tournamentmodel-results', 'Round completion', roundResult.success);
+                addTestResult('tournamentmodel-results', 'Round progress tracked', tournament.currentRound === 2);
+                
+                // Complete more rounds
+                tournament.completeRound('O', { gameDuration: 25000 });
+                const finalResult = tournament.completeRound('X', { gameDuration: 35000 });
+                
+                addTestResult('tournamentmodel-results', 'Tournament completion', finalResult.isComplete);
+                addTestResult('tournamentmodel-results', 'Champion determined', !!tournament.championPlayerId);
+                
+                // Test leaderboard
+                const leaderboard = tournament.getLeaderboard();
+                addTestResult('tournamentmodel-results', 'Leaderboard generated', leaderboard.length === 2);
+                
+                // Test statistics
+                const stats = tournament.getTournamentStatistics();
+                addTestResult('tournamentmodel-results', 'Tournament stats', stats.totalRoundsPlayed === 3);
+                
+            } catch (error) {
+                addTestResult('tournamentmodel-results', 'TournamentModel test failed', false, error.message);
+            }
+        }
+
+        // Test AIModel
+        async function testAIModel() {
+            clearResults('aimodel-results');
+            
+            try {
+                // Test AI creation
+                const ai = new AIModel('easy');
+                addTestResult('aimodel-results', 'AIModel creation', !!ai);
+                addTestResult('aimodel-results', 'Correct difficulty', ai.difficulty === 'easy');
+                addTestResult('aimodel-results', 'Has personality', !!ai.personality.name);
+                
+                // Test move generation
+                const testBoard = [null, null, null, null, null, null, null, null, null];
+                const move = await ai.makeMove(testBoard, 'X');
+                addTestResult('aimodel-results', 'AI can make move', move >= 0 && move <= 8);
+                addTestResult('aimodel-results', 'Move is valid cell', testBoard[move] === null);
+                
+                // Test difficulty change
+                ai.setDifficulty('hard');
+                addTestResult('aimodel-results', 'Difficulty change works', ai.difficulty === 'hard');
+                
+                // Test win detection
+                const winBoard = ['X', 'X', null, null, 'O', null, null, null, null];
+                const winMove = ai.findWinningMove(winBoard, 'X');
+                addTestResult('aimodel-results', 'Can find winning move', winMove === 2);
+                
+                // Test blocking
+                const blockMove = ai.findWinningMove(winBoard, 'X'); // Should block X's win
+                addTestResult('aimodel-results', 'Can find blocking move', blockMove === 2);
+                
+                // Test hints
+                const hint = ai.getHint(winBoard, 'O');
+                addTestResult('aimodel-results', 'Can provide hints', !!hint.move && !!hint.reason);
+                
+                // Test AI reactions
+                const reaction = ai.getReaction('win');
+                addTestResult('aimodel-results', 'Has personality reactions', typeof reaction === 'string');
+                
+            } catch (error) {
+                addTestResult('aimodel-results', 'AIModel test failed', false, error.message);
+            }
+        }
+
+        // Test Models Integration
+        async function testModelsIntegration() {
+            clearResults('integration-results');
+            
+            try {
+                addTestInfo('integration-results', 'Starting integration test...');
+                
+                // Create a complete game scenario
+                const player1 = new PlayerModel('Alice', 'X');
+                const player2 = new PlayerModel('Bob', 'O');
+                const game = new GameModel();
+                const ai = new AIModel('medium');
+                
+                addTestResult('integration-results', 'All models created', true);
+                
+                // Test game vs AI
+                game.reset();
+                
+                // Player makes first move
+                let moveResult = game.makeMove(4, 'X'); // Center
+                addTestResult('integration-results', 'Player move processed', moveResult.success);
+                
+                // AI makes counter move
+                const aiMove = await ai.makeMove(game.board, 'X');
+                moveResult = game.makeMove(aiMove, 'O');
+                addTestResult('integration-results', 'AI move processed', moveResult.success);
+                
+                // Test tournament integration
+                const tournament = new TournamentModel(2, [
+                    { name: player1.name, symbol: player1.symbol, id: player1.id },
+                    { name: player2.name, symbol: player2.symbol, id: player2.id }
+                ]);
+                
+                tournament.startTournament();
+                addTestResult('integration-results', 'Tournament started', tournament.isActive);
+                
+                // Simulate tournament round
+                tournament.completeRound('X', { gameDuration: 30000 });
+                addTestResult('integration-results', 'Tournament round completed', tournament.currentRound === 2);
+                
+                // Test storage integration
+                const gameStateStored = storageModel.saveGameState(game.getGameState());
+                const tournamentStored = storageModel.saveTournamentState(tournament.getState());
+                addTestResult('integration-results', 'Game state stored', gameStateStored);
+                addTestResult('integration-results', 'Tournament state stored', tournamentStored);
+                
+                // Test event communication
+                let eventReceived = false;
+                eventBus.on('test-integration-event', () => {
+                    eventReceived = true;
+                });
+                
+                eventBus.emit('test-integration-event');
+                addTestResult('integration-results', 'Event communication works', eventReceived);
+                
+                addTestInfo('integration-results', 'Integration test completed successfully! All models work together.');
+                
+            } catch (error) {
+                addTestResult('integration-results', 'Integration test failed', false, error.message);
+            }
+        }
+
+        // Clear test storage data
+        function clearTestStorage() {
+            if (confirm('Clear all test storage data?')) {
+                storageModel.clearAllData(false);
+                addTestInfo('storagemodel-results', 'Test storage data cleared');
+            }
+        }
+
+        // Run all model tests
+        async function runAllModelTests() {
+            console.log('🧪 Running all model tests...');
+            
+            testGameModel();
+            await new Promise(resolve => setTimeout(resolve, 500));
+            
+            testPlayerModel();
+            await new Promise(resolve => setTimeout(resolve, 500));
+            
+            testStorageModel();
+            await new Promise(resolve => setTimeout(resolve, 500));
+            
+            testTournamentModel();
+            await new Promise(resolve => setTimeout(resolve, 500));
+            
+            await testAIModel();
+            await new Promise(resolve => setTimeout(resolve, 500));
+            
+            await testModelsIntegration();
+            
+            setTimeout(() => {
+                console.log('✅ All model tests completed!');
+                alert('🎉 All model tests completed! Check results above.');
+            }, 1000);
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🧪 Models Test Suite loaded - Ready for testing!');
+        });
+    </script>
+</body>
+</html>

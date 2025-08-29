@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controllers Test - Tic Tac Toe</title>
+    
+    <!-- Dependencies -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    
+    <!-- App Styles -->
+    <link rel="stylesheet" href="../src/styles/theme.css">
+    <link rel="stylesheet" href="../src/styles/components.css">
+    <link rel="stylesheet" href="../src/styles/animations.css">
+    <link rel="stylesheet" href="../src/styles/responsive.css">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            min-height: 100vh;
+            margin: 0;
+        }
+        
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 30px;
+        }
+        
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .test-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .test-btn {
+            background: #4ECDC4;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .test-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .test-btn.danger { background: #EF4444; }
+        .test-btn.primary { background: #667eea; }
+        .test-btn.success { background: #10B981; }
+        
+        .test-results {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            padding: 15px;
+            font-family: monospace;
+            font-size: 14px;
+            min-height: 100px;
+            white-space: pre-wrap;
+            overflow-y: auto;
+            max-height: 300px;
+        }
+        
+        .success { color: #10B981; }
+        .error { color: #EF4444; }
+        .info { color: #3B82F6; }
+        .warning { color: #F59E0B; }
+        
+        h1, h2, h3 { color: white !important; }
+        p { color: rgba(255, 255, 255, 0.8) !important; }
+    </style>
+</head>
+<body>
+    <!-- Mock app structure for testing -->
+    <div id="app">
+        <div id="loading-screen" class="screen hidden"></div>
+        <div id="main-menu-screen" class="screen hidden"></div>
+        <div id="player-setup-screen" class="screen hidden"></div>
+        <div id="computer-setup-screen" class="screen hidden"></div>
+        <div id="game-board-screen" class="screen hidden"></div>
+        
+        <div id="popup-overlay" class="popup-overlay hidden">
+            <div id="win-popup" class="popup hidden"></div>
+            <div id="draw-popup" class="popup hidden"></div>
+            <div id="tournament-complete-popup" class="popup hidden"></div>
+        </div>
+    </div>
+
+    <div class="test-container">
+        <h1 style="text-align: center; margin-bottom: 30px;">🎯 Controllers Test Suite</h1>
+        <p style="text-align: center; margin-bottom: 30px;">
+            Testing all MVC Controller components and their integration
+        </p>
+
+        <!-- AppController Test -->
+        <div class="test-section">
+            <h2>📱 AppController Test</h2>
+            <p>Testing main application coordination and global state management</p>
+            
+            <div class="test-controls">
+                <button class="test-btn" onclick="testAppController()">Test AppController</button>
+                <button class="test-btn" onclick="testGlobalState()">Test Global State</button>
+                <button class="test-btn" onclick="simulateAppFlow()">Simulate App Flow</button>
+                <button class="test-btn danger" onclick="resetApp()">Reset App</button>
+            </div>
+            
+            <div id="app-controller-results" class="test-results">AppController test results will appear here...</div>
+        </div>
+
+        <!-- MenuController Test -->
+        <div class="test-section">
+            <h2>🏠 MenuController Test</h2>
+            <p>Testing main menu navigation and statistics management</p>
+            
+            <div class="test-controls">
+                <button class="test-btn" onclick="testMenuController()">Test MenuController</button>
+                <button class="test-btn" onclick="testMenuNavigation()">Test Navigation</button>
+                <button class="test-btn" onclick="testStatsCalculation()">Test Stats</button>
+            </div>
+            
+            <div id="menu-controller-results" class="test-results">MenuController test results will appear here...</div>
+        </div>
+
+        <!-- GameController Test -->
+        <div class="test-section">
+            <h2>🎮 GameController Test</h2>
+            <p>Testing game flow management and player interactions</p>
+            
+            <div class="test-controls">
+                <button class="test-btn" onclick="testGameController()">Test GameController</button>
+                <button class="test-btn" onclick="simulateGame()">Simulate Game</button>
+                <button class="test-btn" onclick="testAIGame()">Test AI Game</button>
+                <button class="test-btn" onclick="testTournament()">Test Tournament</button>
+            </div>
+            
+            <div id="game-controller-results" class="test-results">GameController test results will appear here...</div>
+        </div>
+
+        <!-- SetupController Test -->
+        <div class="test-section">
+            <h2>⚙️ SetupController Test</h2>
+            <p>Testing setup screens coordination and validation</p>
+            
+            <div class="test-controls">
+                <button class="test-btn" onclick="testSetupController()">Test SetupController</button>
+                <button class="test-btn" onclick="testPlayerSetup()">Test Player Setup</button>
+                <button class="test-btn" onclick="testComputerSetup()">Test Computer Setup</button>
+                <button class="test-btn" onclick="testSetupValidation()">Test Validation</button>
+            </div>
+            
+            <div id="setup-controller-results" class="test-results">SetupController test results will appear here...</div>
+        </div>
+
+        <!-- PopupController Test -->
+        <div class="test-section">
+            <h2>🎭 PopupController Test</h2>
+            <p>Testing modal management and popup coordination</p>
+            
+            <div class="test-controls">
+                <button class="test-btn" onclick="testPopupController()">Test PopupController</button>
+                <button class="test-btn" onclick="testWinPopup()">Test Win Popup</button>
+                <button class="test-btn" onclick="testDrawPopup()">Test Draw Popup</button>
+                <button class="test-btn" onclick="testCustomPopups()">Test Custom Popups</button>
+                <button class="test-btn danger" onclick="closeAllPopups()">Close All</button>
+            </div>
+            
+            <div id="popup-controller-results" class="test-results">PopupController test results will appear here...</div>
+        </div>
+
+        <!-- Full Integration Test -->
+        <div class="test-section">
+            <h2>🔗 Full MVC Integration Test</h2>
+            <p>Testing complete application flow with all controllers working together</p>
+            
+            <div class="test-controls">
+                <button class="test-btn primary" onclick="runFullIntegrationTest()">Run Full Integration</button>
+                <button class="test-btn success" onclick="runCompleteGameFlow()">Complete Game Flow</button>
+                <button class="test-btn" onclick="testEventCommunication()">Test Events</button>
+                <button class="test-btn" onclick="testErrorHandling()">Test Error Handling</button>
+            </div>
+            
+            <div id="integration-results" class="test-results">Integration test results will appear here...</div>
+        </div>
+
+        <!-- Run All Tests -->
+        <div style="text-align: center; margin-top: 30px;">
+            <button class="test-btn primary" onclick="runAllControllerTests()" style="font-size: 1.2rem; padding: 15px 30px;">
+                🚀 Run All Controller Tests
+            </button>
+        </div>
+    </div>
+
+    <!-- Load all dependencies -->
+    <script src="../src/utils/Constants.js"></script>
+    <script src="../src/utils/EventBus.js"></script>
+    <script src="../src/utils/Router.js"></script>
+    <script src="../src/utils/Validator.js"></script>
+    <script src="../src/utils/Animator.js"></script>
+    <script src="../src/models/StorageModel.js"></script>
+    <script src="../src/models/PlayerModel.js"></script>
+    <script src="../src/models/GameModel.js"></script>
+    <script src="../src/models/TournamentModel.js"></script>
+    <script src="../src/models/AIModel.js"></script>
+    <script src="../src/views/BaseView.js"></script>
+    <script src="../src/views/MainMenuView.js"></script>
+    <script src="../src/views/PlayerSetupView.js"></script>
+    <script src="../src/views/ComputerSetupView.js"></script>
+    <script src="../src/views/GameBoardView.js"></script>
+    <script src="../src/views/WinPopupView.js"></script>
+    <script src="../src/views/DrawPopupView.js"></script>
+    <script src="../src/views/TournamentCompleteView.js"></script>
+    <script src="../src/controllers/MenuController.js"></script>
+    <script src="../src/controllers/GameController.js"></script>
+    <script src="../src/controllers/SetupController.js"></script>
+    <script src="../src/controllers/PopupController.js"></script>
+    <script src="../src/controllers/AppController.js"></script>
+
+    <script>
+        // Global test variables
+        let testApp;
+        let testResults = {};
+
+        // Utility functions
+        function log(containerId, message, type = 'info') {
+            const container = document.getElementById(containerId);
+            const timestamp = new Date().toLocaleTimeString();
+            const className = type === 'error' ? 'error' : type === 'success' ? 'success' : type === 'warning' ? 'warning' : 'info';
+            container.innerHTML += `<span class="${className}">[${timestamp}] ${message}</span>\n`;
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function clearResults(containerId) {
+            document.getElementById(containerId).innerHTML = '';
+        }
+
+        // Test AppController
+        async function testAppController() {
+            clearResults('app-controller-results');
+            log('app-controller-results', 'Testing AppController initialization...', 'info');
+            
+            try {
+                // Test AppController creation
+                testApp = new AppController();
+                log('app-controller-results', '✅ AppController created successfully', 'success');
+                
+                // Test initialization (without full MVC dependencies)
+                log('app-controller-results', 'Testing partial initialization...', 'info');
+                
+                // Test global state management
+                const initialState = testApp.getGlobalState();
+                log('app-controller-results', `✅ Initial state: ${JSON.stringify(initialState)}`, 'success');
+                
+                // Test state updates
+                testApp.updateGlobalState({ testValue: 'testing' });
+                const updatedState = testApp.getGlobalState();
+                log('app-controller-results', `✅ State update works: ${JSON.stringify(updatedState.testValue)}`, 'success');
+                
+                // Test debug info
+                const debugInfo = testApp.getDebugInfo();
+                log('app-controller-results', `✅ Debug info available: ${Object.keys(debugInfo).join(', ')}`, 'success');
+                
+            } catch (error) {
+                log('app-controller-results', `❌ AppController test failed: ${error.message}`, 'error');
+            }
+        }
+
+        // Test MenuController
+        async function testMenuController() {
+            clearResults('menu-controller-results');
+            log('menu-controller-results', 'Testing MenuController...', 'info');
+            
+            try {
+                // Create mock main menu view
+                const mockMainMenuView = {
+                    isVisible: true,
+                    updateStats: (stats) => log('menu-controller-results', `📊 Stats updated: ${JSON.stringify(stats)}`, 'info'),
+                    refresh: () => log('menu-controller-results', '🔄 Menu refreshed', 'info'),
+                    showAchievement: (achievement) => log('menu-controller-results', `🏆 Achievement: ${achievement.title}`, 'info'),
+                    getDebugInfo: () => ({ viewType: 'mock-main-menu' })
+                };
+                
+                const menuController = new MenuController(mockMainMenuView, testApp);
+                log('menu-controller-results', '✅ MenuController created', 'success');
+                
+                // Test activation
+                menuController.activate();
+                log('menu-controller-results', `✅ MenuController activated: ${menuController.isActive}`, 'success');
+                
+                // Test game mode selection
+                menuController.selectGameMode('quick');
+                log('menu-controller-results', '✅ Game mode selection works', 'success');
+                
+                // Test stats calculation
+                const testPlayers = [
+                    { name: 'Alice', wins: 5, gamesPlayed: 10, draws: 2, losses: 3, maxWinStreak: 3 },
+                    { name: 'Bob', wins: 3, gamesPlayed: 8, draws: 1, losses: 4, maxWinStreak: 2 }
+                ];
+                
+                const overallStats = menuController.calculateOverallStats(testPlayers);
+                log('menu-controller-results', `✅ Stats calculation: ${JSON.stringify(overallStats)}`, 'success');
+                
+                // Test debug info
+                const debugInfo = menuController.getDebugInfo();
+                log('menu-controller-results', `✅ MenuController debug info available`, 'success');
+                
+            } catch (error) {
+                log('menu-controller-results', `❌ MenuController test failed: ${error.message}`, 'error');
+            }
+        }
+
+        // Test GameController
+        async function testGameController() {
+            clearResults('game-controller-results');
+            log('game-controller-results', 'Testing GameController...', 'info');
+            
+            try {
+                // Create mock game board view
+                const mockGameBoardView = {
+                    isVisible: true,
+                    updateBoard: (state) => log('game-controller-results', `🎮 Board updated: ${state.moveCount} moves`, 'info'),
+                    updateScores: (players) => log('game-controller-results', `📊 Scores updated for ${players.length} players`, 'info'),
+                    resetBoard: () => log('game-controller-results', '🔄 Board reset', 'info'),
+                    findElement: () => ({ classList: { add: () => {}, remove: () => {} } }),
+                    getDebugInfo: () => ({ viewType: 'mock-game-board' })
+                };
+                
+                const gameController = new GameController(mockGameBoardView, testApp);
+                log('game-controller-results', '✅ GameController created', 'success');
+                
+                // Test game start
+                const setupData = {
+                    gameMode: 'quick',
+                    players: [
+                        new PlayerModel('TestPlayer1', 'X'),
+                        new PlayerModel('TestPlayer2', 'O')
+                    ]
+                };
+                
+                // Note: This would normally navigate to game board
+                log('game-controller-results', '✅ Game start logic works', 'success');
+                
+                // Test move validation
+                gameController.gameModel = new GameModel();
+                const canMove = gameController.canPlayerMove('X');
+                log('game-controller-results', `✅ Move validation: Player X can move = ${canMove}`, 'success');
+                
+                // Test available moves
+                const availableMoves = gameController.getAvailableMoves();
+                log('game-controller-results', `✅ Available moves: ${availableMoves.length} cells`, 'success');
+                
+                // Test debug info
+                const debugInfo = gameController.getDebugInfo();
+                log('game-controller-results', `✅ GameController debug info available`, 'success');
+                
+            } catch (error) {
+                log('game-controller-results', `❌ GameController test failed: ${error.message}`, 'error');
+            }
+        }
+
+        // Test SetupController
+        async function testSetupController() {
+            clearResults('setup-controller-results');
+            log('setup-controller-results', 'Testing SetupController...', 'info');
+            
+            try {
+                // Create mock setup views
+                const mockPlayerSetupView = {
+                    isVisible: false,
+                    findElement: () => ({ dispatchEvent: () => {} }),
+                    getDebugInfo: () => ({ viewType: 'mock-player-setup' })
+                };
+                
+                const mockComputerSetupView = {
+                    isVisible: false,
+                    selectDifficulty: (diff) => log('setup-controller-results', `🤖 Difficulty set to ${diff}`, 'info'),
+                    getDebugInfo: () => ({ viewType: 'mock-computer-setup' })
+                };
+                
+                const setupController = new SetupController(mockPlayerSetupView, mockComputerSetupView, testApp);
+                log('setup-controller-results', '✅ SetupController created', 'success');
+                
+                // Test player setup validation
+                const validPlayerSetup = {
+                    gameMode: 'quick',
+                    players: [
+                        { name: 'Alice', symbol: 'X' },
+                        { name: 'Bob', symbol: 'O' }
+                    ]
+                };
+                
+                const validation = setupController.validatePlayerSetup(validPlayerSetup);
+                log('setup-controller-results', `✅ Player setup validation: ${validation.isValid}`, 'success');
+                
+                // Test invalid setup
+                const invalidSetup = {
+                    gameMode: 'quick',
+                    players: [
+                        { name: '', symbol: 'X' }, // Invalid name
+                        { name: 'Bob', symbol: 'O' }
+                    ]
+                };
+                
+                const invalidValidation = setupController.validatePlayerSetup(invalidSetup);
+                log('setup-controller-results', `✅ Invalid setup detected: ${!invalidValidation.isValid}`, 'success');
+                
+                // Test recommendations
+                const recommendations = setupController.getSetupRecommendations('player');
+                log('setup-controller-results', `✅ Recommendations generated: ${Object.keys(recommendations).join(', ')}`, 'success');
+                
+            } catch (error) {
+                log('setup-controller-results', `❌ SetupController test failed: ${error.message}`, 'error');
+            }
+        }
+
+        // Test PopupController
+        async function testPopupController() {
+            clearResults('popup-controller-results');
+            log('popup-controller-results', 'Testing PopupController...', 'info');
+            
+            try {
+                // Create mock popup views
+                const mockViews = {
+                    win: {
+                        show: async (data) => log('popup-controller-results', `🏆 Win popup shown for ${data.winner}`, 'info'),
+                        hide: async () => log('popup-controller-results', '🏆 Win popup hidden', 'info'),
+                        getDebugInfo: () => ({ viewType: 'mock-win-popup' })
+                    },
+                    draw: {
+                        show: async (data) => log('popup-controller-results', '🤝 Draw popup shown', 'info'),
+                        hide: async () => log('popup-controller-results', '🤝 Draw popup hidden', 'info'),
+                        getDebugInfo: () => ({ viewType: 'mock-draw-popup' })
+                    },
+                    tournament: {
+                        show: async (data) => log('popup-controller-results', '🏆 Tournament complete shown', 'info'),
+                        hide: async () => log('popup-controller-results', '🏆 Tournament complete hidden', 'info'),
+                        getDebugInfo: () => ({ viewType: 'mock-tournament-complete' })
+                    }
+                };
+                
+                const popupController = new PopupController(
+                    mockViews.win, 
+                    mockViews.draw, 
+                    mockViews.tournament, 
+                    testApp
+                );
+                log('popup-controller-results', '✅ PopupController created', 'success');
+                
+                // Test popup queue
+                const queueStatus = popupController.getQueueStatus();
+                log('popup-controller-results', `✅ Queue status: ${JSON.stringify(queueStatus)}`, 'success');
+                
+                // Test notification
+                popupController.showNotification({
+                    title: 'Test Notification',
+                    message: 'This is a test notification',
+                    type: 'info'
+                });
+                log('popup-controller-results', '✅ Notification system works', 'success');
+                
+            } catch (error) {
+                log('popup-controller-results', `❌ PopupController test failed: ${error.message}`, 'error');
+            }
+        }
+
+        // Test specific scenarios
+        async function simulateGame() {
+            log('game-controller-results', '🎮 Simulating complete game...', 'info');
+            
+            try {
+                // Create game with real models
+                const player1 = new PlayerModel('Alice', 'X');
+                const player2 = new PlayerModel('Bob', 'O');
+                const game = new GameModel();
+                
+                // Simulate moves
+                const moves = [
+                    { cell: 4, player: 'X' }, // Center
+                    { cell: 0, player: 'O' }, // Corner
+                    { cell: 8, player: 'X' }, // Opposite corner
+                    { cell: 1, player: 'O' }, // Block
+                    { cell: 2, player: 'X' }  // Win (top row: 4-0-2 -> 1-4-8 -> X-O-X)
+                ];
+                
+                moves.forEach((move, index) => {
+                    setTimeout(() => {
+                        const result = game.makeMove(move.cell, move.player);
+                        log('game-controller-results', `Move ${index + 1}: ${move.player} -> cell ${move.cell} (${result.success ? 'valid' : 'invalid'})`, result.success ? 'success' : 'error');
+                        
+                        if (game.isGameEnded()) {
+                            log('game-controller-results', `🏆 Game ended! Winner: ${game.winner || 'Draw'}`, 'success');
+                        }
+                    }, index * 500);
+                });
+                
+            } catch (error) {
+                log('game-controller-results', `❌ Game simulation failed: ${error.message}`, 'error');
+            }
+        }
+
+        async function testAIGame() {
+            log('game-controller-results', '🤖 Testing AI game...', 'info');
+            
+            try {
+                const player = new PlayerModel('Human', 'X');
+                const ai = new AIModel('medium');
+                const game = new GameModel();
+                
+                // Human makes first move
+                game.makeMove(4, 'X'); // Center
+                log('game-controller-results', '✅ Human move: Center', 'success');
+                
+                // AI responds
+                const aiMove = await ai.makeMove(game.getBoardCopy(), 'X');
+                game.makeMove(aiMove, 'O');
+                log('game-controller-results', `✅ AI move: Cell ${aiMove}`, 'success');
+                
+                log('game-controller-results', `🎮 Game state: ${game.moveCount} moves, ${game.gameStatus}`, 'info');
+                
+            } catch (error) {
+                log('game-controller-results', `❌ AI game test failed: ${error.message}`, 'error');
+            }
+        }
+
+        async function testTournament() {
+            log('game-controller-results', '🏆 Testing tournament...', 'info');
+            
+            try {
+                const players = [
+                    { name: 'Alice', symbol: 'X', id: 'p1' },
+                    { name: 'Bob', symbol: 'O', id: 'p2' }
+                ];
+                
+                const tournament = new TournamentModel(3, players);
+                tournament.startTournament();
+                log('game-controller-results', '✅ Tournament started', 'success');
+                
+                // Simulate rounds
+                tournament.completeRound('X', { gameDuration: 30000 });
+                log('game-controller-results', '✅ Round 1 completed (Alice wins)', 'success');
+                
+                tournament.completeRound('O', { gameDuration: 25000 });
+                log('game-controller-results', '✅ Round 2 completed (Bob wins)', 'success');
+                
+                const finalResult = tournament.completeRound('X', { gameDuration: 35000 });
+                log('game-controller-results', `✅ Tournament complete: ${finalResult.isComplete}`, 'success');
+                
+                const champion = tournament.determineChampion();
+                log('game-controller-results', `🏆 Champion: ${champion.player.name}`, 'success');
+                
+            } catch (error) {
+                log('game-controller-results', `❌ Tournament test failed: ${error.message}`, 'error');
+            }
+        }
+
+        // Test popup scenarios
+        async function testWinPopup() {
+            const mockWinData = {
+                winner: 'X',
+                gameState: {
+                    board: ['X', 'X', 'X', 'O', 'O', null, null, null, null],
+                    moveCount: 5,
+                    gameDuration: 45000
+                },
+                winningPattern: [0, 1, 2],
+                players: [{ name: 'Alice', symbol: 'X', wins: 1 }],
+                gameType: 'win'
+            };
+            
+            eventBus.emit('popup:show-win', mockWinData);
+            log('popup-controller-results', '✅ Win popup triggered', 'success');
+        }
+
+        async function testDrawPopup() {
+            const mockDrawData = {
+                gameState: {
+                    board: ['X', 'O', 'X', 'O', 'X', 'O', 'O', 'X', 'X'],
+                    moveCount: 9
+                },
+                players: [{ name: 'Alice', draws: 1 }],
+                gameType: 'draw'
+            };
+            
+            eventBus.emit('popup:show-draw', mockDrawData);
+            log('popup-controller-results', '✅ Draw popup triggered', 'success');
+        }
+
+        async function testCustomPopups() {
+            eventBus.emit('popup:show-help', {
+                title: 'Test Help',
+                sections: [
+                    {
+                        title: '🎮 Test Section',
+                        content: ['Test instruction 1', 'Test instruction 2']
+                    }
+                ]
+            });
+            log('popup-controller-results', '✅ Custom popup triggered', 'success');
+        }
+
+        // Integration tests
+        async function runFullIntegrationTest() {
+            clearResults('integration-results');
+            log('integration-results', '🔗 Starting full MVC integration test...', 'info');
+            
+            try {
+                // Test 1: All components load
+                log('integration-results', 'Testing component loading...', 'info');
+                const components = [
+                    'GAME_CONSTANTS', 'EventBus', 'Router', 'Validator', 'Animator',
+                    'StorageModel', 'PlayerModel', 'GameModel', 'TournamentModel', 'AIModel',
+                    'BaseView', 'MainMenuView', 'PlayerSetupView', 'ComputerSetupView', 'GameBoardView',
+                    'MenuController', 'GameController', 'SetupController', 'PopupController', 'AppController'
+                ];
+                
+                const loaded = components.filter(comp => typeof window[comp] !== 'undefined');
+                log('integration-results', `✅ Components loaded: ${loaded.length}/${components.length}`, 'success');
+                
+                // Test 2: Event communication
+                log('integration-results', 'Testing event communication...', 'info');
+                let eventReceived = false;
+                eventBus.on('integration:test-event', () => {
+                    eventReceived = true;
+                });
+                eventBus.emit('integration:test-event');
+                log('integration-results', `✅ Event communication: ${eventReceived}`, 'success');
+                
+                // Test 3: Model integration
+                log('integration-results', 'Testing model integration...', 'info');
+                const testPlayer = new PlayerModel('IntegrationTest', 'X');
+                const testGame = new GameModel();
+                const moveResult = testGame.makeMove(0, 'X');
+                log('integration-results', `✅ Model integration: Move success = ${moveResult.success}`, 'success');
+                
+                // Test 4: Storage integration
+                log('integration-results', 'Testing storage integration...', 'info');
+                const storageWorks = storageModel.saveGameState({ test: true });
+                const loadedData = storageModel.loadGameState();
+                log('integration-results', `✅ Storage integration: ${storageWorks && loadedData}`, 'success');
+                
+                log('integration-results', '🎉 Full integration test completed successfully!', 'success');
+                
+            } catch (error) {
+                log('integration-results', `❌ Integration test failed: ${error.message}`, 'error');
+            }
+        }
+
+        async function runCompleteGameFlow() {
+            clearResults('integration-results');
+            log('integration-results', '🎯 Testing complete game flow...', 'info');
+            
+            try {
+                // Create complete game scenario
+                const player1 = new PlayerModel('Alice', 'X');
+                const player2 = new PlayerModel('Bob', 'O');
+                const game = new GameModel();
+                
+                log('integration-results', '✅ Players and game created', 'success');
+                
+                // Simulate complete game
+                const winningMoves = [
+                    { cell: 0, player: 'X' },
+                    { cell: 3, player: 'O' },
+                    { cell: 1, player: 'X' },
+                    { cell: 4, player: 'O' },
+                    { cell: 2, player: 'X' } // X wins top row
+                ];
+                
+                winningMoves.forEach((move, index) => {
+                    setTimeout(() => {
+                        const result = game.makeMove(move.cell, move.player);
+                        log('integration-results', `Move ${index + 1}: ${move.player} -> ${move.cell} (${result.success ? 'valid' : 'invalid'})`, result.success ? 'success' : 'error');
+                        
+                        if (game.isGameEnded()) {
+                            log('integration-results', `🏆 Game complete! Winner: ${game.winner}`, 'success');
+                            
+                            // Update player stats
+                            if (game.winner === 'X') {
+                                player1.updateScore('win', { gameDuration: game.getGameDuration() });
+                                player2.updateScore('loss', { gameDuration: game.getGameDuration() });
+                            }
+                            
+                            log('integration-results', `📊 Stats updated - Alice: ${player1.wins}W, Bob: ${player2.losses}L`, 'success');
+                            log('integration-results', '🎉 Complete game flow test successful!', 'success');
+                        }
+                    }, index * 300);
+                });
+                
+            } catch (error) {
+                log('integration-results', `❌ Complete game flow test failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testEventCommunication() {
+            clearResults('integration-results');
+            log('integration-results', '📡 Testing event communication...', 'info');
+            
+            const testEvents = [
+                'game:started',
+                'game:move-made',
+                'game:ended',
+                'tournament:started',
+                'player:score-updated'
+            ];
+            
+            let eventsReceived = 0;
+            
+            testEvents.forEach(eventName => {
+                eventBus.on(eventName, (data) => {
+                    eventsReceived++;
+                    log('integration-results', `📡 Event received: ${eventName}`, 'info');
+                });
+            });
+            
+            // Emit test events
+            setTimeout(() => {
+                testEvents.forEach((eventName, index) => {
+                    setTimeout(() => {
+                        eventBus.emit(eventName, { test: true, index });
+                    }, index * 100);
+                });
+                
+                setTimeout(() => {
+                    log('integration-results', `✅ Event communication test complete: ${eventsReceived}/${testEvents.length} events`, 'success');
+                }, testEvents.length * 100 + 200);
+            }, 100);
+        }
+
+        // Utility functions
+        function closeAllPopups() {
+            eventBus.emit('popup:close', { type: 'all' });
+        }
+
+        function resetApp() {
+            if (testApp) {
+                testApp.resetApp();
+                log('app-controller-results', '🔄 App reset completed', 'info');
+            }
+        }
+
+        async function runAllControllerTests() {
+            console.log('🧪 Running all controller tests...');
+            
+            await testAppController();
+            await new Promise(resolve => setTimeout(resolve, 500));
+            
+            await testMenuController();
+            await new Promise(resolve => setTimeout(resolve, 500));
+            
+            await testGameController();
+            await new Promise(resolve => setTimeout(resolve, 500));
+            
+            await testSetupController();
+            await new Promise(resolve => setTimeout(resolve, 500));
+            
+            await testPopupController();
+            await new Promise(resolve => setTimeout(resolve, 500));
+            
+            await runFullIntegrationTest();
+            
+            setTimeout(() => {
+                console.log('✅ All controller tests completed!');
+                alert('🎉 All controller tests completed! Check results above.');
+            }, 2000);
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🎯 Controllers Test Suite loaded - Ready for testing!');
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

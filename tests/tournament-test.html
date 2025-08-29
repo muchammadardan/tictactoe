@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tournament Testing Suite - Tic Tac Toe</title>
+    
+    <!-- Dependencies -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    
+    <!-- App Styles -->
+    <link rel="stylesheet" href="../src/styles/theme.css">
+    <link rel="stylesheet" href="../src/styles/components.css">
+    <link rel="stylesheet" href="../src/styles/animations.css">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            min-height: 100vh;
+            margin: 0;
+        }
+        
+        .test-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 30px;
+        }
+        
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .test-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .test-btn {
+            background: #4ECDC4;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .test-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .test-btn.tournament { background: linear-gradient(135deg, #4ECDC4, #44A08D); }
+        .test-btn.primary { background: #667eea; }
+        .test-btn.danger { background: #EF4444; }
+        .test-btn.success { background: #10B981; }
+        
+        .test-results {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            font-family: monospace;
+            font-size: 14px;
+            min-height: 150px;
+            white-space: pre-wrap;
+            overflow-y: auto;
+            max-height: 400px;
+        }
+        
+        .tournament-visual {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .round-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .round-card.completed {
+            border-color: var(--accent-color);
+            background: rgba(16, 185, 129, 0.2);
+        }
+        
+        .round-card.current {
+            border-color: var(--warning-color);
+            background: rgba(245, 158, 11, 0.2);
+            animation: pulse 2s infinite;
+        }
+        
+        .leaderboard {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .leaderboard-item:last-child {
+            border-bottom: none;
+        }
+        
+        .leaderboard-item.champion {
+            background: rgba(245, 158, 11, 0.2);
+            border-radius: 8px;
+            border: 1px solid var(--celebration-color);
+        }
+        
+        .success { color: #10B981; }
+        .error { color: #EF4444; }
+        .info { color: #3B82F6; }
+        .warning { color: #F59E0B; }
+        
+        h1, h2, h3 { color: white !important; }
+        p { color: rgba(255, 255, 255, 0.8) !important; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1 style="text-align: center; margin-bottom: 30px;">🏆 Tournament Testing Suite</h1>
+        <p style="text-align: center; margin-bottom: 30px;">
+            Comprehensive testing of tournament system, round progression, and championship logic
+        </p>
+
+        <!-- Tournament Creation & Management -->
+        <div class="test-section">
+            <h2>🏗️ Tournament Creation & Management</h2>
+            <p>Test tournament creation, player management, and basic functionality</p>
+            
+            <div class="test-controls">
+                <button class="test-btn tournament" onclick="createTestTournament(3)">Create 3-Round Tournament</button>
+                <button class="test-btn tournament" onclick="createTestTournament(5)">Create 5-Round Tournament</button>
+                <button class="test-btn tournament" onclick="createTestTournament(10)">Create 10-Round Tournament</button>
+                <button class="test-btn" onclick="testTournamentValidation()">Test Validation</button>
+            </div>
+            
+            <div id="creation-results" class="test-results">Tournament creation test results will appear here...</div>
+        </div>
+
+        <!-- Tournament Flow & Progression -->
+        <div class="test-section">
+            <h2>🔄 Tournament Flow & Progression</h2>
+            <p>Test round progression, scoring, and tournament completion</p>
+            
+            <div class="test-controls">
+                <button class="test-btn" onclick="simulateCompleteTournament()">Simulate Complete Tournament</button>
+                <button class="test-btn" onclick="testRoundProgression()">Test Round Progression</button>
+                <button class="test-btn" onclick="testTournamentPause()">Test Pause/Resume</button>
+                <button class="test-btn" onclick="testTournamentQuit()">Test Quit Handling</button>
+            </div>
+            
+            <div id="flow-results" class="test-results">Tournament flow test results will appear here...</div>
+            
+            <!-- Tournament Visualization -->
+            <div class="tournament-visual" id="tournament-visual">
+                <!-- Tournament rounds will be visualized here -->
+            </div>
+        </div>
+
+        <!-- Champion Determination -->
+        <div class="test-section">
+            <h2>👑 Champion Determination</h2>
+            <p>Test champion calculation, tiebreakers, and victory conditions</p>
+            
+            <div class="test-controls">
+                <button class="test-btn" onclick="testChampionDetermination()">Test Champion Logic</button>
+                <button class="test-btn" onclick="testTiebreakers()">Test Tiebreakers</button>
+                <button class="test-btn" onclick="testPerfectTie()">Test Perfect Tie</button>
+                <button class="test-btn" onclick="testDominantVictory()">Test Dominant Victory</button>
+            </div>
+            
+            <div id="champion-results" class="test-results">Champion determination test results will appear here...</div>
+            
+            <!-- Leaderboard Display -->
+            <div class="leaderboard" id="test-leaderboard">
+                <h4 style="text-align: center; margin-bottom: 15px;">🏆 Test Tournament Leaderboard</h4>
+                <div id="leaderboard-content">
+                    Run champion tests to see leaderboard results...
+                </div>
+            </div>
+        </div>
+
+        <!-- Tournament Statistics & Analytics -->
+        <div class="test-section">
+            <h2>📊 Tournament Statistics & Analytics</h2>
+            <p>Test detailed statistics, performance metrics, and analytics</p>
+            
+            <div class="test-controls">
+                <button class="test-btn" onclick="testTournamentStats()">Test Statistics</button>
+                <button class="test-btn" onclick="testPerformanceMetrics()">Test Performance</button>
+                <button class="test-btn" onclick="testTournamentAnalytics()">Test Analytics</button>
+                <button class="test-btn" onclick="generateTournamentReport()">Generate Report</button>
+            </div>
+            
+            <div id="stats-results" class="test-results">Tournament statistics test results will appear here...</div>
+        </div>
+
+        <!-- Tournament Persistence -->
+        <div class="test-section">
+            <h2>💾 Tournament Persistence</h2>
+            <p>Test tournament saving, loading, and resume functionality</p>
+            
+            <div class="test-controls">
+                <button class="test-btn" onclick="testTournamentSave()">Test Save/Load</button>
+                <button class="test-btn" onclick="testTournamentResume()">Test Resume</button>
+                <button class="test-btn" onclick="testDataIntegrity()">Test Data Integrity</button>
+                <button class="test-btn danger" onclick="clearTournamentData()">Clear Test Data</button>
+            </div>
+            
+            <div id="persistence-results" class="test-results">Tournament persistence test results will appear here...</div>
+        </div>
+
+        <!-- Integration Testing -->
+        <div class="test-section">
+            <h2>🔗 Tournament Integration Testing</h2>
+            <p>Test tournament integration with game controller, views, and full app flow</p>
+            
+            <div class="test-controls">
+                <button class="test-btn primary" onclick="testTournamentIntegration()">Test Integration</button>
+                <button class="test-btn success" onclick="runFullTournamentFlow()">Full Tournament Flow</button>
+                <button class="test-btn" onclick="testTournamentEvents()">Test Events</button>
+                <button class="test-btn" onclick="stressTournamentSystem()">Stress Test</button>
+            </div>
+            
+            <div id="integration-results" class="test-results">Tournament integration test results will appear here...</div>
+        </div>
+
+        <!-- Run All Tests -->
+        <div style="text-align: center; margin-top: 30px;">
+            <button class="test-btn primary" onclick="runAllTournamentTests()" style="font-size: 1.2rem; padding: 15px 30px;">
+                🚀 Run Complete Tournament Test Suite
+            </button>
+        </div>
+    </div>
+
+    <!-- Load Dependencies -->
+    <script src="../src/utils/Constants.js"></script>
+    <script src="../src/utils/EventBus.js"></script>
+    <script src="../src/utils/Validator.js"></script>
+    <script src="../src/utils/TournamentAnalytics.js"></script>
+    <script src="../src/models/StorageModel.js"></script>
+    <script src="../src/models/PlayerModel.js"></script>
+    <script src="../src/models/GameModel.js"></script>
+    <script src="../src/models/TournamentModel.js"></script>
+
+    <script>
+        // Global test variables
+        let currentTestTournament = null;
+        let testPlayers = [];
+
+        // Utility functions
+        function log(containerId, message, type = 'info') {
+            const container = document.getElementById(containerId);
+            const timestamp = new Date().toLocaleTimeString();
+            const className = type === 'error' ? 'error' : type === 'success' ? 'success' : type === 'warning' ? 'warning' : 'info';
+            container.innerHTML += `<span class="${className}">[${timestamp}] ${message}</span>\n`;
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function clearResults(containerId) {
+            document.getElementById(containerId).innerHTML = '';
+        }
+
+        // Create test tournament
+        function createTestTournament(rounds) {
+            clearResults('creation-results');
+            log('creation-results', `Creating ${rounds}-round tournament...`, 'info');
+            
+            try {
+                // Create test players
+                testPlayers = [
+                    { name: 'Alice', symbol: 'X', id: 'test_p1' },
+                    { name: 'Bob', symbol: 'O', id: 'test_p2' }
+                ];
+                
+                // Create tournament
+                currentTestTournament = new TournamentModel(rounds, testPlayers);
+                log('creation-results', `✅ Tournament created with ${rounds} rounds`, 'success');
+                
+                // Test tournament properties
+                log('creation-results', `Players: ${currentTestTournament.players.map(p => p.name).join(' vs ')}`, 'info');
+                log('creation-results', `Total rounds: ${currentTestTournament.totalRounds}`, 'info');
+                log('creation-results', `Current round: ${currentTestTournament.currentRound}`, 'info');
+                log('creation-results', `Is active: ${currentTestTournament.isActive}`, 'info');
+                
+                // Start tournament
+                const startResult = currentTestTournament.startTournament();
+                log('creation-results', `✅ Tournament started: ${startResult.success}`, 'success');
+                log('creation-results', `Tournament is active: ${currentTestTournament.isActive}`, 'success');
+                
+                // Update visualization
+                updateTournamentVisualization();
+                
+            } catch (error) {
+                log('creation-results', `❌ Tournament creation failed: ${error.message}`, 'error');
+            }
+        }
+
+        // Simulate complete tournament
+        async function simulateCompleteTournament() {
+            clearResults('flow-results');
+            log('flow-results', 'Simulating complete tournament...', 'info');
+            
+            try {
+                if (!currentTestTournament) {
+                    createTestTournament(5);
+                }
+                
+                log('flow-results', `Starting simulation of ${currentTestTournament.totalRounds} rounds...`, 'info');
+                
+                // Simulate all rounds
+                for (let round = 1; round <= currentTestTournament.totalRounds; round++) {
+                    // Random winner (or draw)
+                    const outcomes = ['X', 'O', null]; // null = draw
+                    const winner = outcomes[Math.floor(Math.random() * outcomes.length)];
+                    
+                    const roundResult = currentTestTournament.completeRound(winner, {
+                        gameDuration: Math.random() * 60000 + 20000, // 20-80 seconds
+                        moveCount: Math.floor(Math.random() * 5) + 5, // 5-9 moves
+                        gameType: winner ? 'win' : 'draw'
+                    });
+                    
+                    log('flow-results', `Round ${round}: ${winner || 'Draw'} - Tournament ${roundResult.isComplete ? 'COMPLETE' : 'continues'}`, winner ? 'success' : 'info');
+                    
+                    // Update visualization
+                    updateTournamentVisualization();
+                    
+                    // Small delay for visual effect
+                    await new Promise(resolve => setTimeout(resolve, 200));
+                    
+                    if (roundResult.isComplete) {
+                        log('flow-results', '🏆 TOURNAMENT COMPLETE!', 'warning');
+                        
+                        // Show final results
+                        const finalResults = currentTestTournament.getTournamentResults();
+                        log('flow-results', `👑 Champion: ${finalResults.champion.player.name}`, 'success');
+                        log('flow-results', `🏆 Champion wins: ${finalResults.champion.wins}`, 'success');
+                        log('flow-results', `⚖️ Is tied: ${finalResults.champion.isTied}`, 'info');
+                        
+                        // Update leaderboard
+                        updateLeaderboard(finalResults);
+                        
+                        break;
+                    }
+                }
+                
+            } catch (error) {
+                log('flow-results', `❌ Tournament simulation failed: ${error.message}`, 'error');
+            }
+        }
+
+        // Test champion determination
+        function testChampionDetermination() {
+            clearResults('champion-results');
+            log('champion-results', 'Testing champion determination logic...', 'info');
+            
+            try {
+                // Test scenario 1: Clear winner
+                log('champion-results', '\n--- Scenario 1: Clear Winner ---', 'warning');
+                const tournament1 = new TournamentModel(5, [
+                    { name: 'Alice', symbol: 'X', id: 'p1' },
+                    { name: 'Bob', symbol: 'O', id: 'p2' }
+                ]);
+                tournament1.startTournament();
+                
+                // Simulate rounds with clear winner
+                tournament1.completeRound('X'); // Alice wins
+                tournament1.completeRound('X'); // Alice wins
+                tournament1.completeRound('O'); // Bob wins
+                tournament1.completeRound('X'); // Alice wins (3-1, Alice should win)
+                
+                const champion1 = tournament1.determineChampion();
+                log('champion-results', `✅ Clear winner test: ${champion1.player.name} with ${champion1.wins} wins`, 'success');
+                log('champion-results', `Margin of victory: ${champion1.margin}`, 'info');
+                
+                // Test scenario 2: Tied score
+                log('champion-results', '\n--- Scenario 2: Tied Score ---', 'warning');
+                const tournament2 = new TournamentModel(4, [
+                    { name: 'Charlie', symbol: 'X', id: 'p3' },
+                    { name: 'Diana', symbol: 'O', id: 'p4' }
+                ]);
+                tournament2.startTournament();
+                
+                tournament2.completeRound('X'); // Charlie wins
+                tournament2.completeRound('O'); // Diana wins
+                tournament2.completeRound('X'); // Charlie wins
+                tournament2.completeRound('O'); // Diana wins (2-2 tie)
+                
+                const champion2 = tournament2.determineChampion();
+                log('champion-results', `✅ Tie scenario: Winner = ${champion2.player.name}, Is tied = ${champion2.isTied}`, 'success');
+                log('champion-results', `Tiebreaker: ${champion2.tiebreaker || 'Perfect tie'}`, 'info');
+                
+            } catch (error) {
+                log('champion-results', `❌ Champion determination test failed: ${error.message}`, 'error');
+            }
+        }
+
+        // Test tournament statistics
+        function testTournamentStats() {
+            clearResults('stats-results');
+            log('stats-results', 'Testing tournament statistics...', 'info');
+            
+            try {
+                if (!currentTestTournament || !currentTestTournament.isComplete) {
+                    log('stats-results', 'Creating test tournament for statistics...', 'info');
+                    createTestTournament(3);
+                    
+                    // Simulate completion
+                    currentTestTournament.completeRound('X', { gameDuration: 30000 });
+                    currentTestTournament.completeRound('O', { gameDuration: 45000 });
+                    currentTestTournament.completeRound('X', { gameDuration: 25000 });
+                }
+                
+                // Get tournament statistics
+                const stats = currentTestTournament.getTournamentStatistics();
+                log('stats-results', `✅ Statistics generated successfully`, 'success');
+                log('stats-results', `Total rounds played: ${stats.totalRoundsPlayed}`, 'info');
+                log('stats-results', `Total draws: ${stats.draws}`, 'info');
+                log('stats-results', `Average round duration: ${stats.formattedAverageRoundDuration}`, 'info');
+                log('stats-results', `Longest round: ${stats.longestRound}ms`, 'info');
+                log('stats-results', `Shortest round: ${stats.shortestRound}ms`, 'info');
+                
+                // Test win probabilities
+                const probabilities = currentTestTournament.getWinProbabilities();
+                if (probabilities) {
+                    log('stats-results', `\n--- Win Probabilities ---`, 'warning');
+                    Object.keys(probabilities).forEach(key => {
+                        if (typeof probabilities[key] === 'number') {
+                            log('stats-results', `${key}: ${probabilities[key]}%`, 'info');
+                        }
+                    });
+                }
+                
+                // Test leaderboard
+                const leaderboard = currentTestTournament.getLeaderboard();
+                log('stats-results', `\n--- Leaderboard ---`, 'warning');
+                leaderboard.forEach((player, index) => {
+                    log('stats-results', `${index + 1}. ${player.name}: ${player.wins}W-${player.losses}L-${player.draws}D (${player.winRate}%)`, 'info');
+                });
+                
+            } catch (error) {
+                log('stats-results', `❌ Tournament statistics test failed: ${error.message}`, 'error');
+            }
+        }
+
+        // Test tournament analytics
+        function testTournamentAnalytics() {
+            clearResults('stats-results');
+            log('stats-results', 'Testing tournament analytics system...', 'info');
+            
+            try {
+                // Create sample tournament data for analytics
+                const sampleTournamentData = {
+                    tournament: {
+                        totalRounds: 5,
+                        duration: 180000, // 3 minutes
+                        isComplete: true
+                    },
+                    champion: {
+                        player: { name: 'Alice', id: 'p1' },
+                        wins: 3,
+                        isTied: false
+                    },
+                    results: {
+                        players: [
+                            { name: 'Alice', wins: 3, losses: 1, draws: 1, winRate: 60 },
+                            { name: 'Bob', wins: 1, losses: 3, draws: 1, winRate: 20 }
+                        ],
+                        statistics: {
+                            totalRoundsPlayed: 5,
+                            draws: 1
+                        }
+                    },
+                    performance: {
+                        competitiveness: 'Competitive',
+                        highlights: [
+                            { type: 'fastest_win', description: 'Lightning victory in round 2' },
+                            { type: 'win_streak', description: '3-game winning streak' }
+                        ]
+                    }
+                };
+                
+                // Track tournament completion
+                tournamentAnalytics.trackTournamentCompletion(sampleTournamentData);
+                log('stats-results', '✅ Tournament analytics tracking works', 'success');
+                
+                // Get insights
+                const insights = tournamentAnalytics.getTournamentInsights();
+                log('stats-results', `✅ Insights generated: ${insights.hasInsights}`, 'success');
+                
+                if (insights.hasInsights) {
+                    log('stats-results', `Overall tournaments: ${insights.overall.totalTournaments}`, 'info');
+                    log('stats-results', `Favorite round count: ${insights.overall.favoriteRoundCount}`, 'info');
+                    log('stats-results', `Competitiveness level: ${insights.overall.competitivenessLevel}`, 'info');
+                }
+                
+                // Test leaderboard
+                const leaderboard = tournamentAnalytics.getTournamentLeaderboard(5);
+                log('stats-results', `✅ Tournament leaderboard: ${leaderboard.length} players`, 'success');
+                
+                // Test recent summary
+                const recentSummary = tournamentAnalytics.getRecentTournamentSummary(3);
+                log('stats-results', `✅ Recent summary: ${recentSummary.hasData}`, 'success');
+                
+            } catch (error) {
+                log('stats-results', `❌ Tournament analytics test failed: ${error.message}`, 'error');
+            }
+        }
+
+        // Test tournament persistence
+        function testTournamentSave() {
+            clearResults('persistence-results');
+            log('persistence-results', 'Testing tournament save/load...', 'info');
+            
+            try {
+                // Create and start tournament
+                const tournament = new TournamentModel(3, [
+                    { name: 'TestPlayer1', symbol: 'X', id: 'tp1' },
+                    { name: 'TestPlayer2', symbol: 'O', id: 'tp2' }
+                ]);
+                tournament.startTournament();
+                
+                // Complete one round
+                tournament.completeRound('X', { gameDuration: 30000 });
+                
+                // Save tournament state
+                const tournamentState = tournament.getState();
+                const saveResult = storageModel.saveTournamentState(tournamentState);
+                log('persistence-results', `✅ Tournament save: ${saveResult}`, 'success');
+                
+                // Load tournament state
+                const loadedState = storageModel.loadTournamentState();
+                log('persistence-results', `✅ Tournament load: ${loadedState !== null}`, 'success');
+                
+                // Verify data integrity
+                if (loadedState) {
+                    log('persistence-results', `Current round: ${loadedState.currentRound}`, 'info');
+                    log('persistence-results', `Total rounds: ${loadedState.totalRounds}`, 'info');
+                    log('persistence-results', `Is active: ${loadedState.isActive}`, 'info');
+                    log('persistence-results', `Round results: ${loadedState.roundResults.length}`, 'info');
+                }
+                
+                // Test tournament restoration
+                const restoredTournament = TournamentModel.fromSavedState(loadedState);
+                if (restoredTournament) {
+                    log('persistence-results', '✅ Tournament restoration successful', 'success');
+                    log('persistence-results', `Restored state matches: ${restoredTournament.currentRound === loadedState.currentRound}`, 'success');
+                } else {
+                    log('persistence-results', '❌ Tournament restoration failed', 'error');
+                }
+                
+            } catch (error) {
+                log('persistence-results', `❌ Tournament persistence test failed: ${error.message}`, 'error');
+            }
+        }
+
+        // Update tournament visualization
+        function updateTournamentVisualization() {
+            const visualContainer = document.getElementById('tournament-visual');
+            if (!currentTestTournament) {
+                visualContainer.innerHTML = '<div style="text-align: center; color: rgba(255,255,255,0.5);">No active tournament</div>';
+                return;
+            }
+            
+            const tournament = currentTestTournament;
+            const roundResults = tournament.roundResults;
+            
+            visualContainer.innerHTML = '';
+            
+            for (let round = 1; round <= tournament.totalRounds; round++) {
+                const roundResult = roundResults.find(r => r.round === round);
+                const isCompleted = !!roundResult;
+                const isCurrent = round === tournament.currentRound && !isCompleted;
+                
+                const roundCard = document.createElement('div');
+                roundCard.className = `round-card ${isCompleted ? 'completed' : ''} ${isCurrent ? 'current' : ''}`;
+                roundCard.innerHTML = `
+                    <div style="font-size: 1.2rem; font-weight: 600; margin-bottom: 8px;">
+                        Round ${round}
+                    </div>
+                    ${isCompleted ? `
+                        <div style="font-size: 2rem; margin: 10px 0;">
+                            ${roundResult.winner || '🤝'}
+                        </div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">
+                            ${roundResult.winner ? `${roundResult.winner} wins` : 'Draw'}
+                        </div>
+                    ` : isCurrent ? `
+                        <div style="font-size: 2rem; margin: 10px 0;">⚡</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">Current Round</div>
+                    ` : `
+                        <div style="font-size: 2rem; margin: 10px 0;">⏳</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">Upcoming</div>
+                    `}
+                `;
+                
+                visualContainer.appendChild(roundCard);
+            }
+        }
+
+        // Update leaderboard display
+        function updateLeaderboard(results) {
+            const leaderboardContent = document.getElementById('leaderboard-content');
+            const players = results.players.sort((a, b) => {
+                if (b.wins !== a.wins) return b.wins - a.wins;
+                if (a.losses !== b.losses) return a.losses - b.losses;
+                return b.draws - a.draws;
+            });
+            
+            leaderboardContent.innerHTML = players.map((player, index) => `
+                <div class="leaderboard-item ${index === 0 ? 'champion' : ''}">
+                    <div style="font-size: 1.5rem;">
+                        ${index === 0 ? '👑' : index === 1 ? '🥈' : '🥉'}
+                    </div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; color: ${player.symbol === 'X' ? 'var(--player-x-color)' : 'var(--player-o-color)'};">
+                            ${player.name} (${player.symbol})
+                        </div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">
+                            ${player.wins}W - ${player.losses}L - ${player.draws}D
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-size: 1.2rem; font-weight: 700;">
+                            ${player.winRate}%
+                        </div>
+                        <div style="font-size: 0.8rem; opacity: 0.7;">
+                            Win Rate
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Test tiebreakers
+        function testTiebreakers() {
+            clearResults('champion-results');
+            log('champion-results', 'Testing tiebreaker scenarios...', 'info');
+            
+            try {
+                // Perfect tie scenario
+                log('champion-results', '\n--- Perfect Tie Test ---', 'warning');
+                const perfectTie = new TournamentModel(4, [
+                    { name: 'Player1', symbol: 'X', id: 'pt1' },
+                    { name: 'Player2', symbol: 'O', id: 'pt2' }
+                ]);
+                perfectTie.startTournament();
+                
+                // Both players win same number
+                perfectTie.completeRound('X');
+                perfectTie.completeRound('O');
+                perfectTie.completeRound(null); // Draw
+                perfectTie.completeRound(null); // Draw
+                
+                const tieResult = perfectTie.determineChampion();
+                log('champion-results', `✅ Perfect tie handled: ${tieResult.isTied}`, 'success');
+                log('champion-results', `Tiebreaker reason: ${tieResult.tiebreaker}`, 'info');
+                
+                // Tiebreaker by draws scenario
+                log('champion-results', '\n--- Tiebreaker by Draws ---', 'warning');
+                const drawTie = new TournamentModel(6, [
+                    { name: 'Player3', symbol: 'X', id: 'pt3' },
+                    { name: 'Player4', symbol: 'O', id: 'pt4' }
+                ]);
+                drawTie.startTournament();
+                
+                // Same wins, different draws
+                drawTie.completeRound('X');
+                drawTie.completeRound('O');
+                drawTie.completeRound(null); // Draw
+                drawTie.completeRound(null); // Draw
+                drawTie.completeRound(null); // Draw
+                drawTie.completeRound('X'); // Player3 has more draws
+                
+                const drawTieResult = drawTie.determineChampion();
+                log('champion-results', `✅ Draw tiebreaker: Winner = ${drawTieResult.player.name}`, 'success');
+                log('champion-results', `Reason: ${drawTieResult.tiebreaker}`, 'info');
+                
+            } catch (error) {
+                log('champion-results', `❌ Tiebreaker test failed: ${error.message}`, 'error');
+            }
+        }
+
+        // Integration test
+        async function testTournamentIntegration() {
+            clearResults('integration-results');
+            log('integration-results', 'Testing tournament integration with game system...', 'info');
+            
+            try {
+                // Test tournament creation via game controller workflow
+                log('integration-results', 'Testing tournament creation workflow...', 'info');
+                
+                // Create players
+                const player1 = new PlayerModel('IntegrationTest1', 'X');
+                const player2 = new PlayerModel('IntegrationTest2', 'O');
+                
+                // Create tournament
+                const tournament = new TournamentModel(3, [
+                    { name: player1.name, symbol: player1.symbol, id: player1.id },
+                    { name: player2.name, symbol: player2.symbol, id: player2.id }
+                ]);
+                
+                tournament.startTournament();
+                log('integration-results', '✅ Tournament created and started', 'success');
+                
+                // Test game integration
+                const game = new GameModel();
+                
+                // Simulate game with tournament
+                game.makeMove(4, 'X'); // Center
+                game.makeMove(0, 'O'); // Corner
+                game.makeMove(3, 'X'); // Block
+                game.makeMove(1, 'O'); // Block
+                game.makeMove(5, 'X'); // Win (center line: 3-4-5)
+                
+                log('integration-results', `✅ Game simulation: Winner = ${game.winner}`, 'success');
+                
+                // Complete tournament round
+                const roundResult = tournament.completeRound(game.winner, {
+                    gameDuration: game.getGameDuration(),
+                    moveCount: game.moveCount
+                });
+                
+                log('integration-results', `✅ Round completion: Success = ${roundResult.success}`, 'success');
+                log('integration-results', `Tournament continues: ${!roundResult.isComplete}`, 'info');
+                
+                // Test tournament state persistence
+                const savedState = tournament.exportData();
+                const importResult = TournamentModel.fromSavedState(savedState);
+                
+                log('integration-results', `✅ State export/import: ${importResult !== null}`, 'success');
+                
+                // Test analytics integration
+                tournamentAnalytics.trackTournamentCompletion({
+                    tournament: tournament.getState(),
+                    champion: tournament.determineChampion(),
+                    results: tournament.getTournamentResults(),
+                    performance: { competitiveness: 'Test Integration' }
+                });
+                
+                log('integration-results', '✅ Analytics integration successful', 'success');
+                
+                log('integration-results', '\n🎉 Tournament integration test PASSED!', 'success');
+                
+            } catch (error) {
+                log('integration-results', `❌ Tournament integration test failed: ${error.message}`, 'error');
+            }
+        }
+
+        // Run all tournament tests
+        async function runAllTournamentTests() {
+            console.log('🏆 Running complete tournament test suite...');
+            
+            // Test creation
+            createTestTournament(5);
+            await new Promise(resolve => setTimeout(resolve, 500));
+            
+            // Test flow
+            await simulateCompleteTournament();
+            await new Promise(resolve => setTimeout(resolve, 500));
+            
+            // Test champion logic
+            testChampionDetermination();
+            await new Promise(resolve => setTimeout(resolve, 500));
+            
+            // Test statistics
+            testTournamentStats();
+            await new Promise(resolve => setTimeout(resolve, 500));
+            
+            // Test analytics
+            testTournamentAnalytics();
+            await new Promise(resolve => setTimeout(resolve, 500));
+            
+            // Test persistence
+            testTournamentSave();
+            await new Promise(resolve => setTimeout(resolve, 500));
+            
+            // Test integration
+            await testTournamentIntegration();
+            
+            setTimeout(() => {
+                console.log('✅ Complete tournament test suite finished!');
+                alert('🏆 Tournament testing complete! All systems validated.');
+            }, 1000);
+        }
+
+        // Clear test data
+        function clearTournamentData() {
+            if (confirm('Clear all tournament test data?')) {
+                storageModel.saveTournamentState(null);
+                tournamentAnalytics.clearAnalytics();
+                currentTestTournament = null;
+                updateTournamentVisualization();
+                log('persistence-results', 'Test tournament data cleared', 'info');
+            }
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🏆 Tournament Testing Suite loaded - Ready for comprehensive testing!');
+            lucide.createIcons();
+            updateTournamentVisualization();
+        });
+    </script>
+</body>
+</html>

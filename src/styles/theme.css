@@ -1,0 +1,251 @@
+/* THEME.CSS - Base Theme Variables */
+
+:root {
+    /* Player Colors - Vibrant and Fun */
+    --player-x-color: #EF4444;           /* Bright Red for X */
+    --player-o-color: #3B82F6;           /* Bright Blue for O */
+    --player-x-bg: rgba(239, 68, 68, 0.1);
+    --player-o-bg: rgba(59, 130, 246, 0.1);
+    
+    /* Background Colors - Playful Gradients */
+    --bg-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --bg-secondary: #F1F5F9;             /* Light background */
+    --bg-card: #FFFFFF;                  /* Card background */
+    --bg-glass: rgba(255, 255, 255, 0.15);
+    
+    /* Button Colors - Colorful and Engaging */
+    --btn-quick: linear-gradient(135deg, #FF6B6B, #FF8E53);      /* Red-Orange */
+    --btn-tournament: linear-gradient(135deg, #4ECDC4, #44A08D); /* Teal-Green */
+    --btn-computer: linear-gradient(135deg, #A8EDEA, #FED6E3);   /* Mint-Pink */
+    --btn-stats: linear-gradient(135deg, #FFE259, #FFA751);      /* Yellow-Orange */
+    
+    /* UI Colors - Fun and Bright */
+    --accent-color: #10B981;             /* Success green */
+    --warning-color: #F59E0B;            /* Warning orange */
+    --danger-color: #EF4444;             /* Error red */
+    --celebration-color: #F59E0B;        /* Gold celebration */
+    
+    /* Text Colors */
+    --text-primary: #1E293B;             /* Dark text */
+    --text-secondary: #64748B;           /* Secondary text */
+    --text-muted: #94A3B8;               /* Muted text */
+    --text-white: #FFFFFF;               /* White text */
+    --text-game-title: linear-gradient(135deg, #667eea, #764ba2);
+    
+    /* Fun Shadow Effects */
+    --shadow-button: 0 4px 15px rgba(0, 0, 0, 0.2);
+    --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.1);
+    --shadow-glow: 0 0 20px rgba(102, 126, 234, 0.3);
+    
+    /* Fonts - Playful and Modern */
+    --font-sans: 'Poppins', 'Inter', sans-serif;
+    --font-serif: 'Merriweather', serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --font-game: 'Outfit', 'Poppins', sans-serif;
+    
+    /* Border Radius - Rounded and Fun */
+    --radius: 16px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 24px;
+    --radius-full: 50px;
+    
+    /* Spacing - Consistent and Playful */
+    --spacing: 0.25rem;
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    
+    /* Animation Variables */
+    --transition-fast: 0.15s ease-out;
+    --transition-normal: 0.3s ease-out;
+    --transition-slow: 0.5s ease-out;
+    --bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    
+    /* Game Board Colors */
+    --grid-line-color: #CBD5E1;
+    --grid-hover-color: rgba(102, 126, 234, 0.1);
+    --winning-line-color: #F59E0B;
+    
+    /* Statistics Colors */
+    --stat-win-color: #10B981;
+    --stat-loss-color: #EF4444;
+    --stat-draw-color: #6B7280;
+    --stat-streak-color: #F59E0B;
+}
+
+/* Global Reset */
+* {
+    box-sizing: border-box !important;
+}
+
+/* Body Styles */
+body {
+    font-family: var(--font-sans) !important;
+    background: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+    min-height: 100vh !important;
+    line-height: 1.6 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden !important;
+}
+
+/* App Container */
+.app-container {
+    width: 100% !important;
+    min-height: 100vh !important;
+    position: relative !important;
+}
+
+/* Global Title Styling */
+h1, h2, h3, h4, h5, h6 {
+    color: #FFFFFF !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5) !important;
+    font-weight: 700 !important;
+}
+
+h1 {
+    font-size: 2.5rem !important;
+    font-weight: 800 !important;
+}
+
+h2 {
+    font-size: 2rem !important;
+}
+
+h3 {
+    font-size: 1.5rem !important;
+}
+
+h4 {
+    font-size: 1.25rem !important;
+}
+
+/* Disable animations when setting is off */
+.no-animations * {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+}
+
+.no-animations .animate-fade-in,
+.no-animations .animate-slide-up,
+.no-animations .animate-slide-down,
+.no-animations .animate-scale-in,
+.no-animations .animate-bounce {
+    animation: none !important;
+}
+
+/* Screen Management */
+.screen {
+    width: 100% !important;
+    min-height: 100vh !important;
+    padding: var(--spacing-lg) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    transition: all var(--transition-normal) !important;
+}
+
+.screen.hidden {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: translateY(20px) !important;
+}
+
+.screen.active {
+    opacity: 1 !important;
+    pointer-events: all !important;
+    transform: translateY(0) !important;
+    z-index: 10 !important;
+}
+
+/* Loading Screen */
+.loading-screen {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 100vh !important;
+    background: var(--bg-primary) !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    z-index: 1000 !important;
+}
+
+.loading-content {
+    text-align: center !important;
+    color: var(--text-white) !important;
+}
+
+.loading-content h1 {
+    font-family: var(--font-game) !important;
+    font-size: 3rem !important;
+    font-weight: 700 !important;
+    margin-bottom: var(--spacing-lg) !important;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.3) !important;
+}
+
+.loading-spinner {
+    width: 50px !important;
+    height: 50px !important;
+    border: 4px solid rgba(255, 255, 255, 0.3) !important;
+    border-top: 4px solid var(--text-white) !important;
+    border-radius: 50% !important;
+    margin: var(--spacing-lg) auto !important;
+    animation: spin 1s linear infinite !important;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg) !important; }
+    100% { transform: rotate(360deg) !important; }
+}
+
+/* Popup Overlay */
+.popup-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: rgba(0, 0, 0, 0.7) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 2000 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: all var(--transition-normal) !important;
+}
+
+.popup-overlay.active {
+    opacity: 1 !important;
+    pointer-events: all !important;
+}
+
+.popup {
+    background: var(--bg-card) !important;
+    border-radius: var(--radius-xl) !important;
+    padding: var(--spacing-xl) !important;
+    box-shadow: var(--shadow-card) !important;
+    max-width: 500px !important;
+    width: 90% !important;
+    max-height: 90vh !important;
+    overflow-y: auto !important;
+    position: relative !important;
+    opacity: 0 !important;
+    transition: opacity var(--transition-fast) !important;
+}
+
+.popup-overlay.active .popup {
+    opacity: 1 !important;
+}

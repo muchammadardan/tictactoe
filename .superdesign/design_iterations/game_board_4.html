@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 Game Board - Tic Tac Toe</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    
+    <style>
+        /* Include the comprehensive game board theme CSS here */
+        :root {
+          /* Player Colors - Enhanced for Game Board */
+          --player-x-color: #EF4444;           /* Bright Red for X */
+          --player-o-color: #3B82F6;           /* Bright Blue for O */
+          --player-x-bg: rgba(239, 68, 68, 0.1);
+          --player-o-bg: rgba(59, 130, 246, 0.1);
+          --player-x-light: rgba(239, 68, 68, 0.2);
+          --player-o-light: rgba(59, 130, 246, 0.2);
+          --player-x-glow: rgba(239, 68, 68, 0.4);
+          --player-o-glow: rgba(59, 130, 246, 0.4);
+          
+          /* Game Board Colors */
+          --board-bg: #FFFFFF;                 /* Clean white board */
+          --board-border: #E2E8F0;             /* Light gray borders */
+          --board-border-thick: #CBD5E1;       /* Thicker borders */
+          --cell-bg: #F8FAFC;                  /* Light cell background */
+          --cell-hover: #F1F5F9;               /* Hover state */
+          --cell-active: #EEF2FF;              /* Active/selected cell */
+          
+          /* Winning Line Colors */
+          --win-line-color: #10B981;           /* Green winning line */
+          --win-bg: rgba(16, 185, 129, 0.1);   /* Green winning background */
+          --win-glow: rgba(16, 185, 129, 0.3); /* Green glow effect */
+          
+          /* Game Status Colors */
+          --turn-active: #6366F1;              /* Active player indicator */
+          --turn-waiting: #9CA3AF;             /* Waiting player indicator */
+          --game-active: #10B981;              /* Game active state */
+          --game-paused: #F59E0B;              /* Game paused state */
+          --game-ended: #EF4444;               /* Game ended state */
+          
+          /* Tournament Colors */
+          --tournament-primary: linear-gradient(135deg, #F59E0B, #D97706);  /* Orange */
+          --tournament-bg: rgba(245, 158, 11, 0.1);
+          --tournament-border: rgba(245, 158, 11, 0.3);
+          --tournament-progress: #F59E0B;
+          --tournament-complete: #10B981;
+          
+          /* Score & Stats Colors */
+          --stats-bg: linear-gradient(135deg, #F0FDF4, #ECFDF5);    /* Light green */
+          --stats-border: #10B981;
+          --stats-text: #047857;
+          --timer-color: #6366F1;
+          --moves-color: #8B5CF6;
+          
+          /* Button Colors - Game Specific */
+          --btn-new-game: linear-gradient(135deg, #10B981, #059669);     /* Green */
+          --btn-pause: linear-gradient(135deg, #F59E0B, #D97706);        /* Orange */
+          --btn-forfeit: linear-gradient(135deg, #EF4444, #DC2626);      /* Red */
+          --btn-reset: linear-gradient(135deg, #8B5CF6, #7C3AED);       /* Purple */
+          --btn-menu: linear-gradient(135deg, #6B7280, #4B5563);        /* Gray */
+          
+          /* Background Colors */
+          --bg-primary: #FFFFFF;               /* White background */
+          --bg-secondary: #F8FAFC;             /* Light gray background */
+          --bg-panel: #FFFFFF;                 /* Panel background */
+          --bg-header: linear-gradient(135deg, #F8FAFC, #F1F5F9);       /* Header gradient */
+          
+          /* Text Colors */
+          --text-primary: #1E293B;             /* Dark text */
+          --text-secondary: #64748B;           /* Secondary text */
+          --text-muted: #94A3B8;               /* Muted text */
+          --text-white: #FFFFFF;               /* White text */
+          --text-success: #047857;             /* Success text */
+          --text-warning: #92400E;             /* Warning text */
+          --text-danger: #991B1B;              /* Danger text */
+          
+          /* Shadow Effects - Game Enhanced */
+          --shadow-board: 0 8px 32px rgba(0, 0, 0, 0.12);
+          --shadow-cell: 0 2px 8px rgba(0, 0, 0, 0.1);
+          --shadow-cell-hover: 0 4px 16px rgba(0, 0, 0, 0.15);
+          --shadow-cell-active: 0 6px 20px rgba(0, 0, 0, 0.2);
+          --shadow-panel: 0 4px 20px rgba(0, 0, 0, 0.1);
+          --shadow-win-glow: 0 0 30px var(--win-glow);
+          --shadow-player-glow: 0 0 20px currentColor;
+          
+          /* Fonts */
+          --font-sans: 'Poppins', 'Inter', sans-serif;
+          --font-game: 'Outfit', 'Poppins', sans-serif;
+          --font-mono: 'JetBrains Mono', monospace;
+          --font-symbol: 'Outfit', 'Poppins', sans-serif;
+          
+          /* Border Radius */
+          --radius: 12px;
+          --radius-sm: 6px;
+          --radius-md: 8px;
+          --radius-lg: 16px;
+          --radius-xl: 20px;
+          --radius-board: 20px;
+          --radius-cell: 12px;
+          
+          /* Spacing */
+          --spacing-xs: 0.5rem;
+          --spacing-sm: 1rem;
+          --spacing-md: 1.5rem;
+          --spacing-lg: 2rem;
+          --spacing-xl: 3rem;
+          
+          /* Game Board Dimensions */
+          --cell-size-desktop: 120px;
+          --cell-size-tablet: 100px;
+          --cell-size-mobile: 80px;
+          --board-gap: 4px;
+          --symbol-size-desktop: 4rem;
+          --symbol-size-tablet: 3.5rem;
+          --symbol-size-mobile: 3rem;
+          
+          /* Animation Variables */
+          --transition-fast: 0.15s ease-out;
+          --transition-normal: 0.25s ease-out;
+          --transition-slow: 0.4s ease-out;
+          --transition-symbol: 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+          --bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+          --elastic: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Global Game Board Styles */
+        * {
+          box-sizing: border-box !important;
+        }
+
+        body {
+          font-family: var(--font-sans) !important;
+          background: var(--bg-primary) !important;
+          color: var(--text-primary) !important;
+          min-height: 100vh !important;
+          line-height: 1.6 !important;
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+
+        /* Game Header Styles */
+        .game-header {
+          background: var(--bg-header) !important;
+          border-radius: var(--radius-lg) !important;
+          padding: var(--spacing-md) var(--spacing-lg) !important;
+          box-shadow: var(--shadow-panel) !important;
+          border: 1px solid #F1F5F9 !important;
+          margin-bottom: var(--spacing-md) !important;
+        }
+
+        .game-title {
+          font-family: var(--font-game) !important;
+          font-size: 1.5rem !important;
+          font-weight: 600 !important;
+          color: var(--text-primary) !important;
+          text-align: center !important;
+          margin-bottom: var(--spacing-xs) !important;
+        }
+
+        .game-scores {
+          display: flex !important;
+          justify-content: space-between !important;
+          align-items: center !important;
+          font-size: 0.875rem !important;
+          color: var(--text-secondary) !important;
+        }
+
+        /* Game Status Area */
+        .game-status {
+          background: var(--bg-panel) !important;
+          border-radius: var(--radius-lg) !important;
+          padding: var(--spacing-md) !important;
+          box-shadow: var(--shadow-panel) !important;
+          border: 1px solid #F1F5F9 !important;
+          text-align: center !important;
+          margin-bottom: var(--spacing-lg) !important;
+        }
+
+        .current-turn {
+          font-size: 1.25rem !important;
+          font-weight: 600 !important;
+          color: var(--text-primary) !important;
+          margin-bottom: var(--spacing-xs) !important;
+        }
+
+        .turn-indicator {
+          display: inline-flex !important;
+          align-items: center !important;
+          gap: var(--spacing-xs) !important;
+          padding: var(--spacing-xs) var(--spacing-sm) !important;
+          border-radius: var(--radius) !important;
+          font-weight: 600 !important;
+          transition: all var(--transition-normal) !important;
+        }
+
+        .turn-indicator.player-x {
+          background: var(--player-x-light) !important;
+          color: var(--player-x-color) !important;
+          border: 2px solid var(--player-x-color) !important;
+        }
+
+        .turn-indicator.player-o {
+          background: var(--player-o-light) !important;
+          color: var(--player-o-color) !important;
+          border: 2px solid var(--player-o-color) !important;
+        }
+
+        .turn-indicator.active {
+          animation: turn-pulse 2s infinite !important;
+          box-shadow: var(--shadow-player-glow) !important;
+        }
+
+        @keyframes turn-pulse {
+          0%, 100% { transform: scale(1); opacity: 1; }
+          50% { transform: scale(1.05); opacity: 0.9; }
+        }
+
+        .game-message {
+          font-size: 1rem !important;
+          color: var(--text-secondary) !important;
+          font-weight: 500 !important;
+        }
+
+        /* Main Game Board */
+        .game-board-container {
+          display: flex !important;
+          justify-content: center !important;
+          align-items: center !important;
+          margin: var(--spacing-lg) 0 !important;
+        }
+
+        .game-board {
+          display: grid !important;
+          grid-template-columns: repeat(3, var(--cell-size-desktop)) !important;
+          grid-template-rows: repeat(3, var(--cell-size-desktop)) !important;
+          gap: var(--board-gap) !important;
+          background: var(--board-border-thick) !important;
+          border-radius: var(--radius-board) !important;
+          padding: var(--board-gap) !important;
+          box-shadow: var(--shadow-board) !important;
+          position: relative !important;
+        }
+
+        .game-cell {
+          background: var(--cell-bg) !important;
+          border-radius: var(--radius-cell) !important;
+          border: 2px solid var(--board-border) !important;
+          display: flex !important;
+          align-items: center !important;
+          justify-content: center !important;
+          cursor: pointer !important;
+          transition: all var(--transition-normal) !important;
+          position: relative !important;
+          overflow: hidden !important;
+          font-size: var(--symbol-size-desktop) !important;
+          font-family: var(--font-symbol) !important;
+          font-weight: bold !important;
+        }
+
+        .game-cell:hover {
+          background: var(--cell-hover) !important;
+          border-color: var(--turn-active) !important;
+          transform: translateY(-2px) !important;
+          box-shadow: var(--shadow-cell-hover) !important;
+        }
+
+        .game-cell.occupied {
+          cursor: default !important;
+        }
+
+        .game-cell.occupied:hover {
+          transform: none !important;
+          background: var(--cell-bg) !important;
+        }
+
+        .game-cell.player-x {
+          color: var(--player-x-color) !important;
+          background: var(--player-x-bg) !important;
+          border-color: var(--player-x-color) !important;
+        }
+
+        .game-cell.player-o {
+          color: var(--player-o-color) !important;
+          background: var(--player-o-bg) !important;
+          border-color: var(--player-o-color) !important;
+        }
+
+        .game-cell.winning {
+          background: var(--win-bg) !important;
+          border-color: var(--win-line-color) !important;
+          box-shadow: var(--shadow-win-glow) !important;
+          animation: win-celebration 1s ease-out !important;
+        }
+
+        @keyframes win-celebration {
+          0% { transform: scale(1); }
+          50% { transform: scale(1.1); }
+          100% { transform: scale(1); }
+        }
+
+        /* Symbol Animation */
+        .cell-symbol {
+          display: block !important;
+          animation: symbol-appear var(--transition-symbol) !important;
+          transform-origin: center !important;
+        }
+
+        @keyframes symbol-appear {
+          0% { 
+            transform: scale(0) rotate(-180deg); 
+            opacity: 0; 
+          }
+          50% { 
+            transform: scale(1.2) rotate(-90deg); 
+            opacity: 0.7; 
+          }
+          100% { 
+            transform: scale(1) rotate(0deg); 
+            opacity: 1; 
+          }
+        }
+
+        /* Side Panel Styles */
+        .side-panel {
+          background: var(--bg-panel) !important;
+          border-radius: var(--radius-lg) !important;
+          padding: var(--spacing-lg) !important;
+          box-shadow: var(--shadow-panel) !important;
+          border: 1px solid #F1F5F9 !important;
+          margin-bottom: var(--spacing-md) !important;
+        }
+
+        .panel-title {
+          font-size: 1rem !important;
+          font-weight: 600 !important;
+          color: var(--text-primary) !important;
+          margin-bottom: var(--spacing-sm) !important;
+          display: flex !important;
+          align-items: center !important;
+          gap: var(--spacing-xs) !important;
+        }
+
+        .stats-grid {
+          display: grid !important;
+          gap: var(--spacing-xs) !important;
+        }
+
+        .stat-item {
+          display: flex !important;
+          justify-content: space-between !important;
+          align-items: center !important;
+          padding: var(--spacing-xs) 0 !important;
+          color: var(--text-secondary) !important;
+          font-size: 0.875rem !important;
+        }
+
+        .stat-value {
+          font-weight: 600 !important;
+          color: var(--text-primary) !important;
+        }
+
+        /* Tournament Progress */
+        .tournament-progress {
+          background: var(--tournament-bg) !important;
+          border: 2px solid var(--tournament-border) !important;
+          border-radius: var(--radius-lg) !important;
+          padding: var(--spacing-md) !important;
+          margin: var(--spacing-md) 0 !important;
+        }
+
+        .progress-bar {
+          background: #E5E7EB !important;
+          border-radius: var(--radius) !important;
+          height: 8px !important;
+          margin: var(--spacing-xs) 0 !important;
+          overflow: hidden !important;
+        }
+
+        .progress-fill {
+          background: var(--tournament-progress) !important;
+          height: 100% !important;
+          border-radius: var(--radius) !important;
+          transition: width var(--transition-slow) !important;
+          position: relative !important;
+        }
+
+        .progress-fill::after {
+          content: '' !important;
+          position: absolute !important;
+          top: 0 !important;
+          left: 0 !important;
+          height: 100% !important;
+          width: 100% !important;
+          background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent) !important;
+          animation: progress-shine 2s infinite !important;
+        }
+
+        @keyframes progress-shine {
+          0% { transform: translateX(-100%); }
+          100% { transform: translateX(100%); }
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+          display: flex !important;
+          flex-wrap: wrap !important;
+          gap: var(--spacing-sm) !important;
+          justify-content: center !important;
+          margin: var(--spacing-lg) 0 !important;
+        }
+
+        .btn-game {
+          padding: var(--spacing-xs) var(--spacing-md) !important;
+          border-radius: var(--radius) !important;
+          border: none !important;
+          font-weight: 600 !important;
+          font-size: 0.875rem !important;
+          cursor: pointer !important;
+          transition: all var(--transition-normal) !important;
+          box-shadow: var(--shadow-cell) !important;
+          text-decoration: none !important;
+          display: inline-flex !important;
+          align-items: center !important;
+          justify-content: center !important;
+          gap: var(--spacing-xs) !important;
+          min-height: 40px !important;
+          position: relative !important;
+          overflow: hidden !important;
+        }
+
+        .btn-game:hover {
+          transform: translateY(-1px) !important;
+          box-shadow: var(--shadow-cell-hover) !important;
+        }
+
+        .btn-game:active {
+          transform: translateY(0) !important;
+        }
+
+        .btn-new-game {
+          background: var(--btn-new-game) !important;
+          color: var(--text-white) !important;
+        }
+
+        .btn-pause {
+          background: var(--btn-pause) !important;
+          color: var(--text-white) !important;
+        }
+
+        .btn-forfeit {
+          background: var(--btn-forfeit) !important;
+          color: var(--text-white) !important;
+        }
+
+        .btn-reset {
+          background: var(--btn-reset) !important;
+          color: var(--text-white) !important;
+        }
+
+        .btn-menu {
+          background: var(--btn-menu) !important;
+          color: var(--text-white) !important;
+        }
+
+        /* Move History */
+        .move-history {
+          background: var(--stats-bg) !important;
+          border: 2px solid var(--stats-border) !important;
+          border-radius: var(--radius-lg) !important;
+          padding: var(--spacing-md) !important;
+          margin-top: var(--spacing-md) !important;
+          max-height: 200px !important;
+          overflow-y: auto !important;
+        }
+
+        .move-item {
+          display: flex !important;
+          justify-content: space-between !important;
+          align-items: center !important;
+          padding: var(--spacing-xs) 0 !important;
+          border-bottom: 1px solid rgba(16, 185, 129, 0.2) !important;
+          color: var(--stats-text) !important;
+          font-size: 0.875rem !important;
+        }
+
+        .move-item:last-child {
+          border-bottom: none !important;
+        }
+
+        .move-item.current {
+          background: rgba(16, 185, 129, 0.1) !important;
+          border-radius: var(--radius-sm) !important;
+          padding: var(--spacing-xs) var(--spacing-sm) !important;
+          font-weight: 600 !important;
+        }
+
+        /* Thinking Indicator (for AI mode) */
+        .thinking-indicator {
+          display: inline-flex !important;
+          align-items: center !important;
+          gap: var(--spacing-xs) !important;
+          color: var(--text-secondary) !important;
+          font-style: italic !important;
+        }
+
+        .thinking-dots {
+          display: inline-flex !important;
+          gap: 2px !important;
+        }
+
+        .thinking-dot {
+          width: 4px !important;
+          height: 4px !important;
+          border-radius: 50% !important;
+          background: currentColor !important;
+          animation: thinking-bounce 1.4s ease-in-out infinite both !important;
+        }
+
+        .thinking-dot:nth-child(1) { animation-delay: -0.32s; }
+        .thinking-dot:nth-child(2) { animation-delay: -0.16s; }
+        .thinking-dot:nth-child(3) { animation-delay: 0s; }
+
+        @keyframes thinking-bounce {
+          0%, 80%, 100% { 
+            transform: scale(0); 
+            opacity: 0.5; 
+          } 
+          40% { 
+            transform: scale(1); 
+            opacity: 1; 
+          }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+          .game-board {
+            grid-template-columns: repeat(3, var(--cell-size-tablet)) !important;
+            grid-template-rows: repeat(3, var(--cell-size-tablet)) !important;
+          }
+          
+          .game-cell {
+            font-size: var(--symbol-size-tablet) !important;
+          }
+          
+          .game-title {
+            font-size: 1.25rem !important;
+          }
+          
+          .current-turn {
+            font-size: 1.1rem !important;
+          }
+          
+          .side-panel {
+            padding: var(--spacing-md) !important;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .game-board {
+            grid-template-columns: repeat(3, var(--cell-size-mobile)) !important;
+            grid-template-rows: repeat(3, var(--cell-size-mobile)) !important;
+          }
+          
+          .game-cell {
+            font-size: var(--symbol-size-mobile) !important;
+          }
+          
+          .game-title {
+            font-size: 1.1rem !important;
+          }
+          
+          .current-turn {
+            font-size: 1rem !important;
+          }
+          
+          .game-header, .game-status, .side-panel {
+            padding: var(--spacing-sm) !important;
+          }
+          
+          .action-buttons {
+            flex-direction: column !important;
+          }
+          
+          .btn-game {
+            width: 100% !important;
+          }
+        }
+
+        /* Game State Animations */
+        .game-start {
+          animation: game-start-animation 1s ease-out !important;
+        }
+
+        @keyframes game-start-animation {
+          0% { opacity: 0; transform: scale(0.8); }
+          100% { opacity: 1; transform: scale(1); }
+        }
+
+        .game-end {
+          animation: game-end-animation 0.8s ease-out !important;
+        }
+
+        @keyframes game-end-animation {
+          0% { transform: scale(1); }
+          50% { transform: scale(1.05); }
+          100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50">
+    <!-- Main Container -->
+    <div class="min-h-screen flex flex-col lg:flex-row gap-6 p-4">
+        
+        <!-- Main Game Area -->
+        <div class="flex-1 max-w-4xl mx-auto">
+            
+            <!-- Game Header -->
+            <header class="game-header game-start">
+                <div class="game-title" id="game-title">
+                    John vs Sarah | Round 2/5 🏆
+                </div>
+                <div class="game-scores">
+                    <span>Overall: <span id="overall-score">15-12</span></span>
+                    <span>Current Tournament: <span id="tournament-score">1-0</span></span>
+                </div>
+            </header>
+
+            <!-- Game Status -->
+            <section class="game-status">
+                <div class="current-turn">
+                    Current Turn: <span class="turn-indicator active player-x" id="current-player">John (❌)</span>
+                </div>
+                <div class="game-message" id="game-message">
+                    🎯 Make Your Move!
+                </div>
+            </section>
+
+            <!-- Game Board -->
+            <section class="game-board-container">
+                <div class="game-board" id="game-board">
+                    <!-- 9 cells will be generated dynamically -->
+                </div>
+            </section>
+
+            <!-- Action Buttons -->
+            <section class="action-buttons">
+                <button onclick="newGame()" class="btn-game btn-new-game">
+                    <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                    New Game
+                </button>
+                
+                <button onclick="pauseGame()" class="btn-game btn-pause" id="pause-btn">
+                    <i data-lucide="pause" class="w-4 h-4"></i>
+                    Pause
+                </button>
+                
+                <button onclick="forfeitGame()" class="btn-game btn-forfeit">
+                    <i data-lucide="flag" class="w-4 h-4"></i>
+                    Forfeit
+                </button>
+                
+                <button onclick="resetTournament()" class="btn-game btn-reset" id="reset-tournament">
+                    <i data-lucide="trophy" class="w-4 h-4"></i>
+                    Reset Tournament
+                </button>
+                
+                <button onclick="goToMainMenu()" class="btn-game btn-menu">
+                    <i data-lucide="home" class="w-4 h-4"></i>
+                    Main Menu
+                </button>
+            </section>
+
+        </div>
+
+        <!-- Side Panel -->
+        <aside class="w-full lg:w-80 space-y-6">
+            
+            <!-- Game Stats -->
+            <div class="side-panel">
+                <div class="panel-title">
+                    📊 Game Stats
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span>Total Moves:</span>
+                        <span class="stat-value" id="total-moves">5</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Game Time:</span>
+                        <span class="stat-value" id="game-time">1:23</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Last Move:</span>
+                        <span class="stat-value" id="last-move">John (Center)</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Next:</span>
+                        <span class="stat-value" id="next-player">Sarah's Turn</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tournament Progress -->
+            <div class="tournament-progress" id="tournament-panel">
+                <div class="panel-title">
+                    🏆 Tournament Progress
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span>Round:</span>
+                        <span class="stat-value" id="current-round">2 of 5</span>
+                    </div>
+                </div>
+                
+                <!-- Progress Bars -->
+                <div class="mt-4">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-medium">John</span>
+                        <span class="text-sm text-gray-600" id="john-wins">1 wins</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="john-progress" style="width: 20%"></div>
+                    </div>
+                </div>
+                
+                <div class="mt-3">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-medium">Sarah</span>
+                        <span class="text-sm text-gray-600" id="sarah-wins">0 wins</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="sarah-progress" style="width: 0%"></div>
+                    </div>
+                </div>
+                
+                <div class="mt-4 text-center text-sm text-gray-600">
+                    Best of <span id="total-rounds">5</span> rounds
+                </div>
+            </div>
+
+            <!-- Move History -->
+            <div class="move-history">
+                <div class="panel-title">
+                    📝 Move Log
+                </div>
+                <div id="move-list">
+                    <div class="move-item">1. John: Top-Left (❌)</div>
+                    <div class="move-item">2. Sarah: Top-Right (⭕)</div>
+                    <div class="move-item">3. John: Center (❌)</div>
+                    <div class="move-item">4. Sarah: Bottom-Left (⭕)</div>
+                    <div class="move-item current">5. John: ? (Current)</div>
+                </div>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <script>
+        // Game Engine
+        class TicTacToeGame {
+            constructor() {
+                this.board = Array(9).fill('');
+                this.currentPlayer = 'X';
+                this.gameActive = true;
+                this.gameStartTime = Date.now();
+                this.moveCount = 0;
+                this.moveHistory = [];
+                this.gameMode = 'tournament'; // or 'quick', 'computer'
+                this.tournamentData = {
+                    round: 2,
+                    totalRounds: 5,
+                    player1Wins: 1,
+                    player2Wins: 0,
+                    player1Name: 'John',
+                    player2Name: 'Sarah'
+                };
+                this.overallStats = {
+                    player1Wins: 15,
+                    player2Wins: 12,
+                    totalGames: 30
+                };
+                this.isPaused = false;
+                this.pausedTime = 0;
+                
+                this.initializeBoard();
+                this.startGameTimer();
+                this.loadGameData();
+                this.updateDisplay();
+            }
+
+            initializeBoard() {
+                const gameBoard = document.getElementById('game-board');
+                gameBoard.innerHTML = '';
+                
+                for (let i = 0; i < 9; i++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'game-cell';
+                    cell.dataset.index = i;
+                    cell.addEventListener('click', () => this.makeMove(i));
+                    gameBoard.appendChild(cell);
+                }
+            }
+
+            loadGameData() {
+                // Load from localStorage if available
+                const savedGame = localStorage.getItem('currentGameData');
+                if (savedGame) {
+                    const data = JSON.parse(savedGame);
+                    this.tournamentData.player1Name = data.player1Name || 'Player 1';
+                    this.tournamentData.player2Name = data.player2Name || 'Player 2';
+                    this.gameMode = data.mode || 'quick';
+                    if (data.tournamentRounds) {
+                        this.tournamentData.totalRounds = data.tournamentRounds;
+                    }
+                }
+
+                // Load overall stats
+                const savedStats = localStorage.getItem('tictactoeStats');
+                if (savedStats) {
+                    const stats = JSON.parse(savedStats);
+                    this.overallStats.player1Wins = stats.player1Wins || 0;
+                    this.overallStats.player2Wins = stats.player2Wins || 0;
+                    this.overallStats.totalGames = stats.totalGames || 0;
+                }
+            }
+
+            makeMove(cellIndex) {
+                if (!this.gameActive || this.board[cellIndex] !== '' || this.isPaused) {
+                    return;
+                }
+
+                // Place symbol
+                this.board[cellIndex] = this.currentPlayer;
+                this.moveCount++;
+                
+                // Update cell visually
+                const cell = document.querySelector(`[data-index="${cellIndex}"]`);
+                const symbol = this.currentPlayer === 'X' ? '❌' : '⭕';
+                cell.innerHTML = `<span class="cell-symbol">${symbol}</span>`;
+                cell.classList.add('occupied', `player-${this.currentPlayer.toLowerCase()}`);
+
+                // Add to move history
+                const position = this.getCellPosition(cellIndex);
+                const playerName = this.currentPlayer === 'X' ? this.tournamentData.player1Name : this.tournamentData.player2Name;
+                this.moveHistory.push({
+                    player: this.currentPlayer,
+                    position: position,
+                    cellIndex: cellIndex,
+                    playerName: playerName,
+                    symbol: symbol
+                });
+
+                // Check for win
+                const winPattern = this.checkWin();
+                if (winPattern) {
+                    this.handleWin(winPattern);
+                    return;
+                }
+
+                // Check for draw
+                if (this.moveCount === 9) {
+                    this.handleDraw();
+                    return;
+                }
+
+                // Switch players
+                this.currentPlayer = this.currentPlayer === 'X' ? 'O' : 'X';
+                this.updateDisplay();
+            }
+
+            getCellPosition(index) {
+                const positions = [
+                    'Top-Left', 'Top-Center', 'Top-Right',
+                    'Mid-Left', 'Center', 'Mid-Right',
+                    'Bottom-Left', 'Bottom-Center', 'Bottom-Right'
+                ];
+                return positions[index];
+            }
+
+            checkWin() {
+                const winPatterns = [
+                    [0, 1, 2], [3, 4, 5], [6, 7, 8], // Rows
+                    [0, 3, 6], [1, 4, 7], [2, 5, 8], // Columns
+                    [0, 4, 8], [2, 4, 6] // Diagonals
+                ];
+
+                for (let pattern of winPatterns) {
+                    const [a, b, c] = pattern;
+                    if (this.board[a] && this.board[a] === this.board[b] && this.board[a] === this.board[c]) {
+                        return pattern;
+                    }
+                }
+                return null;
+            }
+
+            handleWin(winPattern) {
+                this.gameActive = false;
+                
+                // Highlight winning cells
+                winPattern.forEach(index => {
+                    const cell = document.querySelector(`[data-index="${index}"]`);
+                    cell.classList.add('winning');
+                });
+
+                // Update tournament stats
+                if (this.currentPlayer === 'X') {
+                    this.tournamentData.player1Wins++;
+                } else {
+                    this.tournamentData.player2Wins++;
+                }
+
+                // Update overall stats
+                if (this.currentPlayer === 'X') {
+                    this.overallStats.player1Wins++;
+                } else {
+                    this.overallStats.player2Wins++;
+                }
+                this.overallStats.totalGames++;
+
+                // Save stats
+                this.saveStats();
+
+                const winnerName = this.currentPlayer === 'X' ? this.tournamentData.player1Name : this.tournamentData.player2Name;
+                
+                setTimeout(() => {
+                    if (this.gameMode === 'tournament' && this.isTournamentComplete()) {
+                        this.handleTournamentComplete();
+                    } else {
+                        this.showWinDialog(winnerName);
+                    }
+                }, 1500);
+
+                this.updateDisplay();
+            }
+
+            handleDraw() {
+                this.gameActive = false;
+                this.overallStats.totalGames++;
+                this.saveStats();
+                
+                setTimeout(() => {
+                    this.showDrawDialog();
+                }, 1000);
+
+                this.updateDisplay();
+            }
+
+            isTournamentComplete() {
+                const target = Math.ceil(this.tournamentData.totalRounds / 2);
+                return this.tournamentData.player1Wins >= target || this.tournamentData.player2Wins >= target;
+            }
+
+            handleTournamentComplete() {
+                const winner = this.tournamentData.player1Wins > this.tournamentData.player2Wins 
+                    ? this.tournamentData.player1Name 
+                    : this.tournamentData.player2Name;
+                
+                setTimeout(() => {
+                    alert(`🏆 TOURNAMENT COMPLETE! 🏆\n\n🥇 CHAMPION: ${winner.toUpperCase()}! 🥇\n\nFinal Score:\n${this.tournamentData.player1Name}: ${this.tournamentData.player1Wins} wins\n${this.tournamentData.player2Name}: ${this.tournamentData.player2Wins} wins\n\nCongratulations! 🎉`);
+                }, 500);
+            }
+
+            showWinDialog(winner) {
+                const symbol = this.currentPlayer === 'X' ? '❌' : '⭕';
+                alert(`🎉 WINNER! 🎉\n\n${winner} (${symbol}) Wins!\n\nUpdated Scores:\n${this.tournamentData.player1Name}: ${this.overallStats.player1Wins}\n${this.tournamentData.player2Name}: ${this.overallStats.player2Wins}`);
+            }
+
+            showDrawDialog() {
+                alert(`🤝 IT'S A DRAW! 🤝\n\nNo winner this round!\n\nScores Remain:\n${this.tournamentData.player1Name}: ${this.overallStats.player1Wins}\n${this.tournamentData.player2Name}: ${this.overallStats.player2Wins}`);
+            }
+
+            saveStats() {
+                const stats = {
+                    player1Name: this.tournamentData.player1Name,
+                    player2Name: this.tournamentData.player2Name,
+                    player1Wins: this.overallStats.player1Wins,
+                    player2Wins: this.overallStats.player2Wins,
+                    totalGames: this.overallStats.totalGames,
+                    winStreak: 0, // Could be enhanced
+                    lastWinner: this.currentPlayer === 'X' ? this.tournamentData.player1Name : this.tournamentData.player2Name
+                };
+                localStorage.setItem('tictactoeStats', JSON.stringify(stats));
+            }
+
+            startGameTimer() {
+                this.gameTimer = setInterval(() => {
+                    if (!this.isPaused && this.gameActive) {
+                        this.updateGameTime();
+                    }
+                }, 1000);
+            }
+
+            updateGameTime() {
+                const elapsed = Math.floor((Date.now() - this.gameStartTime - this.pausedTime) / 1000);
+                const minutes = Math.floor(elapsed / 60);
+                const seconds = elapsed % 60;
+                document.getElementById('game-time').textContent = 
+                    `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            }
+
+            updateDisplay() {
+                // Update header
+                const modeText = this.gameMode === 'tournament' 
+                    ? `Round ${this.tournamentData.round}/${this.tournamentData.totalRounds} 🏆`
+                    : '🎮';
+                document.getElementById('game-title').textContent = 
+                    `${this.tournamentData.player1Name} vs ${this.tournamentData.player2Name} | ${modeText}`;
+
+                // Update scores
+                document.getElementById('overall-score').textContent = 
+                    `${this.overallStats.player1Wins}-${this.overallStats.player2Wins}`;
+                document.getElementById('tournament-score').textContent = 
+                    `${this.tournamentData.player1Wins}-${this.tournamentData.player2Wins}`;
+
+                // Update current player
+                const currentPlayerElement = document.getElementById('current-player');
+                const playerName = this.currentPlayer === 'X' ? this.tournamentData.player1Name : this.tournamentData.player2Name;
+                const symbol = this.currentPlayer === 'X' ? '❌' : '⭕';
+                currentPlayerElement.textContent = `${playerName} (${symbol})`;
+                currentPlayerElement.className = `turn-indicator active player-${this.currentPlayer.toLowerCase()}`;
+
+                // Update game message
+                const messageElement = document.getElementById('game-message');
+                if (!this.gameActive) {
+                    const winner = this.currentPlayer === 'X' ? this.tournamentData.player1Name : this.tournamentData.player2Name;
+                    messageElement.textContent = this.moveCount === 9 && !this.checkWin() 
+                        ? "🤝 It's a draw!" 
+                        : `🎉 ${winner} wins!`;
+                } else if (this.isPaused) {
+                    messageElement.textContent = "⏸️ Game Paused";
+                } else {
+                    messageElement.textContent = "🎯 Make Your Move!";
+                }
+
+                // Update stats
+                document.getElementById('total-moves').textContent = this.moveCount;
+                if (this.moveHistory.length > 0) {
+                    const lastMove = this.moveHistory[this.moveHistory.length - 1];
+                    document.getElementById('last-move').textContent = `${lastMove.playerName} (${lastMove.position})`;
+                }
+                const nextPlayerName = this.currentPlayer === 'X' ? this.tournamentData.player1Name : this.tournamentData.player2Name;
+                document.getElementById('next-player').textContent = this.gameActive ? `${nextPlayerName}'s Turn` : 'Game Over';
+
+                // Update tournament progress
+                this.updateTournamentProgress();
+
+                // Update move history
+                this.updateMoveHistory();
+            }
+
+            updateTournamentProgress() {
+                if (this.gameMode !== 'tournament') {
+                    document.getElementById('tournament-panel').style.display = 'none';
+                    return;
+                }
+
+                document.getElementById('current-round').textContent = `${this.tournamentData.round} of ${this.tournamentData.totalRounds}`;
+                document.getElementById('total-rounds').textContent = this.tournamentData.totalRounds;
+                
+                // Update progress bars
+                const target = Math.ceil(this.tournamentData.totalRounds / 2);
+                const player1Progress = (this.tournamentData.player1Wins / target) * 100;
+                const player2Progress = (this.tournamentData.player2Wins / target) * 100;
+                
+                document.getElementById('john-progress').style.width = `${Math.min(player1Progress, 100)}%`;
+                document.getElementById('sarah-progress').style.width = `${Math.min(player2Progress, 100)}%`;
+                
+                document.getElementById('john-wins').textContent = `${this.tournamentData.player1Wins} wins`;
+                document.getElementById('sarah-wins').textContent = `${this.tournamentData.player2Wins} wins`;
+            }
+
+            updateMoveHistory() {
+                const moveListElement = document.getElementById('move-list');
+                moveListElement.innerHTML = '';
+                
+                this.moveHistory.forEach((move, index) => {
+                    const moveItem = document.createElement('div');
+                    moveItem.className = 'move-item';
+                    moveItem.textContent = `${index + 1}. ${move.playerName}: ${move.position} (${move.symbol})`;
+                    moveListElement.appendChild(moveItem);
+                });
+
+                if (this.gameActive && this.moveHistory.length < 9) {
+                    const currentMoveItem = document.createElement('div');
+                    currentMoveItem.className = 'move-item current';
+                    const nextPlayerName = this.currentPlayer === 'X' ? this.tournamentData.player1Name : this.tournamentData.player2Name;
+                    currentMoveItem.textContent = `${this.moveHistory.length + 1}. ${nextPlayerName}: ? (Current)`;
+                    moveListElement.appendChild(currentMoveItem);
+                }
+            }
+
+            pauseGame() {
+                if (!this.gameActive) return;
+                
+                this.isPaused = !this.isPaused;
+                const pauseBtn = document.getElementById('pause-btn');
+                
+                if (this.isPaused) {
+                    this.pauseStartTime = Date.now();
+                    pauseBtn.innerHTML = '<i data-lucide="play" class="w-4 h-4"></i> Resume';
+                } else {
+                    this.pausedTime += Date.now() - this.pauseStartTime;
+                    pauseBtn.innerHTML = '<i data-lucide="pause" class="w-4 h-4"></i> Pause';
+                }
+                
+                lucide.createIcons();
+                this.updateDisplay();
+            }
+
+            newGame() {
+                this.board = Array(9).fill('');
+                this.currentPlayer = 'X';
+                this.gameActive = true;
+                this.gameStartTime = Date.now();
+                this.moveCount = 0;
+                this.moveHistory = [];
+                this.isPaused = false;
+                this.pausedTime = 0;
+                
+                if (this.gameMode === 'tournament') {
+                    this.tournamentData.round++;
+                }
+                
+                this.initializeBoard();
+                this.updateDisplay();
+                
+                // Reset pause button
+                const pauseBtn = document.getElementById('pause-btn');
+                pauseBtn.innerHTML = '<i data-lucide="pause" class="w-4 h-4"></i> Pause';
+                lucide.createIcons();
+            }
+
+            forfeitGame() {
+                if (!this.gameActive) return;
+                
+                const currentPlayerName = this.currentPlayer === 'X' ? this.tournamentData.player1Name : this.tournamentData.player2Name;
+                const otherPlayer = this.currentPlayer === 'X' ? 'O' : 'X';
+                
+                if (confirm(`${currentPlayerName} wants to forfeit. Are you sure?`)) {
+                    // Award win to other player
+                    this.currentPlayer = otherPlayer;
+                    this.handleWin([0, 1, 2]); // Dummy win pattern for forfeit
+                }
+            }
+
+            resetTournament() {
+                if (confirm('Reset the entire tournament? This will clear all current progress.')) {
+                    this.tournamentData.round = 1;
+                    this.tournamentData.player1Wins = 0;
+                    this.tournamentData.player2Wins = 0;
+                    this.newGame();
+                }
+            }
+        }
+
+        // Initialize game
+        let game;
+
+        // Global functions for buttons
+        function newGame() {
+            game.newGame();
+        }
+
+        function pauseGame() {
+            game.pauseGame();
+        }
+
+        function forfeitGame() {
+            game.forfeitGame();
+        }
+
+        function resetTournament() {
+            game.resetTournament();
+        }
+
+        function goToMainMenu() {
+            if (confirm('Return to main menu? Current game progress will be lost.')) {
+                // Save current stats before leaving
+                game.saveStats();
+                alert('🏠 Returning to main menu...');
+                // window.location.href = 'main_menu_1.html';
+            }
+        }
+
+        // Initialize game when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            game = new TicTacToeGame();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

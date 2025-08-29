@@ -1,0 +1,284 @@
+:root {
+  /* Player Colors - Vibrant and Fun */
+  --player-x-color: #EF4444;           /* Bright Red for X */
+  --player-o-color: #3B82F6;           /* Bright Blue for O */
+  --player-x-bg: rgba(239, 68, 68, 0.1);
+  --player-o-bg: rgba(59, 130, 246, 0.1);
+  
+  /* Background Colors - Playful Gradients */
+  --bg-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --bg-secondary: #F1F5F9;             /* Light background */
+  --bg-card: #FFFFFF;                  /* Card background */
+  --bg-glass: rgba(255, 255, 255, 0.15);
+  
+  /* Button Colors - Colorful and Engaging */
+  --btn-quick: linear-gradient(135deg, #FF6B6B, #FF8E53);      /* Red-Orange */
+  --btn-tournament: linear-gradient(135deg, #4ECDC4, #44A08D); /* Teal-Green */
+  --btn-computer: linear-gradient(135deg, #A8EDEA, #FED6E3);   /* Mint-Pink */
+  --btn-stats: linear-gradient(135deg, #FFE259, #FFA751);      /* Yellow-Orange */
+  
+  /* UI Colors - Fun and Bright */
+  --accent-color: #10B981;             /* Success green */
+  --warning-color: #F59E0B;            /* Warning orange */
+  --danger-color: #EF4444;             /* Error red */
+  --celebration-color: #F59E0B;        /* Gold celebration */
+  
+  /* Text Colors */
+  --text-primary: #1E293B;             /* Dark text */
+  --text-secondary: #64748B;           /* Secondary text */
+  --text-muted: #94A3B8;               /* Muted text */
+  --text-white: #FFFFFF;               /* White text */
+  --text-game-title: linear-gradient(135deg, #667eea, #764ba2);
+  
+  /* Fun Shadow Effects */
+  --shadow-button: 0 4px 15px rgba(0, 0, 0, 0.2);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.1);
+  --shadow-glow: 0 0 20px rgba(102, 126, 234, 0.3);
+  
+  /* Fonts - Playful and Modern */
+  --font-sans: 'Poppins', 'Inter', sans-serif;
+  --font-serif: 'Merriweather', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-game: 'Outfit', 'Poppins', sans-serif;
+  
+  /* Border Radius - Rounded and Fun */
+  --radius: 16px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-full: 50px;
+  
+  /* Spacing - Consistent and Playful */
+  --spacing: 0.25rem;
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+  
+  /* Animation Variables */
+  --transition-fast: 0.15s ease-out;
+  --transition-normal: 0.3s ease-out;
+  --transition-slow: 0.5s ease-out;
+  --bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  
+  /* Game Board Colors */
+  --grid-line-color: #CBD5E1;
+  --grid-hover-color: rgba(102, 126, 234, 0.1);
+  --winning-line-color: #F59E0B;
+  
+  /* Statistics Colors */
+  --stat-win-color: #10B981;
+  --stat-loss-color: #EF4444;
+  --stat-draw-color: #6B7280;
+  --stat-streak-color: #F59E0B;
+}
+
+/* Global Styles */
+* {
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body {
+  font-family: var(--font-sans) !important;
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  min-height: 100vh !important;
+  line-height: 1.6 !important;
+}
+
+/* Typography */
+h1 {
+  font-family: var(--font-game) !important;
+  font-size: 2.5rem !important;
+  font-weight: 700 !important;
+  background: var(--text-game-title) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  text-align: center !important;
+  margin-bottom: var(--spacing-md) !important;
+}
+
+h2 {
+  font-size: 2rem !important;
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+  margin-bottom: var(--spacing-sm) !important;
+}
+
+h3 {
+  font-size: 1.5rem !important;
+  font-weight: 500 !important;
+  color: var(--text-primary) !important;
+  margin-bottom: var(--spacing-xs) !important;
+}
+
+/* Button Styles */
+.btn {
+  padding: var(--spacing-sm) var(--spacing-lg) !important;
+  border-radius: var(--radius) !important;
+  border: none !important;
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+  cursor: pointer !important;
+  transition: all var(--transition-normal) !important;
+  box-shadow: var(--shadow-button) !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: var(--spacing-xs) !important;
+  min-height: 60px !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.btn:hover {
+  transform: translateY(-2px) scale(1.05) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25) !important;
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98) !important;
+}
+
+.btn-quick {
+  background: var(--btn-quick) !important;
+  color: var(--text-white) !important;
+}
+
+.btn-tournament {
+  background: var(--btn-tournament) !important;
+  color: var(--text-white) !important;
+}
+
+.btn-computer {
+  background: var(--btn-computer) !important;
+  color: var(--text-primary) !important;
+}
+
+.btn-stats {
+  background: var(--btn-stats) !important;
+  color: var(--text-white) !important;
+}
+
+/* Card Styles */
+.card {
+  background: var(--bg-card) !important;
+  border-radius: var(--radius-lg) !important;
+  padding: var(--spacing-lg) !important;
+  box-shadow: var(--shadow-card) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  transition: all var(--transition-normal) !important;
+}
+
+.card:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Glass Effect */
+.glass {
+  background: var(--bg-glass) !important;
+  backdrop-filter: blur(15px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: var(--radius-lg) !important;
+}
+
+/* Statistics Styles */
+.stat-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: var(--spacing-xs) !important;
+  padding: var(--spacing-xs) var(--spacing-sm) !important;
+  border-radius: var(--radius-sm) !important;
+  transition: all var(--transition-fast) !important;
+}
+
+.stat-item:hover {
+  background: rgba(102, 126, 234, 0.1) !important;
+  transform: scale(1.02) !important;
+}
+
+.stat-win {
+  color: var(--stat-win-color) !important;
+}
+
+.stat-loss {
+  color: var(--stat-loss-color) !important;
+}
+
+.stat-draw {
+  color: var(--stat-draw-color) !important;
+}
+
+.stat-streak {
+  color: var(--stat-streak-color) !important;
+}
+
+/* Emoji Styles */
+.emoji {
+  font-size: 1.5em !important;
+  animation: bounce 2s infinite !important;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0) !important;
+  }
+  40% {
+    transform: translateY(-10px) !important;
+  }
+  60% {
+    transform: translateY(-5px) !important;
+  }
+}
+
+/* Pulse Animation for Title */
+.pulse {
+  animation: pulse 3s infinite !important;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7) !important;
+  }
+  70% {
+    box-shadow: 0 0 0 20px rgba(102, 126, 234, 0) !important;
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(102, 126, 234, 0) !important;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem !important;
+  }
+  
+  .btn {
+    min-height: 50px !important;
+    font-size: 0.9rem !important;
+  }
+  
+  .card {
+    padding: var(--spacing-md) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.75rem !important;
+  }
+  
+  .btn {
+    min-height: 45px !important;
+    padding: var(--spacing-xs) var(--spacing-sm) !important;
+  }
+}

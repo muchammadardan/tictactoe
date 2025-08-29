@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Views Test - Tic Tac Toe</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    
+    <!-- App Styles -->
+    <link rel="stylesheet" href="../src/styles/theme.css">
+    <link rel="stylesheet" href="../src/styles/components.css">
+    <link rel="stylesheet" href="../src/styles/animations.css">
+    <link rel="stylesheet" href="../src/styles/responsive.css">
+    
+    <style>
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            margin-top: 20px;
+        }
+        
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .test-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .test-btn {
+            background: #4ECDC4;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .test-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .test-btn.danger { background: #EF4444; }
+        .test-btn.primary { background: #667eea; }
+        
+        .view-demo {
+            min-height: 400px;
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .demo-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 400px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 1.2rem;
+        }
+        
+        h1, h2, h3 {
+            color: white !important;
+        }
+        
+        p {
+            color: rgba(255, 255, 255, 0.8) !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1 style="text-align: center; margin-bottom: 30px;">👁️ Views Test Suite</h1>
+        <p style="text-align: center; margin-bottom: 30px;">
+            Testing all MVC View components for the Tic Tac Toe game interface
+        </p>
+
+        <!-- MainMenuView Test -->
+        <div class="test-section">
+            <h2>🏠 MainMenuView Test</h2>
+            <p>Testing main menu interface with game mode selection and statistics</p>
+            
+            <div class="test-controls">
+                <button class="test-btn" onclick="testMainMenuView()">Show Main Menu</button>
+                <button class="test-btn" onclick="updateMainMenuStats()">Update Stats</button>
+                <button class="test-btn danger" onclick="hideMainMenu()">Hide</button>
+            </div>
+            
+            <div id="main-menu-demo" class="view-demo">
+                <div class="demo-placeholder">Click "Show Main Menu" to test MainMenuView</div>
+            </div>
+        </div>
+
+        <!-- PlayerSetupView Test -->
+        <div class="test-section">
+            <h2>⚙️ PlayerSetupView Test</h2>
+            <p>Testing player setup form with validation and mode switching</p>
+            
+            <div class="test-controls">
+                <button class="test-btn" onclick="testPlayerSetup('quick')">Quick Game Setup</button>
+                <button class="test-btn" onclick="testPlayerSetup('tournament')">Tournament Setup</button>
+                <button class="test-btn danger" onclick="hidePlayerSetup()">Hide</button>
+            </div>
+            
+            <div id="player-setup-demo" class="view-demo">
+                <div class="demo-placeholder">Click setup buttons to test PlayerSetupView</div>
+            </div>
+        </div>
+
+        <!-- ComputerSetupView Test -->
+        <div class="test-section">
+            <h2>🤖 ComputerSetupView Test</h2>
+            <p>Testing AI setup interface with difficulty selection</p>
+            
+            <div class="test-controls">
+                <button class="test-btn" onclick="testComputerSetup()">Show Computer Setup</button>
+                <button class="test-btn" onclick="switchAIDifficulty()">Switch Difficulty</button>
+                <button class="test-btn danger" onclick="hideComputerSetup()">Hide</button>
+            </div>
+            
+            <div id="computer-setup-demo" class="view-demo">
+                <div class="demo-placeholder">Click "Show Computer Setup" to test ComputerSetupView</div>
+            </div>
+        </div>
+
+        <!-- GameBoardView Test -->
+        <div class="test-section">
+            <h2>🎮 GameBoardView Test</h2>
+            <p>Testing game board interface with interactive cells and scoring</p>
+            
+            <div class="test-controls">
+                <button class="test-btn" onclick="testGameBoard('quick')">Quick Game Board</button>
+                <button class="test-btn" onclick="testGameBoard('tournament')">Tournament Board</button>
+                <button class="test-btn" onclick="testGameBoard('computer')">vs AI Board</button>
+                <button class="test-btn" onclick="simulateGameMoves()">Simulate Moves</button>
+                <button class="test-btn danger" onclick="hideGameBoard()">Hide</button>
+            </div>
+            
+            <div id="game-board-demo" class="view-demo">
+                <div class="demo-placeholder">Click game board buttons to test GameBoardView</div>
+            </div>
+        </div>
+
+        <!-- Popup Views Test -->
+        <div class="test-section">
+            <h2>🎉 Popup Views Test</h2>
+            <p>Testing win, draw, and tournament complete popups</p>
+            
+            <div class="test-controls">
+                <button class="test-btn" onclick="testWinPopup()">Show Win Popup</button>
+                <button class="test-btn" onclick="testDrawPopup()">Show Draw Popup</button>
+                <button class="test-btn" onclick="testTournamentComplete()">Tournament Complete</button>
+                <button class="test-btn danger" onclick="hideAllPopups()">Hide Popups</button>
+            </div>
+            
+            <div id="popup-demo" class="view-demo">
+                <div class="demo-placeholder">Click popup buttons to test popup views</div>
+            </div>
+        </div>
+
+        <!-- Integration Test -->
+        <div class="test-section">
+            <h2>🔗 Views Integration Test</h2>
+            <p>Testing view transitions and communication</p>
+            
+            <div class="test-controls">
+                <button class="test-btn primary" onclick="testViewFlow()">Test Complete Flow</button>
+                <button class="test-btn" onclick="testViewCommunication()">Test Communication</button>
+                <button class="test-btn danger" onclick="resetAllViews()">Reset All</button>
+            </div>
+            
+            <div id="integration-results" style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px; margin-top: 15px;">
+                Integration test results will appear here...
+            </div>
+        </div>
+    </div>
+
+    <!-- Mock containers for views -->
+    <div id="main-menu-screen" class="screen hidden"></div>
+    <div id="player-setup-screen" class="screen hidden"></div>
+    <div id="computer-setup-screen" class="screen hidden"></div>
+    <div id="game-board-screen" class="screen hidden"></div>
+    
+    <div id="popup-overlay" class="popup-overlay hidden">
+        <div id="win-popup" class="popup hidden"></div>
+        <div id="draw-popup" class="popup hidden"></div>
+        <div id="tournament-complete-popup" class="popup hidden"></div>
+    </div>
+
+    <!-- Load Dependencies -->
+    <script src="../src/utils/Constants.js"></script>
+    <script src="../src/utils/EventBus.js"></script>
+    <script src="../src/utils/Router.js"></script>
+    <script src="../src/utils/Validator.js"></script>
+    <script src="../src/utils/Animator.js"></script>
+    <script src="../src/models/StorageModel.js"></script>
+    <script src="../src/models/PlayerModel.js"></script>
+    <script src="../src/models/GameModel.js"></script>
+    <script src="../src/models/TournamentModel.js"></script>
+    <script src="../src/models/AIModel.js"></script>
+    <script src="../src/views/BaseView.js"></script>
+    <script src="../src/views/MainMenuView.js"></script>
+    <script src="../src/views/PlayerSetupView.js"></script>
+    <script src="../src/views/ComputerSetupView.js"></script>
+    <script src="../src/views/GameBoardView.js"></script>
+    <script src="../src/views/WinPopupView.js"></script>
+    <script src="../src/views/DrawPopupView.js"></script>
+    <script src="../src/views/TournamentCompleteView.js"></script>
+
+    <script>
+        // Global view instances
+        let mainMenuView, playerSetupView, computerSetupView, gameBoardView;
+        let winPopupView, drawPopupView, tournamentCompleteView;
+
+        // Initialize views
+        function initializeViews() {
+            try {
+                // Initialize router
+                router.initialize();
+                
+                // Create view instances
+                mainMenuView = new MainMenuView();
+                playerSetupView = new PlayerSetupView();
+                computerSetupView = new ComputerSetupView();
+                gameBoardView = new GameBoardView();
+                winPopupView = new WinPopupView();
+                drawPopupView = new DrawPopupView();
+                tournamentCompleteView = new TournamentCompleteView();
+                
+                console.log('✅ All views initialized successfully');
+                
+                // Update integration results
+                document.getElementById('integration-results').innerHTML = `
+                    <div style="color: #10B981;">✅ All view components loaded and initialized successfully!</div>
+                    <div style="color: rgba(255,255,255,0.8); margin-top: 10px;">
+                        Views: MainMenu, PlayerSetup, ComputerSetup, GameBoard, WinPopup, DrawPopup, TournamentComplete
+                    </div>
+                `;
+                
+            } catch (error) {
+                console.error('❌ View initialization failed:', error);
+                document.getElementById('integration-results').innerHTML = `
+                    <div style="color: #EF4444;">❌ View initialization failed: ${error.message}</div>
+                `;
+            }
+        }
+
+        // Test MainMenuView
+        async function testMainMenuView() {
+            try {
+                const mockStats = {
+                    totalWins: 25,
+                    totalGames: 50,
+                    winRate: 50,
+                    bestStreak: 5
+                };
+                
+                await mainMenuView.show({ playerStats: mockStats });
+                
+                // Move to demo container
+                const content = document.getElementById('main-menu-screen').innerHTML;
+                document.getElementById('main-menu-demo').innerHTML = content;
+                
+                console.log('✅ MainMenuView test successful');
+                
+            } catch (error) {
+                console.error('❌ MainMenuView test failed:', error);
+                document.getElementById('main-menu-demo').innerHTML = `
+                    <div style="color: #EF4444; padding: 20px;">Error: ${error.message}</div>
+                `;
+            }
+        }
+
+        // Test PlayerSetupView
+        async function testPlayerSetup(mode) {
+            try {
+                await playerSetupView.show({ gameMode: mode });
+                
+                // Move to demo container
+                const content = document.getElementById('player-setup-screen').innerHTML;
+                document.getElementById('player-setup-demo').innerHTML = content;
+                
+                console.log(`✅ PlayerSetupView test successful - ${mode} mode`);
+                
+            } catch (error) {
+                console.error('❌ PlayerSetupView test failed:', error);
+                document.getElementById('player-setup-demo').innerHTML = `
+                    <div style="color: #EF4444; padding: 20px;">Error: ${error.message}</div>
+                `;
+            }
+        }
+
+        // Test ComputerSetupView
+        async function testComputerSetup() {
+            try {
+                await computerSetupView.show();
+                
+                // Move to demo container
+                const content = document.getElementById('computer-setup-screen').innerHTML;
+                document.getElementById('computer-setup-demo').innerHTML = content;
+                
+                console.log('✅ ComputerSetupView test successful');
+                
+            } catch (error) {
+                console.error('❌ ComputerSetupView test failed:', error);
+                document.getElementById('computer-setup-demo').innerHTML = `
+                    <div style="color: #EF4444; padding: 20px;">Error: ${error.message}</div>
+                `;
+            }
+        }
+
+        // Test GameBoardView
+        async function testGameBoard(mode) {
+            try {
+                const mockPlayers = [
+                    { name: 'Alice', symbol: 'X', wins: 2, losses: 1, draws: 1 },
+                    { name: 'Bob', symbol: 'O', wins: 1, losses: 2, draws: 1 }
+                ];
+                
+                const mockTournament = mode === 'tournament' ? {
+                    currentRound: 3,
+                    totalRounds: 5,
+                    isComplete: false
+                } : null;
+
+                await gameBoardView.show({
+                    gameMode: mode,
+                    players: mode === 'computer' ? [mockPlayers[0]] : mockPlayers,
+                    tournament: mockTournament
+                });
+                
+                // Move to demo container
+                const content = document.getElementById('game-board-screen').innerHTML;
+                document.getElementById('game-board-demo').innerHTML = content;
+                
+                console.log(`✅ GameBoardView test successful - ${mode} mode`);
+                
+            } catch (error) {
+                console.error('❌ GameBoardView test failed:', error);
+                document.getElementById('game-board-demo').innerHTML = `
+                    <div style="color: #EF4444; padding: 20px;">Error: ${error.message}</div>
+                `;
+            }
+        }
+
+        // Test WinPopupView
+        async function testWinPopup() {
+            try {
+                const mockWinData = {
+                    winner: 'X',
+                    gameState: {
+                        board: ['X', 'X', 'X', 'O', 'O', null, null, null, null],
+                        moveCount: 5,
+                        gameDuration: 45000
+                    },
+                    winningPattern: [0, 1, 2],
+                    players: [
+                        { name: 'Alice', symbol: 'X', wins: 3, losses: 1, draws: 0 }
+                    ],
+                    isAIGame: false
+                };
+                
+                // Show popup overlay
+                document.getElementById('popup-overlay').classList.remove('hidden');
+                document.getElementById('popup-overlay').classList.add('active');
+                
+                await winPopupView.show(mockWinData);
+                
+                console.log('✅ WinPopupView test successful');
+                
+            } catch (error) {
+                console.error('❌ WinPopupView test failed:', error);
+            }
+        }
+
+        // Test DrawPopupView
+        async function testDrawPopup() {
+            try {
+                const mockDrawData = {
+                    gameState: {
+                        board: ['X', 'O', 'X', 'O', 'X', 'O', 'O', 'X', 'X'],
+                        moveCount: 9,
+                        gameDuration: 60000
+                    },
+                    players: [
+                        { name: 'Alice', symbol: 'X', wins: 2, losses: 1, draws: 2 },
+                        { name: 'Bob', symbol: 'O', wins: 1, losses: 2, draws: 2 }
+                    ],
+                    tournament: {
+                        currentRound: 4,
+                        totalRounds: 5
+                    }
+                };
+                
+                // Show popup overlay
+                document.getElementById('popup-overlay').classList.remove('hidden');
+                document.getElementById('popup-overlay').classList.add('active');
+                
+                await drawPopupView.show(mockDrawData);
+                
+                console.log('✅ DrawPopupView test successful');
+                
+            } catch (error) {
+                console.error('❌ DrawPopupView test failed:', error);
+            }
+        }
+
+        // Test TournamentCompleteView
+        async function testTournamentComplete() {
+            try {
+                const mockTournamentData = {
+                    champion: {
+                        player: { name: 'Alice', symbol: 'X' },
+                        wins: 6,
+                        isTied: false,
+                        margin: 2
+                    },
+                    results: {
+                        players: [
+                            { name: 'Alice', symbol: 'X', wins: 6, losses: 2, draws: 2, winRate: 60 },
+                            { name: 'Bob', symbol: 'O', wins: 4, losses: 6, draws: 0, winRate: 40 }
+                        ],
+                        statistics: {
+                            totalRoundsPlayed: 10,
+                            draws: 2,
+                            formattedAverageRoundDuration: '1:30'
+                        },
+                        duration: '15:45'
+                    }
+                };
+                
+                // Show popup overlay
+                document.getElementById('popup-overlay').classList.remove('hidden');
+                document.getElementById('popup-overlay').classList.add('active');
+                
+                await tournamentCompleteView.show(mockTournamentData);
+                
+                console.log('✅ TournamentCompleteView test successful');
+                
+            } catch (error) {
+                console.error('❌ TournamentCompleteView test failed:', error);
+            }
+        }
+
+        // Utility functions
+        function hideMainMenu() {
+            mainMenuView.hide();
+            document.getElementById('main-menu-demo').innerHTML = '<div class="demo-placeholder">MainMenuView hidden</div>';
+        }
+
+        function hidePlayerSetup() {
+            playerSetupView.hide();
+            document.getElementById('player-setup-demo').innerHTML = '<div class="demo-placeholder">PlayerSetupView hidden</div>';
+        }
+
+        function hideComputerSetup() {
+            computerSetupView.hide();
+            document.getElementById('computer-setup-demo').innerHTML = '<div class="demo-placeholder">ComputerSetupView hidden</div>';
+        }
+
+        function hideGameBoard() {
+            gameBoardView.hide();
+            document.getElementById('game-board-demo').innerHTML = '<div class="demo-placeholder">GameBoardView hidden</div>';
+        }
+
+        function hideAllPopups() {
+            document.getElementById('popup-overlay').classList.add('hidden');
+            document.getElementById('popup-overlay').classList.remove('active');
+            winPopupView.hide();
+            drawPopupView.hide();
+            tournamentCompleteView.hide();
+        }
+
+        function updateMainMenuStats() {
+            const newStats = {
+                totalWins: Math.floor(Math.random() * 100),
+                totalGames: Math.floor(Math.random() * 200),
+                winRate: Math.floor(Math.random() * 100),
+                bestStreak: Math.floor(Math.random() * 20)
+            };
+            
+            if (mainMenuView.isVisible) {
+                mainMenuView.updateStats(newStats);
+            }
+        }
+
+        function switchAIDifficulty() {
+            const difficulties = ['easy', 'medium', 'hard'];
+            const current = computerSetupView.selectedDifficulty;
+            const currentIndex = difficulties.indexOf(current);
+            const nextDifficulty = difficulties[(currentIndex + 1) % difficulties.length];
+            
+            if (computerSetupView.isVisible) {
+                computerSetupView.selectDifficulty(nextDifficulty);
+            }
+        }
+
+        function simulateGameMoves() {
+            if (!gameBoardView.isVisible) return;
+            
+            // Simulate a few moves
+            const moves = [
+                { cellIndex: 4, player: 'X' },
+                { cellIndex: 0, player: 'O' },
+                { cellIndex: 8, player: 'X' },
+                { cellIndex: 2, player: 'O' }
+            ];
+            
+            moves.forEach((move, index) => {
+                setTimeout(() => {
+                    gameBoardView.handleCellClick(move.cellIndex);
+                }, index * 1000);
+            });
+        }
+
+        // Integration tests
+        async function testViewFlow() {
+            const results = document.getElementById('integration-results');
+            results.innerHTML = '<div style="color: #FFE259;">🧪 Testing complete view flow...</div>';
+            
+            try {
+                // Test 1: Main Menu
+                await testMainMenuView();
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                // Test 2: Player Setup
+                await testPlayerSetup('tournament');
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                // Test 3: Game Board
+                await testGameBoard('tournament');
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                // Test 4: Win Popup
+                await testWinPopup();
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                results.innerHTML += '<div style="color: #10B981;">✅ Complete view flow test successful!</div>';
+                
+            } catch (error) {
+                results.innerHTML += `<div style="color: #EF4444;">❌ View flow test failed: ${error.message}</div>`;
+            }
+        }
+
+        function testViewCommunication() {
+            const results = document.getElementById('integration-results');
+            results.innerHTML = '<div style="color: #FFE259;">🧪 Testing view communication...</div>';
+            
+            let eventCount = 0;
+            
+            // Listen for view events
+            const events = [
+                'navigation:game-mode-selected',
+                'player-setup:complete',
+                'computer-setup:complete',
+                'game:cell-clicked'
+            ];
+            
+            events.forEach(event => {
+                eventBus.on(event, () => {
+                    eventCount++;
+                    results.innerHTML += `<div style="color: #10B981;">📡 Event received: ${event}</div>`;
+                });
+            });
+            
+            // Trigger some events
+            setTimeout(() => {
+                eventBus.emit('navigation:game-mode-selected', { mode: 'quick' });
+                eventBus.emit('game:cell-clicked', { cellIndex: 4 });
+                
+                setTimeout(() => {
+                    results.innerHTML += `<div style="color: #10B981;">✅ Communication test complete - ${eventCount} events processed</div>`;
+                }, 500);
+            }, 100);
+        }
+
+        function resetAllViews() {
+            hideMainMenu();
+            hidePlayerSetup();
+            hideComputerSetup();
+            hideGameBoard();
+            hideAllPopups();
+            
+            document.getElementById('integration-results').innerHTML = 'Integration test results will appear here...';
+            
+            console.log('🔄 All views reset');
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('👁️ Views Test Suite loaded');
+            
+            // Initialize Lucide Icons
+            lucide.createIcons();
+            
+            // Initialize views
+            initializeViews();
+        });
+    </script>
+</body>
+</html>

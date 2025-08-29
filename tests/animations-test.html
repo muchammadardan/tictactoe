@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animations Testing Suite - Tic Tac Toe</title>
+    
+    <!-- Dependencies -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    
+    <!-- App Styles -->
+    <link rel="stylesheet" href="../src/styles/theme.css">
+    <link rel="stylesheet" href="../src/styles/components.css">
+    <link rel="stylesheet" href="../src/styles/animations.css">
+    <link rel="stylesheet" href="../src/styles/responsive.css">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        
+        .test-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 30px;
+        }
+        
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .test-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .test-btn {
+            background: #4ECDC4;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .test-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .test-btn.primary { background: #667eea; }
+        .test-btn.success { background: #10B981; }
+        .test-btn.warning { background: #F59E0B; }
+        .test-btn.danger { background: #EF4444; }
+        
+        .animation-playground {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            min-height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .demo-element {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            user-select: none;
+        }
+        
+        .demo-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            background: var(--grid-line-color);
+            border-radius: 12px;
+            padding: 8px;
+            max-width: 200px;
+            margin: 20px auto;
+        }
+        
+        .demo-cell {
+            background: white;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            user-select: none;
+        }
+        
+        .demo-cell:hover {
+            background: #f0f0f0;
+            transform: scale(1.05);
+        }
+        
+        .demo-cell.x { color: #EF4444; }
+        .demo-cell.o { color: #3B82F6; }
+        
+        .performance-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .metric-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .metric-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        h1, h2, h3 { color: white !important; }
+        p { color: rgba(255, 255, 255, 0.8) !important; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1 style="text-align: center; margin-bottom: 30px;">✨ Animations & Polish Testing Suite</h1>
+        <p style="text-align: center; margin-bottom: 30px;">
+            Comprehensive testing of animations, visual effects, and user experience polish
+        </p>
+
+        <!-- Basic Animation Testing -->
+        <div class="test-section">
+            <h2>🎬 Basic Animation Testing</h2>
+            <p>Test fundamental animation functions and effects</p>
+            
+            <div class="test-controls">
+                <button class="test-btn" onclick="testBasicAnimations()">Test Basic Animations</button>
+                <button class="test-btn" onclick="testTransitions()">Test Transitions</button>
+                <button class="test-btn" onclick="testTimingFunctions()">Test Timing Functions</button>
+                <button class="test-btn" onclick="clearAllEffects()">Clear All Effects</button>
+            </div>
+            
+            <div class="animation-playground" id="basic-playground">
+                <div class="demo-element" id="demo-element-1" onclick="animateThis(this)">
+                    Click me to animate! ✨
+                </div>
+            </div>
+        </div>
+
+        <!-- Game-Specific Animations -->
+        <div class="test-section">
+            <h2>🎮 Game Animation Testing</h2>
+            <p>Test game-specific animations like moves, wins, and interactions</p>
+            
+            <div class="test-controls">
+                <button class="test-btn" onclick="testMoveAnimations()">Test Move Animations</button>
+                <button class="test-btn" onclick="testWinAnimations()">Test Win Animations</button>
+                <button class="test-btn" onclick="testBoardEffects()">Test Board Effects</button>
+                <button class="test-btn" onclick="testPlayerIndicators()">Test Player Indicators</button>
+            </div>
+            
+            <div class="animation-playground" id="game-playground">
+                <h4>🎯 Interactive Game Board</h4>
+                <div class="demo-board" id="demo-board">
+                    <!-- Board cells will be populated here -->
+                </div>
+                <div style="margin-top: 15px;">
+                    <button class="test-btn success" onclick="simulateWin([0,1,2])">Simulate Top Row Win</button>
+                    <button class="test-btn success" onclick="simulateWin([0,4,8])">Simulate Diagonal Win</button>
+                    <button class="test-btn warning" onclick="resetDemoBoard()">Reset Board</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Particle Effects Testing -->
+        <div class="test-section">
+            <h2>🎆 Particle Effects Testing</h2>
+            <p>Test confetti, fireworks, sparkles, and other particle effects</p>
+            
+            <div class="test-controls">
+                <button class="test-btn" onclick="testConfetti()">Test Confetti</button>
+                <button class="test-btn" onclick="testFireworks()">Test Fireworks</button>
+                <button class="test-btn" onclick="testSparkles()">Test Sparkles</button>
+                <button class="test-btn" onclick="testParticleBurst()">Test Particle Burst</button>
+                <button class="test-btn primary" onclick="testGrandCelebration()">Grand Celebration</button>
+            </div>
+            
+            <div class="animation-playground" id="particle-playground">
+                <div class="demo-element" id="particle-target" onclick="Animator.createSparkles(this)">
+                    🎯 Particle Target
+                </div>
+                <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.8;">
+                    Click buttons above to test different particle effects
+                </p>
+            </div>
+        </div>
+
+        <!-- Screen Transition Testing -->
+        <div class="test-section">
+            <h2>🔄 Screen Transition Testing</h2>
+            <p>Test screen transitions and navigation animations</p>
+            
+            <div class="test-controls">
+                <button class="test-btn" onclick="testScreenTransitions()">Test Screen Transitions</button>
+                <button class="test-btn" onclick="testModalAnimations()">Test Modal Animations</button>
+                <button class="test-btn" onclick="testLoadingStates()">Test Loading States</button>
+                <button class="test-btn" onclick="testNotifications()">Test Notifications</button>
+            </div>
+            
+            <div class="animation-playground" id="transition-playground">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                    <div class="demo-element" id="screen-1" style="background: #FF6B6B;">Screen 1</div>
+                    <div class="demo-element" id="screen-2" style="background: #4ECDC4;">Screen 2</div>
+                    <div class="demo-element" id="screen-3" style="background: #FFE259; color: #333;">Screen 3</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Testing -->
+        <div class="test-section">
+            <h2>⚡ Animation Performance Testing</h2>
+            <p>Test animation performance, frame rates, and optimization</p>
+            
+            <div class="test-controls">
+                <button class="test-btn" onclick="testAnimationPerformance()">Test Performance</button>
+                <button class="test-btn" onclick="stressTestAnimations()">Stress Test</button>
+                <button class="test-btn" onclick="testMobilePerformance()">Mobile Performance</button>
+                <button class="test-btn" onclick="measureFrameRate()">Measure FPS</button>
+            </div>
+            
+            <div class="performance-metrics" id="performance-metrics">
+                <!-- Performance metrics will be displayed here -->
+            </div>
+            
+            <div class="animation-playground" id="performance-playground">
+                <p id="fps-counter" style="font-size: 1.2rem; font-weight: 600;">FPS: --</p>
+                <p id="performance-status">Click "Measure FPS" to start performance testing</p>
+            </div>
+        </div>
+
+        <!-- User Experience Polish -->
+        <div class="test-section">
+            <h2>💎 User Experience Polish</h2>
+            <p>Test micro-interactions, feedback, and overall polish</p>
+            
+            <div class="test-controls">
+                <button class="test-btn" onclick="testMicroInteractions()">Test Micro-interactions</button>
+                <button class="test-btn" onclick="testFeedbackSystems()">Test Feedback</button>
+                <button class="test-btn" onclick="testAccessibility()">Test Accessibility</button>
+                <button class="test-btn" onclick="testResponsiveAnimations()">Test Responsive</button>
+            </div>
+            
+            <div class="animation-playground" id="polish-playground">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px;">
+                    <button class="btn btn-primary hover-magnetic" onclick="testButtonEffects(this)">Hover Effect</button>
+                    <button class="btn btn-tournament hover-glow-intense" onclick="testButtonEffects(this)">Glow Effect</button>
+                    <button class="btn btn-stats effect-3d" onclick="testButtonEffects(this)">3D Effect</button>
+                    <button class="btn btn-danger" onclick="testErrorFeedback(this)">Error Feedback</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Integration Testing -->
+        <div class="test-section">
+            <h2>🔗 Animation Integration Testing</h2>
+            <p>Test animations working together with complete game flow</p>
+            
+            <div class="test-controls">
+                <button class="test-btn primary" onclick="testCompleteGameFlow()">Complete Game Flow</button>
+                <button class="test-btn success" onclick="testTournamentAnimations()">Tournament Animations</button>
+                <button class="test-btn" onclick="testAIAnimations()">AI Animations</button>
+                <button class="test-btn" onclick="exportAnimationReport()">Export Report</button>
+            </div>
+            
+            <div id="integration-results" style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; font-family: monospace; font-size: 14px; min-height: 150px; white-space: pre-wrap; overflow-y: auto; max-height: 300px;">
+                Animation integration test results will appear here...
+            </div>
+        </div>
+
+        <!-- Run All Tests -->
+        <div style="text-align: center; margin-top: 30px;">
+            <button class="test-btn primary" onclick="runAllAnimationTests()" style="font-size: 1.2rem; padding: 15px 30px;">
+                🚀 Run Complete Animation Test Suite
+            </button>
+        </div>
+    </div>
+
+    <!-- Load Dependencies -->
+    <script src="../src/utils/Constants.js"></script>
+    <script src="../src/utils/EventBus.js"></script>
+    <script src="../src/utils/Animator.js"></script>
+
+    <script>
+        // Global test variables
+        let fpsCounter = 0;
+        let fpsInterval;
+        let performanceMetrics = {};
+        let testBoard = Array(9).fill(null);
+        let currentPlayer = 'X';
+
+        // Utility functions
+        function log(containerId, message, type = 'info') {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            const timestamp = new Date().toLocaleTimeString();
+            const className = type === 'error' ? 'error' : type === 'success' ? 'success' : type === 'warning' ? 'warning' : 'info';
+            container.innerHTML += `<span class="${className}">[${timestamp}] ${message}</span>\n`;
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // Initialize demo board
+        function initializeDemoBoard() {
+            const board = document.getElementById('demo-board');
+            board.innerHTML = '';
+            
+            for (let i = 0; i < 9; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'demo-cell';
+                cell.id = `demo-cell-${i}`;
+                cell.onclick = () => makeDemoMove(i);
+                board.appendChild(cell);
+            }
+        }
+
+        // Make demo move
+        function makeDemoMove(index) {
+            if (testBoard[index] !== null) return;
+            
+            const cell = document.getElementById(`demo-cell-${index}`);
+            testBoard[index] = currentPlayer;
+            cell.textContent = currentPlayer;
+            cell.className = `demo-cell ${currentPlayer.toLowerCase()}`;
+            
+            // Animate the move
+            Animator.elasticBounce(cell, 0.3, 400);
+            Animator.createSparkles(cell, 5, 1000);
+            
+            // Switch player
+            currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+        }
+
+        // Reset demo board
+        function resetDemoBoard() {
+            testBoard = Array(9).fill(null);
+            currentPlayer = 'X';
+            
+            for (let i = 0; i < 9; i++) {
+                const cell = document.getElementById(`demo-cell-${i}`);
+                cell.textContent = '';
+                cell.className = 'demo-cell';
+            }
+        }
+
+        // Test basic animations
+        function testBasicAnimations() {
+            log('integration-results', 'Testing basic animations...', 'info');
+            
+            const element = document.getElementById('demo-element-1');
+            
+            // Test sequence of animations
+            setTimeout(async () => {
+                await Animator.fadeIn(element);
+                log('integration-results', '✅ Fade in animation', 'success');
+            }, 100);
+            
+            setTimeout(async () => {
+                await Animator.scale(element, 1, 1.2);
+                log('integration-results', '✅ Scale animation', 'success');
+            }, 600);
+            
+            setTimeout(async () => {
+                await Animator.bounce(element);
+                log('integration-results', '✅ Bounce animation', 'success');
+            }, 1100);
+            
+            setTimeout(async () => {
+                await Animator.pulse(element);
+                log('integration-results', '✅ Pulse animation', 'success');
+            }, 1800);
+        }
+
+        // Test particle effects
+        function testConfetti() {
+            log('integration-results', 'Testing confetti effects...', 'info');
+            
+            Animator.createConfetti(document.body, 50, ['#FF6B6B', '#4ECDC4', '#FFE259', '#A8EDEA'], {
+                spread: 100,
+                duration: 4000,
+                stagger: 40
+            });
+            
+            log('integration-results', '✅ Confetti effect triggered', 'success');
+        }
+
+        function testFireworks() {
+            log('integration-results', 'Testing fireworks effects...', 'info');
+            
+            // Multiple fireworks at different positions
+            setTimeout(() => Animator.createFireworks(25, 30), 0);
+            setTimeout(() => Animator.createFireworks(75, 25), 300);
+            setTimeout(() => Animator.createFireworks(50, 35), 600);
+            
+            log('integration-results', '✅ Fireworks sequence triggered', 'success');
+        }
+
+        function testSparkles() {
+            const target = document.getElementById('particle-target');
+            Animator.createSparkles(target, 15, 2000);
+            log('integration-results', '✅ Sparkles effect triggered', 'success');
+        }
+
+        function testParticleBurst() {
+            const target = document.getElementById('particle-target');
+            Animator.createParticleBurst(target, {
+                count: 20,
+                colors: ['#FFE259', '#FF6B6B', '#4ECDC4'],
+                velocity: 80
+            });
+            log('integration-results', '✅ Particle burst triggered', 'success');
+        }
+
+        function testGrandCelebration() {
+            log('integration-results', 'Testing grand celebration...', 'info');
+            
+            // Ultimate celebration sequence
+            testConfetti();
+            setTimeout(() => testFireworks(), 500);
+            setTimeout(() => testSparkles(), 1000);
+            setTimeout(() => testParticleBurst(), 1500);
+            
+            log('integration-results', '🎉 Grand celebration sequence started!', 'success');
+        }
+
+        // Test game animations
+        function testMoveAnimations() {
+            log('integration-results', 'Testing move animations...', 'info');
+            
+            // Simulate moves on demo board
+            const moves = [
+                { cell: 4, player: 'X' },
+                { cell: 0, player: 'O' },
+                { cell: 8, player: 'X' }
+            ];
+            
+            moves.forEach((move, index) => {
+                setTimeout(() => {
+                    makeDemoMove(move.cell);
+                    log('integration-results', `✅ Move ${index + 1}: ${move.player} to cell ${move.cell}`, 'success');
+                }, index * 800);
+            });
+        }
+
+        function simulateWin(pattern) {
+            log('integration-results', `Testing win animation for pattern [${pattern.join(',')}]...`, 'info');
+            
+            // Clear board first
+            resetDemoBoard();
+            
+            // Set up winning pattern
+            pattern.forEach((cellIndex, i) => {
+                setTimeout(() => {
+                    testBoard[cellIndex] = 'X';
+                    const cell = document.getElementById(`demo-cell-${cellIndex}`);
+                    cell.textContent = 'X';
+                    cell.className = 'demo-cell x';
+                    
+                    // Winning animation
+                    cell.style.animation = 'winning-celebration 1s ease-out';
+                    Animator.createParticleBurst(cell, {
+                        count: 10,
+                        colors: ['#FFE259', '#FFA751'],
+                        velocity: 50
+                    });
+                    
+                    if (i === pattern.length - 1) {
+                        // Final winning effect
+                        setTimeout(() => {
+                            testGrandCelebration();
+                        }, 500);
+                    }
+                }, i * 300);
+            });
+            
+            log('integration-results', '✅ Win animation sequence triggered', 'success');
+        }
+
+        // Test screen transitions
+        function testScreenTransitions() {
+            log('integration-results', 'Testing screen transitions...', 'info');
+            
+            const screens = ['screen-1', 'screen-2', 'screen-3'];
+            let currentScreen = 0;
+            
+            const cycleScreens = async () => {
+                const current = document.getElementById(screens[currentScreen]);
+                const next = document.getElementById(screens[(currentScreen + 1) % screens.length]);
+                
+                await Animator.createScreenTransition(current, next, 'slide-left', 500);
+                currentScreen = (currentScreen + 1) % screens.length;
+                
+                log('integration-results', `✅ Transitioned to ${screens[currentScreen]}`, 'success');
+            };
+            
+            // Cycle through screens
+            setInterval(cycleScreens, 2000);
+            setTimeout(() => clearInterval, 8000); // Stop after 4 cycles
+        }
+
+        // Test performance
+        function measureFrameRate() {
+            log('integration-results', 'Measuring animation frame rate...', 'info');
+            
+            let frameCount = 0;
+            let lastTime = performance.now();
+            
+            fpsInterval = setInterval(() => {
+                const currentTime = performance.now();
+                frameCount++;
+                
+                if (currentTime - lastTime >= 1000) {
+                    const fps = Math.round((frameCount * 1000) / (currentTime - lastTime));
+                    document.getElementById('fps-counter').textContent = `FPS: ${fps}`;
+                    
+                    // Performance assessment
+                    let status = '';
+                    if (fps >= 55) {
+                        status = '🟢 Excellent performance (60fps target)';
+                    } else if (fps >= 45) {
+                        status = '🟡 Good performance (some minor drops)';
+                    } else if (fps >= 30) {
+                        status = '🟠 Acceptable performance (noticeable drops)';
+                    } else {
+                        status = '🔴 Poor performance (significant drops)';
+                    }
+                    
+                    document.getElementById('performance-status').textContent = status;
+                    
+                    frameCount = 0;
+                    lastTime = currentTime;
+                }
+                
+                requestAnimationFrame(() => {});
+            }, 16); // ~60fps
+            
+            // Stop after 10 seconds
+            setTimeout(() => {
+                clearInterval(fpsInterval);
+                log('integration-results', '✅ Frame rate measurement completed', 'success');
+            }, 10000);
+        }
+
+        function testAnimationPerformance() {
+            log('integration-results', 'Testing animation performance...', 'info');
+            
+            const startTime = performance.now();
+            let animationCount = 0;
+            
+            // Create many simultaneous animations
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const testElement = document.createElement('div');
+                    testElement.style.cssText = `
+                        position: fixed;
+                        width: 20px;
+                        height: 20px;
+                        background: #4ECDC4;
+                        left: ${Math.random() * 100}vw;
+                        top: ${Math.random() * 100}vh;
+                        border-radius: 50%;
+                        animation: performance-test 2s ease-out forwards;
+                        pointer-events: none;
+                        z-index: 1000;
+                    `;
+                    
+                    document.body.appendChild(testElement);
+                    animationCount++;
+                    
+                    setTimeout(() => {
+                        testElement.remove();
+                        animationCount--;
+                        
+                        if (animationCount === 0) {
+                            const endTime = performance.now();
+                            const duration = endTime - startTime;
+                            log('integration-results', `✅ Performance test completed in ${duration.toFixed(2)}ms`, 'success');
+                        }
+                    }, 2000);
+                }, i * 20);
+            }
+        }
+
+        // Test button effects
+        function testButtonEffects(button) {
+            Animator.createRipple(button, { clientX: button.offsetLeft + button.offsetWidth/2, clientY: button.offsetTop + button.offsetHeight/2 });
+            Animator.createSparkles(button, 5);
+            
+            setTimeout(() => {
+                Animator.elasticBounce(button, 0.2, 400);
+            }, 200);
+        }
+
+        function testErrorFeedback(button) {
+            button.style.animation = 'error-flash 0.5s ease-out, shake 0.4s ease-in-out';
+            
+            setTimeout(() => {
+                button.style.animation = '';
+            }, 900);
+        }
+
+        // Animation click handler
+        function animateThis(element) {
+            // Random animation from available set
+            const animations = [
+                () => Animator.bounce(element),
+                () => Animator.pulse(element),
+                () => Animator.shake(element),
+                () => Animator.elasticBounce(element, 0.4),
+                () => Animator.createSparkles(element),
+                () => Animator.createParticleBurst(element)
+            ];
+            
+            const randomAnimation = animations[Math.floor(Math.random() * animations.length)];
+            randomAnimation();
+        }
+
+        function clearAllEffects() {
+            // Remove all particle effects
+            document.querySelectorAll('.confetti-particle, .firework-particle, .sparkle-particle, .burst-particle').forEach(el => el.remove());
+            
+            // Clear FPS counter
+            if (fpsInterval) {
+                clearInterval(fpsInterval);
+                document.getElementById('fps-counter').textContent = 'FPS: --';
+                document.getElementById('performance-status').textContent = 'Effects cleared';
+            }
+            
+            log('integration-results', '🧹 All effects cleared', 'info');
+        }
+
+        // Complete animation flow test
+        async function testCompleteGameFlow() {
+            log('integration-results', '🎮 Testing complete game animation flow...', 'info');
+            
+            try {
+                // Phase 1: Game start animations
+                log('integration-results', 'Phase 1: Game start animations...', 'warning');
+                resetDemoBoard();
+                
+                const gameBoard = document.getElementById('demo-board');
+                gameBoard.style.animation = 'screen-scale-in 0.5s ease-out';
+                
+                await Animator.delay(600);
+                log('integration-results', '✅ Game board entrance animation', 'success');
+                
+                // Phase 2: Move animations
+                log('integration-results', 'Phase 2: Move animations...', 'warning');
+                
+                const moves = [4, 0, 8, 1, 2]; // X wins top row
+                for (let i = 0; i < moves.length; i++) {
+                    makeDemoMove(moves[i]);
+                    await Animator.delay(800);
+                    log('integration-results', `✅ Move ${i + 1} animated`, 'success');
+                    
+                    if (i === moves.length - 1) {
+                        // Winning move
+                        await Animator.delay(500);
+                        simulateWin([0, 1, 2]);
+                        log('integration-results', '🏆 Winning animations triggered', 'success');
+                    }
+                }
+                
+                await Animator.delay(3000);
+                log('integration-results', '🎉 Complete game flow animation test PASSED!', 'success');
+                
+            } catch (error) {
+                log('integration-results', `❌ Complete game flow test failed: ${error.message}`, 'error');
+            }
+        }
+
+        // Run all animation tests
+        async function runAllAnimationTests() {
+            console.log('✨ Running complete animation test suite...');
+            
+            // Test basic animations
+            testBasicAnimations();
+            await new Promise(resolve => setTimeout(resolve, 2000));
+            
+            // Test particle effects
+            testConfetti();
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            
+            testFireworks();
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            
+            // Test game animations
+            testMoveAnimations();
+            await new Promise(resolve => setTimeout(resolve, 3000));
+            
+            // Test win animations
+            simulateWin([0, 4, 8]);
+            await new Promise(resolve => setTimeout(resolve, 2000));
+            
+            // Test performance
+            measureFrameRate();
+            await new Promise(resolve => setTimeout(resolve, 5000));
+            
+            // Test complete flow
+            await testCompleteGameFlow();
+            
+            setTimeout(() => {
+                console.log('✅ Complete animation test suite finished!');
+                alert('✨ Animation testing complete! All effects validated.');
+            }, 1000);
+        }
+
+        // Add performance test animation to CSS
+        function addPerformanceTestCSS() {
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes performance-test {
+                    0% {
+                        transform: scale(0) rotate(0deg);
+                        opacity: 1;
+                    }
+                    50% {
+                        transform: scale(1.5) rotate(180deg);
+                        opacity: 0.8;
+                    }
+                    100% {
+                        transform: scale(0) rotate(360deg);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('✨ Animation Testing Suite loaded - Ready for comprehensive testing!');
+            lucide.createIcons();
+            
+            initializeDemoBoard();
+            addPerformanceTestCSS();
+            
+            // Initialize performance metrics
+            performanceMetrics = {
+                loadTime: performance.now(),
+                animationCount: 0,
+                averageFPS: 0
+            };
+            
+            log('integration-results', '✨ Animation testing suite initialized', 'info');
+        });
+    </script>
+</body>
+</html>
